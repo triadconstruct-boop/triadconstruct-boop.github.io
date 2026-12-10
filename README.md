@@ -67,11 +67,11 @@ The complete observation, current-claim, historical-memory, and current-audit st
 
 Open **World Watch · U.S. East Coast** from the portal or the regional desk link on WorldWatch. The starting region covers the 14 Atlantic-coast states, Pennsylvania and DC. Smaller presets include Georgia and Florida. Select a state, topic or geographic reach to filter the register. Each case retains its complete sourced footprint.
 
-The source inbox reads the Y&Y observation feed and a national DOJ release index collected by the existing live refresh. The collector checks the newest 50 national releases, falls back to the official news feed, and keeps a rolling 30-day index. It reports stale publication dates and preserves the last usable snapshot during outages. An offline engine run leaves collection timestamps intact.
+The source inbox reads the Y&Y observation feed and a national DOJ release index. The **WorldWatch East Coast hourly refresh** workflow polls DOJ at 23 minutes past each hour UTC and publishes the result to the site. It checks the newest 50 national releases, falls back to the official news feed, and keeps a rolling 30-day index. It reports stale publication dates and preserves the last usable snapshot during outages. An open source inbox reloads hourly and checks again when you return to an overdue tab.
 
 Incoming state mentions, case names and docket matches are leads for review. Use **Add follow-up** to attach a dated source to the same proceeding, including a procedural update with no new conduct state. A filing venue is stored separately. The seven starting cases are shared with the site. Additions made through the interface are saved in the current browser. Shared editorial case histories are in `worldwatch/east-coast/records.js`.
 
-To review this branch locally, serve the checkout with `python3 -m http.server 8000` and open `http://localhost:8000/worldwatch/east-coast/`.
+To run the desk locally, collect the national index with `python3 -m scripts.yy_engine.regional`, serve the checkout with `python3 -m http.server 8000` and open `http://localhost:8000/worldwatch/east-coast/`.
 
 ## Boundaries
 

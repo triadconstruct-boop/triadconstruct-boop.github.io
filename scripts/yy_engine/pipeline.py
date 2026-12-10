@@ -23,7 +23,6 @@ from .analysis import (
 )
 from .ingest import collect_sources, load_catalog
 from .relationships import build_edges_product
-from .regional import refresh_us_releases
 from .worldwatch import build_worldwatch
 from .util import iso_z, load_json, parse_time, utcnow, write_json, write_json_archive
 
@@ -235,8 +234,6 @@ def run(root: Path, offline: bool = False, now: dt.datetime | None = None) -> di
     write_json(data / "edges-live.json", edges_product)
     write_json(data / "autonomy-status.json", status)
     write_json(data / "live-events.json", {"generated_at": iso_z(now), "events": live_observations})
-    if not offline:
-        refresh_us_releases(data / "regional-us-releases.json", now)
     write_json(data / "worldwatch-live.json", build_worldwatch(ranked_claims, iso_z(now), state_counts))
     write_json(data / "atlas-live.json", {"generated_at": iso_z(now), "claims": atlas_claims})
     write_json(data / "infrawatch-live.json", {"generated_at": iso_z(now), "claims": infra_claims})

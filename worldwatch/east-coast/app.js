@@ -43,7 +43,9 @@
     candidates = [],
     cacheNotice = "",
     storageBlocked = false,
-    inboxOpened = false;
+    nextInboxCheck = 0,
+    inboxTimer;
+  const hourMs = 60 * 60 * 1000;
   const form = $("recordForm"),
     field = (name) => form.elements.namedItem(name);
   const stateOptions = Object.entries(R.states)
@@ -394,10 +396,7 @@
       else b.removeAttribute("aria-current");
     }
     render();
-    if (!desk && !inboxOpened) {
-      inboxOpened = true;
-      refreshInbox();
-    }
+    checkInboxIfDue();
   }
   $("deskTab").onclick = () => page("desk");
   $("sourcesTab").onclick = () => page("sources");
@@ -615,9 +614,16 @@
           .join("")
       : '<p class="empty">No leads in this view. The source directory covers every federal district.</p>';
   }
+  function checkInboxIfDue() {
+    if (activePage === "sources" && !document.hidden && Date.now() >= nextInboxCheck) refreshInbox();
+  }
+  document.addEventListener("visibilitychange", checkInboxIfDue);
   async function refreshInbox() {
     if (busy) return;
     busy = true;
+    nextInboxCheck = Date.now() + hourMs;
+    clearTimeout(inboxTimer);
+    inboxTimer = setTimeout(checkInboxIfDue, hourMs);
     renderInbox();
     try {
       await Promise.all(providers.map(checkProvider));

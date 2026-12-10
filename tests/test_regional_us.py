@@ -13,20 +13,20 @@ from scripts.yy_engine.pipeline import run
 class RegionalIntakeTests(unittest.TestCase):
     now = dt.datetime(2026, 12, 9, 20, tzinfo=dt.timezone.utc)
 
-    def test_existing_live_entry_point_polls_and_offline_reanalysis_retains_the_snapshot(self):
+    def test_global_runs_preserve_the_independent_hourly_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "config").mkdir()
             (root / "config/source-catalog.json").write_text('{"sources":[]}')
             target = root / "data/regional-us-releases.json"
-            with patch("scripts.yy_engine.pipeline.collect_sources", return_value=([], [])), \
-                 patch("scripts.yy_engine.pipeline.refresh_us_releases") as poll:
+            target.parent.mkdir()
+            snapshot = '{"status":"ok","events":[]}'
+            target.write_text(snapshot)
+            with patch("scripts.yy_engine.pipeline.collect_sources", return_value=([], [])):
                 run(root, now=self.now)
-                poll.assert_called_once_with(target, self.now)
-                target.write_text('{"status":"ok","events":[]}')
+                self.assertEqual(target.read_text(), snapshot)
                 run(root, offline=True, now=self.now + dt.timedelta(days=1))
-                self.assertEqual(poll.call_count, 1)
-                self.assertEqual(target.read_text(), '{"status":"ok","events":[]}')
+                self.assertEqual(target.read_text(), snapshot)
 
     def test_national_poll_keeps_inland_records_and_previous_data_through_failure(self):
         item = {"title": "Iowa court update", "url": "https://www.justice.gov/usao-ndia/pr/example",

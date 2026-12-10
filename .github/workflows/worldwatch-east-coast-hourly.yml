@@ -1,0 +1,62 @@
+name: WorldWatch East Coast hourly refresh
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/worldwatch-east-coast-hourly.yml'
+      - 'scripts/yy_engine/regional.py'
+      - 'worldwatch/east-coast/**'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: worldwatch-east-coast-hourly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /scripts/
+            /data/regional-us-releases.json
+          sparse-checkout-cone-mode: false
+
+      - name: Collect the national DOJ index and publish the snapshot
+        run: |
+          set -euo pipefail
+          target=data/regional-us-releases.json
+          git config user.name "WorldWatch East Coast"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            python3 -m scripts.yy_engine.regional
+            git add -- "$target"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "WorldWatch: hourly East Coast source refresh"
+            if git push origin HEAD:main; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            git fetch --depth=1 origin refs/heads/main
+            git reset --hard FETCH_HEAD
+          done
+
+      - name: Rebuild the public Pages site from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST --silent "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Report source freshness
+        run: |
+          target=data/regional-us-releases.json
+          jq -r '"## East Coast source inbox\n- Source status: \(.status)\n- Last attempt: \(.last_attempt)\n- Last successful collection: \(.last_success // "none")\n- Newest release: \(.latest_release // "none")\n- Releases in the index: \(.events | length)"' "$target" >> "$GITHUB_STEP_SUMMARY"
+          jq -e '.status != "unavailable"' "$target" >/dev/null

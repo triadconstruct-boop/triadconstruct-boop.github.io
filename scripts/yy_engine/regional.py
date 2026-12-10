@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from .ingest import _fetch_bytes, parse_feed
-from .util import canonical_url, clean, hostname, iso_z, load_json, parse_time, write_json
+from .util import canonical_url, clean, hostname, iso_z, load_json, parse_time, utcnow, write_json
 
 API = "https://www.justice.gov/api/v1/press_releases.json?" + urlencode({
     "fields": "title,url,date,body,teaser", "sort": "date", "direction": "DESC", "pagesize": 50,
@@ -72,3 +72,8 @@ def refresh_us_releases(path: Path, now: dt.datetime, fetch=_fetch_bytes) -> Non
     write_json(path, {**previous, "status": "unavailable", "last_attempt": iso_z(now),
                       "last_success": previous.get("last_success"), "errors": problems,
                       "events": previous.get("events", [])})
+
+
+if __name__ == "__main__":
+    target = Path(__file__).resolve().parents[2] / "data" / "regional-us-releases.json"
+    refresh_us_releases(target, utcnow())
