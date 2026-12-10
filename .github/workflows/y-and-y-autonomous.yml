@@ -44,6 +44,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           node tests/test_worldwatch_views.cjs
+          node tests/test_edges_groups.cjs
 
       - name: Collect and analyze public sources
         run: python3 scripts/y_and_y_autonomous.py

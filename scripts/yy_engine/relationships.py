@@ -242,35 +242,37 @@ def build_edges_product(
                 weight=2,
             )
 
-        seen_roots: set[str] = set()
+        observations_by_root: dict[str, dict[str, list[dict]]] = {}
         for row in evidence:
             root = str(row.get("provenance_root") or "").strip()
-            if not root or root in seen_roots:
+            if not root or (root not in observations_by_root and len(observations_by_root) >= 3):
                 continue
-            seen_roots.add(root)
+            stance = "CONTRADICTS" if row.get("stance") == "refutation" else "ATTRIBUTES"
+            observations = observations_by_root.setdefault(root, {}).setdefault(stance, [])
+            if row not in observations:
+                observations.append(row)
+        for root, stances in observations_by_root.items():
+            first = next(iter(stances.values()))[0]
             source_id = f"source-{stable_id(root, length=14)}"
             add_node(
                 source_id,
                 "SOURCE",
-                row.get("source") or root,
-                source_class=row.get("source_class"),
+                first.get("source") or root,
+                source_class=first.get("source_class"),
                 provenance_root=root,
                 description="Originating provenance root; republication does not create an independent source.",
             )
-            stance = "CONTRADICTS" if row.get("stance") == "refutation" else "ATTRIBUTES"
-            add_edge(
-                claim_id,
-                source_id,
-                stance,
-                "DIRECT",
-                "A retained observation directly attributes this claim to the displayed provenance root.",
-                confidence=claim.get("confidence", 0),
-                evidence_state=claim.get("state"),
-                weight=3 if stance == "ATTRIBUTES" else 4,
-                evidence=[row],
-            )
-            if len(seen_roots) >= 3:
-                break
+            for stance, observations in stances.items():
+                explanation = ("A retained observation from this source disputes the claim."
+                               if stance == "CONTRADICTS" else
+                               "A retained observation attributes this claim to the displayed source.")
+                add_edge(
+                    claim_id, source_id, stance, "DIRECT", explanation,
+                    confidence=claim.get("confidence", 0),
+                    evidence_state=claim.get("state"),
+                    weight=3 if stance == "ATTRIBUTES" else 4,
+                    evidence=observations,
+                )
 
     # Cross-domain links are useful discovery cues, but remain analytical even
     # when both underlying claims have high confidence.

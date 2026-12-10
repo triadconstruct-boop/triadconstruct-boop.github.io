@@ -231,6 +231,19 @@ class EngineRegressionTests(unittest.TestCase):
         node_ids = {node["id"] for node in product["nodes"]}
         self.assertTrue(all(edge["source"] in node_ids and edge["target"] in node_ids for edge in product["edges"]))
 
+    def test_edges_keep_each_source_stance_when_grouping_repeated_observations(self):
+        report = {"source": "Press desk", "provenance_root": "press", "stance": "report", "url": "https://example.org/one"}
+        claim = {"id": "c1", "state": "CREDIBLE REPORT", "material_time": NOW.isoformat(), "evidence": [
+            report, {**report, "provenance_root": "second"}, {**report, "provenance_root": "third"},
+            {**report, "stance": "refutation"}, {**report, "url": "https://example.org/two"},
+        ]}
+        product = build_edges_product([claim], [], NOW)
+        source = next(n for n in product["nodes"] if n.get("provenance_root") == "press")
+        edges = {e["relationship"]: e["evidence"] for e in product["edges"] if e["target"] == source["id"]}
+        self.assertEqual(len(edges["ATTRIBUTES"]), 2)
+        self.assertEqual([r["stance"] for r in edges["CONTRADICTS"]], ["refutation"])
+        self.assertEqual(source["claim_count"], 1)
+
     def test_historical_recurrence_is_attached(self):
         current = raw("Russian troops mobilize near Ukraine border", "current", "regional_local", .72, "regional_report")
         claims, _ = claims_for(current)

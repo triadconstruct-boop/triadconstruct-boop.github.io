@@ -123,7 +123,7 @@
   function renderPanel(status, data) {
     const panel = document.createElement("details");
     panel.id = "yy-live-panel";
-    const keepClosed = routeLabel === "TRFK" || route === "/" || route.includes("/worldwatch") || route.includes("/threshold") || route.includes("/wwt") || route.includes("/system");
+    const keepClosed = ["TRFK", "EDGES"].includes(routeLabel) || route === "/" || route.includes("/worldwatch") || route.includes("/threshold") || route.includes("/wwt") || route.includes("/system");
     panel.open = !keepClosed && window.innerWidth >= 980;
     panel.appendChild(node("summary", "", `${routeLabel} // INTELLIGENCE LIVE`));
     const body = node("div", "yy-live-body");

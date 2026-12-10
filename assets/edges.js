@@ -4,6 +4,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const DATA_URL = "/data/edges-live.json";
   const STATUS_URL = "/data/autonomy-status.json";
+  const {claimTags, compactOverlaps, roleKey, rankedBridges, evidenceGroups} = window.EdgesGroups;
   const KIND_SCOPE = {
     core: new Set(["CLAIM", "ACTOR", "DOMAIN", "REGION", "SOURCE", "ANOMALY"]),
     actors: new Set(["CLAIM", "ACTOR"]),
@@ -26,6 +27,7 @@
     activeStates: new Set(),
     activeLayers: new Set(["DIRECT", "REPORTED", "ANALYTICAL"]),
     scope: "core",
+    grouped: true,
     claimLimit: 90,
     query: "",
     selected: null,
@@ -33,7 +35,9 @@
     origin: null,
     traceNodes: new Set(),
     traceEdges: new Set(),
-    visible: {nodes: [], edges: []},
+    visible: {nodes: [], edges: [], rawEdges: [], folded: new Map()},
+    nodesById: new Map(),
+    allTags: new Map(),
     positions: new Map(),
     nodeElements: new Map(),
     edgeElements: new Map(),
@@ -62,15 +66,6 @@
     return element;
   }
 
-  function safeUrl(value) {
-    try {
-      const url = new URL(value, window.location.origin);
-      return ["http:", "https:"].includes(url.protocol) ? url.href : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
   function formatDate(value) {
     const parsed = new Date(value);
     return Number.isNaN(parsed.getTime()) ? "UNKNOWN TIME" : parsed.toLocaleString([], {year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit"});
@@ -90,7 +85,7 @@
   }
 
   function nodeById(id) {
-    return state.data?.nodes?.find(node => node.id === id) || null;
+    return state.nodesById.get(id) || null;
   }
 
   function displayLabel(node, allowReveal = false) {
@@ -167,7 +162,8 @@
       state.revealSelected = false;
     }
     if (state.origin && !finalIds.has(state.origin)) clearTrace(false);
-    return {nodes: visibleNodes, edges};
+    const view = state.grouped ? compactOverlaps(edges, state.allTags) : {edges, folded: new Map()};
+    return {nodes: visibleNodes, rawEdges: edges, ...view};
   }
 
   function calculateLayout(nodes, edges) {
@@ -276,7 +272,7 @@
         "data-id": edge.id,
       });
       const title = svgNode("title");
-      title.textContent = `${edge.layer} // ${edge.relationship} // ${edge.explanation}`;
+      title.textContent = state.mode === "names" ? `${edge.layer} // ${edge.relationship} // ${edge.explanation}` : `${edge.layer} // ${edge.relationship}`;
       line.appendChild(title);
       edgeLayer.appendChild(line);
       state.edgeElements.set(edge.id, line);
@@ -322,7 +318,9 @@
     }
 
     $("graphEmpty").classList.toggle("show", state.visible.nodes.length === 0);
-    $("visibleStats").textContent = `${state.visible.nodes.length} NODES // ${state.visible.edges.length} EDGES // ${componentCount(state.visible.nodes, state.visible.edges)} COMPONENTS`;
+    const foldedCount = state.visible.folded.size;
+    $("visibleStats").textContent = `${state.visible.nodes.length} NODES // ${state.visible.edges.length} EDGES DRAWN // ${componentCount(state.visible.nodes, state.visible.edges)} COMPONENTS` +
+      (foldedCount ? ` // ${foldedCount} TAG OVERLAPS GROUPED` : "");
     applySelectionClasses();
     applyTransform();
     renderDetail();
@@ -457,12 +455,59 @@
     parent.appendChild(button);
   }
 
-  function connectionRows(node) {
-    return state.visible.edges
-      .filter(edge => edge.source === node.id || edge.target === node.id)
-      .map(edge => ({edge, other: nodeById(edge.source === node.id ? edge.target : edge.source)}))
-      .filter(row => row.other)
-      .sort((left, right) => Number(right.other.degree || 0) - Number(left.other.degree || 0) || left.other.id.localeCompare(right.other.id));
+  function disclosure(label) {
+    const details = htmlNode("details", "entry-group");
+    details.appendChild(htmlNode("summary", "", label));
+    return details;
+  }
+
+  function labelsFor(nodes) {
+    return [...new Set(nodes.map(node => displayLabel(node)))].join(" · ");
+  }
+
+  function connectionButton(node, meta, title) {
+    const button = htmlNode("button", "connection");
+    button.type = "button";
+    button.append(htmlNode("strong", "", displayLabel(node)), htmlNode("span", "", meta));
+    if (title && state.mode === "names") button.title = title;
+    button.addEventListener("click", () => selectNode(node.id, true));
+    return button;
+  }
+
+  function renderConnections(selected) {
+    const section = htmlNode("section", "detail-section");
+    section.appendChild(htmlNode("h3", "", "VISIBLE CONNECTIONS"));
+    const groups = new Map();
+    for (const edge of state.visible.rawEdges) {
+      if (edge.source !== selected.id && edge.target !== selected.id) continue;
+      const other = nodeById(edge.source === selected.id ? edge.target : edge.source);
+      const tags = state.visible.folded.get(edge.id);
+      const key = tags ? JSON.stringify(tags) : state.grouped ? roleKey(other) : edge.id;
+      if (!groups.has(key)) groups.set(key, {tags, rows: []});
+      groups.get(key).rows.push({edge, other});
+    }
+    if (!groups.size) section.appendChild(htmlNode("p", "", "No connections match these filters."));
+    const list = htmlNode("ul", "connection-list");
+    const ordered = [...groups.values()];
+    for (const group of ordered) group.rows.sort((a, b) => b.other.degree - a.other.degree || a.other.id.localeCompare(b.other.id));
+    ordered.sort((a, b) => Number(!!a.tags) - Number(!!b.tags) || b.rows[0].other.degree - a.rows[0].other.degree);
+    for (const {tags, rows} of ordered) {
+      const item = document.createElement("li");
+      let parent = item;
+      if (tags || rows.length > 1) {
+        const label = tags
+          ? `Shared tags · ${labelsFor(tags.map(nodeById))} (${rows.length})`
+          : `${labelsFor(rows.map(r => r.other))} (${rows.length} relationships)`;
+        parent = disclosure(label);
+        item.appendChild(parent);
+      }
+      for (const {edge, other} of rows) {
+        parent.appendChild(connectionButton(other, `${edge.layer} // ${edge.relationship}`, edge.explanation));
+      }
+      list.appendChild(item);
+    }
+    section.appendChild(list);
+    return section;
   }
 
   function renderDetail() {
@@ -478,27 +523,25 @@
       addBadge(stats, `${state.data?.stats?.edges || 0} LABELED EDGES`);
       detail.appendChild(stats);
       const section = htmlNode("section", "detail-section");
-      section.appendChild(htmlNode("h3", "", "HIGHEST-LOAD BRIDGES"));
-      section.appendChild(htmlNode("p", "", "High degree identifies structural load in this dataset, not command authority or culpability."));
+      section.appendChild(htmlNode("h3", "", "BRIDGES IN THIS VIEW"));
+      section.appendChild(htmlNode("p", "", state.grouped
+        ? "Ranked by distinct visible claims. Expand a subject to inspect its roles."
+        : "Ranked by distinct visible claims."));
       const list = htmlNode("ul", "bridge-list");
-      for (const bridge of (state.data?.bridges || []).slice(0, 10)) {
-        const node = nodeById(bridge.id);
-        if (!node) continue;
+      for (const {count, members} of rankedBridges(state.visible.nodes, state.visible.rawEdges, state.grouped).slice(0, 10)) {
         const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        const label = htmlNode("span", "", state.mode === "names" ? bridge.label : bridge.masked_label);
-        const meta = htmlNode("small", "", `${bridge.kind} // ${bridge.degree}`);
-        button.append(label, meta);
-        button.addEventListener("click", () => {
-          if (!state.visible.nodes.some(row => row.id === bridge.id)) {
-            state.scope = "full";
-            $("scope").value = "full";
-            renderGraph();
-          }
-          selectNode(bridge.id, false);
-        });
-        item.appendChild(button);
+        let parent = item;
+        if (members.length > 1) {
+          parent = disclosure(`${labelsFor(members.map(m => m.node))} · ${count} claims · actor and region`);
+          item.appendChild(parent);
+        }
+        for (const {node, claims} of members) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.append(htmlNode("span", "", displayLabel(node)), htmlNode("small", "", `${node.kind} // ${claims.size} CLAIM${claims.size === 1 ? "" : "S"}`));
+          button.addEventListener("click", () => selectNode(node.id, false));
+          parent.appendChild(button);
+        }
         list.appendChild(item);
       }
       section.appendChild(list);
@@ -543,9 +586,9 @@
       const evidenceSection = htmlNode("section", "detail-section");
       evidenceSection.appendChild(htmlNode("h3", "", "DIRECT EVIDENCE"));
       const list = htmlNode("ul", "evidence-list");
-      for (const evidence of selected.evidence) {
+      for (const {url, rows} of evidenceGroups(selected.evidence)) {
+        const evidence = rows[0];
         const item = document.createElement("li");
-        const url = safeUrl(evidence.url);
         const title = evidence.title || "Source observation";
         if (url) {
           const link = htmlNode("a", "", title);
@@ -556,33 +599,24 @@
         } else {
           item.appendChild(htmlNode("span", "", title));
         }
-        item.appendChild(htmlNode("small", "", `${evidence.source || "UNRESOLVED SOURCE"} // ${evidence.stance || "REPORT"} // ${evidence.discovery_only ? "DISCOVERY ONLY" : evidence.source_class || "UNCLASSIFIED"}`));
+        const parent = rows.length > 1 ? disclosure(`${rows.length} source observations`) : item;
+        if (parent !== item) item.appendChild(parent);
+        for (const observation of rows) {
+          if (observation.title && observation.title !== title) parent.appendChild(htmlNode("span", "", observation.title));
+          parent.appendChild(htmlNode("small", "", [
+            observation.source || "UNRESOLVED SOURCE", observation.stance || "REPORT",
+            observation.discovery_only ? "DISCOVERY ONLY" : observation.source_class || "UNCLASSIFIED",
+            rows.length > 1 && observation.provenance_root,
+            observation.published && formatDate(observation.published),
+          ].filter(Boolean).join(" // ")));
+        }
         list.appendChild(item);
       }
       evidenceSection.appendChild(list);
       detail.appendChild(evidenceSection);
     }
 
-    const rows = connectionRows(selected);
-    const connectionSection = htmlNode("section", "detail-section");
-    connectionSection.appendChild(htmlNode("h3", "", "VISIBLE CONNECTIONS"));
-    if (!rows.length) {
-      connectionSection.appendChild(htmlNode("p", "", "No connection survives the active filters."));
-    } else {
-      const list = htmlNode("ul", "connection-list");
-      for (const {edge, other} of rows.slice(0, 24)) {
-        const item = document.createElement("li");
-        const button = htmlNode("button", "connection");
-        button.type = "button";
-        button.append(htmlNode("strong", "", displayLabel(other)), htmlNode("span", "", `${edge.layer} // ${edge.relationship}`));
-        button.title = edge.explanation;
-        button.addEventListener("click", () => selectNode(other.id, true));
-        item.appendChild(button);
-        list.appendChild(item);
-      }
-      connectionSection.appendChild(list);
-    }
-    detail.appendChild(connectionSection);
+    detail.appendChild(renderConnections(selected));
   }
 
   function renderStateFilters() {
@@ -714,11 +748,17 @@
       clearTrace(false);
       renderGraph();
     });
+    $("groupConnections").addEventListener("change", event => {
+      state.grouped = event.target.checked;
+      clearTrace(false);
+      renderGraph();
+    });
     document.querySelectorAll("[data-layer]").forEach(button => button.addEventListener("click", () => toggleLayer(button.dataset.layer)));
     document.querySelectorAll("[data-toggle-layer]").forEach(button => button.addEventListener("click", () => toggleLayer(button.dataset.toggleLayer)));
     $("reset").addEventListener("click", () => {
       state.mode = "edges";
       state.scope = "core";
+      state.grouped = true;
       state.claimLimit = 90;
       state.query = "";
       state.selected = null;
@@ -727,6 +767,7 @@
       state.activeStates = new Set((state.data.states || []).filter(name => !["REFUTED", "DORMANT"].includes(name)));
       $("search").value = "";
       $("scope").value = "core";
+      $("groupConnections").checked = true;
       $("claimLimit").value = "90";
       $("claimLimitValue").textContent = "90";
       $("identityMode").querySelectorAll("button").forEach(button => button.classList.toggle("active", button.dataset.mode === "edges"));
@@ -784,6 +825,8 @@
       ]);
       if (!dataResponse.ok || !statusResponse.ok) throw new Error(`HTTP ${dataResponse.status}/${statusResponse.status}`);
       [state.data, state.status] = await Promise.all([dataResponse.json(), statusResponse.json()]);
+      state.nodesById = new Map(state.data.nodes.map(node => [node.id, node]));
+      state.allTags = claimTags(state.data.edges);
       state.activeStates = new Set((state.data.states || []).filter(name => !["REFUTED", "DORMANT"].includes(name)));
       $("engineState").textContent = `${state.status.mode || "UNKNOWN"} // ${state.status.source_health_percent || 0}% COVERAGE`;
       $("generatedAt").textContent = `GRAPH ${formatDate(state.data.generated_at)}`;
