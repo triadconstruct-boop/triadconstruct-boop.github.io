@@ -1,10 +1,12 @@
-(() => {
+(async () => {
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const DATA_URL = "/data/edges-live.json";
   const STATUS_URL = "/data/autonomy-status.json";
+  if (!window.EdgesGroups) await import("./edges-groups.js?v=grouped-1");
   const {claimTags, compactOverlaps, roleKey, rankedBridges, evidenceGroups} = window.EdgesGroups;
+  const groupControl = document.getElementById("groupConnections");
   const KIND_SCOPE = {
     core: new Set(["CLAIM", "ACTOR", "DOMAIN", "REGION", "SOURCE", "ANOMALY"]),
     actors: new Set(["CLAIM", "ACTOR"]),
@@ -27,7 +29,7 @@
     activeStates: new Set(),
     activeLayers: new Set(["DIRECT", "REPORTED", "ANALYTICAL"]),
     scope: "core",
-    grouped: true,
+    grouped: Boolean(groupControl),
     claimLimit: 90,
     query: "",
     selected: null,
@@ -748,7 +750,7 @@
       clearTrace(false);
       renderGraph();
     });
-    $("groupConnections").addEventListener("change", event => {
+    groupControl?.addEventListener("change", event => {
       state.grouped = event.target.checked;
       clearTrace(false);
       renderGraph();
@@ -758,7 +760,7 @@
     $("reset").addEventListener("click", () => {
       state.mode = "edges";
       state.scope = "core";
-      state.grouped = true;
+      state.grouped = Boolean(groupControl);
       state.claimLimit = 90;
       state.query = "";
       state.selected = null;
@@ -767,7 +769,7 @@
       state.activeStates = new Set((state.data.states || []).filter(name => !["REFUTED", "DORMANT"].includes(name)));
       $("search").value = "";
       $("scope").value = "core";
-      $("groupConnections").checked = true;
+      if (groupControl) groupControl.checked = true;
       $("claimLimit").value = "90";
       $("claimLimitValue").textContent = "90";
       $("identityMode").querySelectorAll("button").forEach(button => button.classList.toggle("active", button.dataset.mode === "edges"));
