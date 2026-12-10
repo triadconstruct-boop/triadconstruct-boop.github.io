@@ -24,3 +24,5 @@ crossRegion.worldwatch.regions.push("asia");
 assert.equal(balancedOverview([crossRegion], regions).length, 1, "cross-region stories get only one overview slot");
 assert.equal(selectClaims([crossRegion], regions, {region: "asia"}).length, 1);
 console.log("WORLDWATCH view tests passed: balanced selection, topics, filters, scores, empty views and uncapped regional browsing");
+
+require("./test_regional_cases.cjs");

@@ -63,6 +63,16 @@ The complete observation, current-claim, historical-memory, and current-audit st
 | `system/` | Source, ingestion, state, confidence, anomaly, and blind-spot console |
 | `docs/` | Architecture, scoring, source policy, operations, and audit record |
 
+## Regional WorldWatch
+
+Open **World Watch · U.S. East Coast** from the portal or the regional desk link on WorldWatch. The starting region covers the 14 Atlantic-coast states, Pennsylvania and DC. Smaller presets include Georgia and Florida. Select a state, topic or geographic reach to filter the register. Each case retains its complete sourced footprint.
+
+The source inbox reads the Y&Y observation feed and a national DOJ release index collected by the existing live refresh. The collector checks the newest 50 national releases, falls back to the official news feed, and keeps a rolling 30-day index. It reports stale publication dates and preserves the last usable snapshot during outages. An offline engine run leaves collection timestamps intact.
+
+Incoming state mentions, case names and docket matches are leads for review. Use **Add follow-up** to attach a dated source to the same proceeding, including a procedural update with no new conduct state. A filing venue is stored separately. The seven starting cases are shared with the site. Additions made through the interface are saved in the current browser. Shared editorial case histories are in `worldwatch/east-coast/records.js`.
+
+To review this branch locally, serve the checkout with `python3 -m http.server 8000` and open `http://localhost:8000/worldwatch/east-coast/`.
+
 ## Boundaries
 
 Y&Y uses public sources and deterministic rules. It is not an intelligence service, emergency authority, calibrated probability model, or substitute for expert review. No public-source system can literally ingest every source: private channels, paywalled/licensed feeds, access-controlled platforms, deleted material, and collection outages remain blind spots. Version 3 makes those gaps visible instead of treating absent data as evidence that nothing is happening.

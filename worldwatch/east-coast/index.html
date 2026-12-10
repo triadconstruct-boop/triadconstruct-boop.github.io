@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121314" />
+    <meta
+      name="description"
+      content="A regional WorldWatch desk for East Coast cases and their documented connections across the United States."
+    />
+    <title>East Coast · WorldWatch</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="model.js"></script>
+    <script defer src="records.js"></script>
+    <script defer src="geography.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to case desk</a>
+    <header class="mast">
+      <div class="shell mastinner">
+        <a class="brand" href="./" aria-label="WorldWatch East Coast home"
+          ><span class="symbol" aria-hidden="true"><i></i></span><strong>WorldWatch</strong
+          ><span class="division">Regional</span></a
+        >
+        <nav aria-label="Workspace">
+          <button id="deskTab" class="navbtn current" aria-current="page">Case desk</button
+          ><button id="sourcesTab" class="navbtn">Source desk</button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="workspace" tabindex="-1">
+      <div class="intro">
+        <div>
+          <div class="overline">Y&amp;Y Intelligence Network <span>/</span> United States</div>
+          <h1 id="deskName">East Coast</h1>
+          <p id="subtitle">A regional register for public cases and their connections across state lines.</p>
+        </div>
+        <label class="regionpick">Home region<select id="region"></select></label>
+      </div>
+      <section id="casePage" aria-label="Regional case desk">
+        <div class="filters">
+          <label class="finder"
+            ><span class="glass" aria-hidden="true"></span
+            ><input
+              type="search"
+              id="query"
+              placeholder="Search cases, dockets or states"
+              aria-label="Search cases, dockets or states"
+          /></label>
+          <label
+            >Topic<select id="topic">
+              <option value="">All topics</option>
+              <option>All drug cases</option>
+              <option>Drug trafficking</option>
+              <option>Other drug case</option>
+              <option>Human trafficking</option>
+              <option>Labor trafficking</option>
+              <option>Sex trafficking</option>
+              <option>Other</option>
+            </select></label
+          >
+          <label
+            >Geographic reach<select id="reach">
+              <option value="">Any reach</option>
+              <option value="outside">Beyond home region</option>
+              <option value="multi">Multiple states</option>
+              <option value="single">One state</option>
+            </select></label
+          >
+          <label>State or district<select id="state"></select></label>
+          <button id="clear" class="textbtn" type="button" hidden>Clear filters</button>
+        </div>
+        <div class="board">
+          <section class="atlas panel" aria-labelledby="atlasTitle">
+            <div class="panelhead">
+              <div>
+                <div class="micro">Geographic view</div>
+                <h2 id="atlasTitle">Case footprint</h2>
+              </div>
+              <div class="mapchoice" aria-label="Map scale">
+                <button id="mapRegion" type="button" aria-pressed="true">Regional</button
+                ><button id="mapNation" type="button" aria-pressed="false">U.S.</button>
+              </div>
+            </div>
+            <div class="mapfield">
+              <svg id="atlasMap" viewBox="370 0 450 500" role="img" aria-labelledby="mapLabel">
+                <title id="mapLabel">U.S. case footprint</title>
+              </svg>
+              <output id="mapHover" aria-live="off">Select a state to filter the register</output>
+            </div>
+            <div class="legend">
+              <span><i class="key home"></i>Home region</span
+              ><span><i class="key anchor"></i>Home case state</span
+              ><span><i class="key link"></i>Linked outside</span
+              ><span><i class="key alleged"></i>Allegation only</span>
+            </div>
+            <div class="atlasstats">
+              <div><strong id="nCases">—</strong><span>Cases in view</span></div>
+              <div><strong id="nStates">—</strong><span>Case jurisdictions</span></div>
+              <div><strong id="nOutside">—</strong><span>Outside home region</span></div>
+            </div>
+          </section>
+          <section class="panel register" aria-labelledby="registerTitle">
+            <div class="panelhead">
+              <div>
+                <div class="micro">Public records</div>
+                <h2 id="registerTitle">Case register</h2>
+              </div>
+              <button id="newCase" class="action" type="button">
+                <span aria-hidden="true">+</span> Add case
+              </button>
+            </div>
+            <div class="listmeta">
+              <span id="resultCount" aria-live="polite"></span><span>Latest source first</span>
+            </div>
+            <div id="caseList"></div>
+          </section>
+        </div>
+        <section
+          id="detail"
+          class="panel detail"
+          tabindex="-1"
+          aria-label="Selected case record"
+          hidden
+        ></section>
+        <details class="coverage">
+          <summary>Coverage and evidence rules</summary>
+          <p id="scopeText"></p>
+          <p>
+            Each mapped jurisdiction has a role and a dated source in the same case. An open case can gain an
+            inland-only update through its court docket or an explicit case reference. Venue and agency
+            assistance alone do not establish conduct. Shading shows where a source places activity. A travel
+            sequence requires its own evidence.
+          </p>
+        </details>
+      </section>
+      <section id="sourcePage" hidden aria-label="Source desk">
+        <div class="sourcegrid">
+          <section class="panel inbox">
+            <div class="panelhead">
+              <div>
+                <div class="micro">Intake</div>
+                <h2>Records to review</h2>
+              </div>
+              <button id="refresh" class="action" type="button">Refresh inbox</button>
+            </div>
+            <div class="sourcebody">
+              <p id="feedStatus" role="status"></p>
+              <div id="feedHealth"></div>
+              <div id="leadList"></div>
+            </div>
+          </section>
+          <aside class="panel sourceside">
+            <div class="micro">Research</div>
+            <h2>Source directory</h2>
+            <p>Search every federal district for an inland filing, plea or sentencing.</p>
+            <a
+              href="https://www.justice.gov/index.php/usao/pressreleases"
+              target="_blank"
+              rel="noopener noreferrer"
+              >U.S. Attorney releases <span>DOJ</span></a
+            >
+            <a href="https://www.justice.gov/usao/rss" target="_blank" rel="noopener noreferrer"
+              >District news feeds <span>DOJ</span></a
+            >
+            <a href="https://www.courtlistener.com/recap/" target="_blank" rel="noopener noreferrer"
+              >RECAP court records <span>Free Law Project</span></a
+            >
+            <a href="https://www.dol.gov/newsroom/releases" target="_blank" rel="noopener noreferrer"
+              >Labor Department releases <span>DOL</span></a
+            >
+            <a href="../">Global WorldWatch <span>Y&amp;Y</span></a>
+            <h3>Reviewing a lead</h3>
+            <p>
+              Open the source, identify the case, then record the states where it places conduct. A similarly
+              named operation, a shared state or a shared agency alone leaves the match open.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <footer>
+        <span><a href="../">WorldWatch</a> <b>/</b> Regional desk</span
+        ><span id="storageNote">Your additions are saved in this browser.</span>
+      </footer>
+    </main>
+    <dialog id="editor" aria-labelledby="formTitle">
+      <form id="recordForm">
+        <div class="dialoghead">
+          <div>
+            <div class="micro">Public record</div>
+            <h2 id="formTitle">Add a case</h2>
+          </div>
+          <button id="cancelX" type="button" class="close" aria-label="Close form">×</button>
+        </div>
+        <div class="formbody">
+          <label>Attach to<select id="target" name="target"></select></label>
+          <section id="newFields">
+            <label
+              >Case title<input name="caseTitle" maxlength="160" placeholder="Short, recognizable title"
+            /></label>
+            <div class="pair">
+              <label>Topic<select name="caseTopic"></select></label
+              ><label
+                >Case reference<input
+                  name="reference"
+                  maxlength="240"
+                  placeholder="Court and docket, or named proceeding"
+              /></label>
+            </div>
+          </section>
+          <label id="identityField" hidden
+            >How does the source identify this same case?<input
+              name="identity"
+              maxlength="700"
+              placeholder="District + docket, or explicit reference to the earlier case"
+          /></label>
+          <div class="pair">
+            <label>Source title<input name="sourceTitle" required maxlength="220" /></label
+            ><label>Publisher<input name="publisher" required maxlength="180" /></label>
+          </div>
+          <label>Public source URL<input name="url" type="url" required placeholder="https://" /></label>
+          <div class="pair">
+            <label>Publication date<input name="date" required type="date" /></label
+            ><label>Event date <small>(optional)</small><input name="eventDate" type="date" /></label>
+          </div>
+          <div class="pair">
+            <label>Recorded step<select name="stage"></select></label
+            ><label
+              >Court venue <small>(optional)</small
+              ><select name="venue"></select
+            ></label>
+          </div>
+          <label
+            >What does this record establish?<textarea
+              name="note"
+              required
+              rows="2"
+              maxlength="1600"
+              placeholder="Summarize the documented development. Attribute allegations."
+            ></textarea>
+          </label>
+          <fieldset>
+            <legend>State connections</legend>
+            <p>
+              Group states only when the source gives them the same role. A procedural update can leave this
+              section empty.
+            </p>
+            <div id="placeRows"></div>
+            <button id="addRole" class="textbtn" type="button">+ Add a state role</button>
+          </fieldset>
+          <p class="formerror" id="formError" role="alert"></p>
+        </div>
+        <div class="dialogfoot">
+          <span>Saved in this browser</span><button type="button" id="cancel" class="secondary">Cancel</button
+          ><button type="submit" class="action">Save record</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p>This desk uses JavaScript to display case records and their sources.</p></noscript>
+  </body>
+</html>

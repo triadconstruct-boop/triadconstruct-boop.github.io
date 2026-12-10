@@ -31,6 +31,12 @@ def main() -> int:
     worldwatch = (ROOT / "worldwatch" / "index.html").read_text(encoding="utf-8")
     if "worldwatch-live-mount" not in worldwatch or "worldwatch-views.js" not in worldwatch or not (ROOT / "assets" / "worldwatch-views.js").exists():
         raise SystemExit("WORLDWATCH geographic view or its script is missing")
+    regional = ROOT / "worldwatch" / "east-coast"
+    if 'href="./east-coast/"' not in worldwatch or 'value="/worldwatch/east-coast/"' not in root:
+        raise SystemExit("East Coast desk is missing from WorldWatch or the portal")
+    if any(not (regional / filename).is_file() for filename in
+           ("index.html", "app.js", "model.js", "records.js", "geography.js", "styles.css")):
+        raise SystemExit("East Coast case desk is missing a required asset")
     edges = (ROOT / "edges" / "index.html").read_text(encoding="utf-8")
     if any(label not in edges for label in ("REMOVE NAMES. LEAVE EDGES.", "DIRECT", "REPORTED", "ANALYTICAL", "HISTORICAL", "NON-INFERENCE RULE")):
         raise SystemExit("EDGES evidence boundaries are incomplete")
