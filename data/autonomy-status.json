@@ -2,32 +2,32 @@
   "engine": "Y&Y Intelligence Engine",
   "version": "3.0",
   "rules_version": "3.0-layered-early-warning",
-  "last_poll": "2026-12-14T05:39:17Z",
+  "last_poll": "2026-12-14T23:25:13Z",
   "poll_mode": "LIVE COLLECTION",
   "mode": "AUTONOMOUS",
-  "situation": "ACTIVE WITH COVERAGE",
+  "situation": "ACTIVE WITH GAPS",
   "quiet_interpretation": "Active reporting is present; inspect source gaps before interpreting absence in uncovered domains.",
   "sources_total": 60,
-  "sources_ok": 55,
-  "sources_failed": 2,
-  "source_health_percent": 92,
+  "sources_ok": 53,
+  "sources_failed": 3,
+  "source_health_percent": 88,
   "source_diagnostics": {
     "configured": 61,
     "enabled": 60,
     "disabled": 1,
-    "healthy_or_quiet": 55,
-    "reachable": 58,
-    "failed": 2,
+    "healthy_or_quiet": 53,
+    "reachable": 57,
+    "failed": 3,
     "empty": 0,
-    "stale": 3,
+    "stale": 4,
     "quiet": 1,
-    "coverage_percent": 92,
-    "reachability_percent": 97,
+    "coverage_percent": 88,
+    "reachability_percent": 95,
     "classes": {
       "primary_official": {
         "configured": 18,
-        "healthy": 16,
-        "failed_or_stale": 2
+        "healthy": 15,
+        "failed_or_stale": 3
       },
       "wire": {
         "configured": 3,
@@ -51,8 +51,8 @@
       },
       "expert": {
         "configured": 4,
-        "healthy": 3,
-        "failed_or_stale": 1
+        "healthy": 2,
+        "failed_or_stale": 2
       },
       "regional_local": {
         "configured": 8,
@@ -89,10 +89,10 @@
       "useful": true,
       "items": 15,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:39:27Z"
+      "newest_item": "2026-12-14T23:25:21Z"
     },
     {
       "id": "cisa_kev",
@@ -106,7 +106,7 @@
       "useful": true,
       "items": 160,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-11T00:00:00Z"
@@ -123,7 +123,7 @@
       "useful": true,
       "items": 0,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": null
@@ -140,10 +140,10 @@
       "useful": true,
       "items": 25,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-10T12:00:00Z"
+      "newest_item": "2026-12-14T12:00:00Z"
     },
     {
       "id": "usgs",
@@ -155,9 +155,9 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 3,
+      "items": 2,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-13T21:13:20Z"
@@ -174,10 +174,10 @@
       "useful": true,
       "items": 160,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T01:08:07Z"
+      "newest_item": "2026-12-14T21:29:37Z"
     },
     {
       "id": "who",
@@ -191,7 +191,7 @@
       "useful": false,
       "items": 83,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-10-10T07:49:45Z"
@@ -208,7 +208,7 @@
       "useful": true,
       "items": 160,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-11T18:30:00Z"
@@ -220,15 +220,15 @@
       "source_class": "primary_official",
       "reliability": 0.96,
       "enabled": true,
-      "status": "healthy",
-      "reachable": true,
-      "useful": true,
-      "items": 10,
-      "error": null,
+      "status": "failed",
+      "reachable": false,
+      "useful": false,
+      "items": 0,
+      "error": "HTTPError: HTTP Error 429: Too Many Requests",
       "last_success": "2026-12-14T05:39:17Z",
-      "last_failure": null,
-      "consecutive_failures": 0,
-      "newest_item": "2026-12-13T16:59:26Z"
+      "last_failure": "2026-12-14T23:25:13Z",
+      "consecutive_failures": 1,
+      "newest_item": null
     },
     {
       "id": "noaa",
@@ -242,7 +242,7 @@
       "useful": false,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-04T18:50:53Z"
@@ -257,12 +257,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 3,
+      "items": 8,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T03:53:06Z"
+      "newest_item": "2026-12-14T23:00:07Z"
     },
     {
       "id": "eu_commission",
@@ -276,10 +276,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T23:09:55Z"
+      "newest_item": "2026-12-14T19:24:26Z"
     },
     {
       "id": "ukhsa",
@@ -293,10 +293,10 @@
       "useful": true,
       "items": 20,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-11T12:00:00Z"
+      "newest_item": "2026-12-14T17:23:12Z"
     },
     {
       "id": "fcdo",
@@ -310,10 +310,10 @@
       "useful": true,
       "items": 20,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-12T17:18:00Z"
+      "newest_item": "2026-12-14T16:38:42Z"
     },
     {
       "id": "uk_mod",
@@ -327,10 +327,10 @@
       "useful": true,
       "items": 20,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-12T11:59:01Z"
+      "newest_item": "2026-12-14T19:45:43Z"
     },
     {
       "id": "federal_reserve",
@@ -344,7 +344,7 @@
       "useful": true,
       "items": 20,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-11T16:00:00Z"
@@ -361,7 +361,7 @@
       "useful": true,
       "items": 17,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-14T00:00:00Z"
@@ -378,10 +378,10 @@
       "useful": true,
       "items": 20,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:03:23Z"
+      "newest_item": "2026-12-14T22:26:16Z"
     },
     {
       "id": "reuters_world",
@@ -393,12 +393,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 33,
+      "items": 37,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:18:08Z"
+      "newest_item": "2026-12-14T22:45:35Z"
     },
     {
       "id": "ap_top",
@@ -410,12 +410,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 10,
+      "items": 11,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:10:17Z"
+      "newest_item": "2026-12-14T22:26:58Z"
     },
     {
       "id": "afp_world",
@@ -427,12 +427,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 36,
+      "items": 35,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T04:59:53Z"
+      "newest_item": "2026-12-14T21:22:30Z"
     },
     {
       "id": "bbc_world",
@@ -444,12 +444,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 32,
+      "items": 26,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T01:45:17Z"
+      "newest_item": "2026-12-14T22:25:15Z"
     },
     {
       "id": "bbc_uk",
@@ -461,12 +461,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 31,
+      "items": 28,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T03:42:45Z"
+      "newest_item": "2026-12-14T22:02:39Z"
     },
     {
       "id": "guardian_world",
@@ -480,10 +480,10 @@
       "useful": true,
       "items": 45,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:34:31Z"
+      "newest_item": "2026-12-14T23:05:40Z"
     },
     {
       "id": "npr_world",
@@ -497,10 +497,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T22:28:54Z"
+      "newest_item": "2026-12-14T19:04:49Z"
     },
     {
       "id": "dw_world",
@@ -512,12 +512,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 12,
+      "items": 11,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T14:33:00Z"
+      "newest_item": "2026-12-14T21:34:00Z"
     },
     {
       "id": "france24",
@@ -531,10 +531,10 @@
       "useful": true,
       "items": 24,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T03:08:33Z"
+      "newest_item": "2026-12-14T21:19:27Z"
     },
     {
       "id": "aljazeera",
@@ -548,10 +548,10 @@
       "useful": true,
       "items": 25,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:17:33Z"
+      "newest_item": "2026-12-14T23:01:09Z"
     },
     {
       "id": "cbs_world",
@@ -565,10 +565,10 @@
       "useful": true,
       "items": 30,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T03:39:08Z"
+      "newest_item": "2026-12-14T21:49:15Z"
     },
     {
       "id": "abc_intl",
@@ -582,10 +582,10 @@
       "useful": true,
       "items": 25,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T03:23:17Z"
+      "newest_item": "2026-12-14T20:50:18Z"
     },
     {
       "id": "washington_post_world",
@@ -599,10 +599,10 @@
       "useful": true,
       "items": 16,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T22:11:00Z"
+      "newest_item": "2026-12-14T20:57:02Z"
     },
     {
       "id": "defense_news",
@@ -616,10 +616,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-11T21:01:42Z"
+      "newest_item": "2026-12-14T21:58:25Z"
     },
     {
       "id": "breaking_defense",
@@ -633,10 +633,10 @@
       "useful": true,
       "items": 15,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-12T02:01:21Z"
+      "newest_item": "2026-12-14T21:38:08Z"
     },
     {
       "id": "war_zone",
@@ -648,12 +648,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 45,
+      "items": 34,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-11T22:05:00Z"
+      "newest_item": "2026-12-14T20:59:58Z"
     },
     {
       "id": "bellingcat",
@@ -667,7 +667,7 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-05T15:58:33Z"
@@ -684,7 +684,7 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-11T13:07:34Z"
@@ -701,10 +701,10 @@
       "useful": true,
       "items": 15,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T15:26:13Z"
+      "newest_item": "2026-12-14T21:56:54Z"
     },
     {
       "id": "recorded_future",
@@ -718,10 +718,10 @@
       "useful": true,
       "items": 5,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-11T21:22:00Z"
+      "newest_item": "2026-12-14T20:00:00Z"
     },
     {
       "id": "securityweek",
@@ -735,10 +735,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-12T10:06:50Z"
+      "newest_item": "2026-12-14T14:27:10Z"
     },
     {
       "id": "maritime_exec",
@@ -750,12 +750,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 72,
+      "items": 76,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T13:00:00Z"
+      "newest_item": "2026-12-14T22:01:13Z"
     },
     {
       "id": "gcaptain",
@@ -769,10 +769,10 @@
       "useful": true,
       "items": 12,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T18:30:24Z"
+      "newest_item": "2026-12-14T21:31:22Z"
     },
     {
       "id": "spacenews",
@@ -784,9 +784,9 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 12,
+      "items": 11,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-12T01:10:18Z"
@@ -803,7 +803,7 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-11T15:32:46Z"
@@ -820,10 +820,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T05:01:50Z"
+      "newest_item": "2026-12-14T14:21:56Z"
     },
     {
       "id": "usni_news",
@@ -837,10 +837,10 @@
       "useful": true,
       "items": 30,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-12T00:01:06Z"
+      "newest_item": "2026-12-14T21:56:25Z"
     },
     {
       "id": "crisis_group",
@@ -849,12 +849,12 @@
       "source_class": "expert",
       "reliability": 0.88,
       "enabled": true,
-      "status": "healthy",
+      "status": "stale",
       "reachable": true,
-      "useful": true,
+      "useful": false,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-12-07T12:59:24Z"
@@ -871,7 +871,7 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-10-16T15:20:44Z"
@@ -888,7 +888,7 @@
       "useful": false,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
       "newest_item": "2026-03-26T13:49:41Z"
@@ -905,10 +905,10 @@
       "useful": true,
       "items": 15,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:16:22Z"
+      "newest_item": "2026-12-14T20:47:30Z"
     },
     {
       "id": "times_israel",
@@ -923,8 +923,8 @@
       "items": 0,
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "last_success": null,
-      "last_failure": "2026-12-14T05:39:17Z",
-      "consecutive_failures": 1190,
+      "last_failure": "2026-12-14T23:25:13Z",
+      "consecutive_failures": 1191,
       "newest_item": null
     },
     {
@@ -939,10 +939,10 @@
       "useful": true,
       "items": 50,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:19:15Z"
+      "newest_item": "2026-12-14T21:36:11Z"
     },
     {
       "id": "africa_news",
@@ -956,10 +956,10 @@
       "useful": true,
       "items": 50,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T21:24:43Z"
+      "newest_item": "2026-12-14T21:28:25Z"
     },
     {
       "id": "japan_times",
@@ -973,10 +973,10 @@
       "useful": true,
       "items": 30,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:25:00Z"
+      "newest_item": "2026-12-14T23:00:00Z"
     },
     {
       "id": "abc_australia",
@@ -990,10 +990,10 @@
       "useful": true,
       "items": 25,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:16:02Z"
+      "newest_item": "2026-12-14T23:20:19Z"
     },
     {
       "id": "sky_world",
@@ -1007,10 +1007,10 @@
       "useful": true,
       "items": 10,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T02:23:00Z"
+      "newest_item": "2026-12-14T11:01:00Z"
     },
     {
       "id": "tass",
@@ -1022,12 +1022,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 73,
+      "items": 100,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T04:35:43Z"
+      "newest_item": "2026-12-14T22:40:01Z"
     },
     {
       "id": "globalvoices",
@@ -1041,10 +1041,10 @@
       "useful": true,
       "items": 15,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-13T00:00:00Z"
+      "newest_item": "2026-12-14T06:00:48Z"
     },
     {
       "id": "google_weak_signal",
@@ -1056,12 +1056,12 @@
       "status": "healthy",
       "reachable": true,
       "useful": true,
-      "items": 48,
+      "items": 49,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:17:29Z"
+      "newest_item": "2026-12-14T22:56:16Z"
     },
     {
       "id": "reddit_worldnews",
@@ -1076,8 +1076,8 @@
       "items": 0,
       "error": "HTTPError: HTTP Error 429: Too Many Requests",
       "last_success": "2026-11-17T09:10:30Z",
-      "last_failure": "2026-12-14T05:39:17Z",
-      "consecutive_failures": 70,
+      "last_failure": "2026-12-14T23:25:13Z",
+      "consecutive_failures": 71,
       "newest_item": null
     },
     {
@@ -1092,10 +1092,10 @@
       "useful": true,
       "items": 100,
       "error": null,
-      "last_success": "2026-12-14T05:39:17Z",
+      "last_success": "2026-12-14T23:25:13Z",
       "last_failure": null,
       "consecutive_failures": 0,
-      "newest_item": "2026-12-14T05:21:21Z"
+      "newest_item": "2026-12-14T23:22:24Z"
     },
     {
       "id": "xinhua",
@@ -1115,30 +1115,30 @@
       "newest_item": null
     }
   ],
-  "fetched_items": 1797,
-  "new_observations": 522,
-  "future_dated_items_rejected": 1,
-  "observation_count": 141534,
-  "claim_count": 107730,
-  "active_claim_count": 6441,
+  "fetched_items": 1805,
+  "new_observations": 759,
+  "future_dated_items_rejected": 0,
+  "observation_count": 142293,
+  "claim_count": 108390,
+  "active_claim_count": 6356,
   "claim_status_counts": {
-    "CONFIRMED": 137,
-    "CREDIBLE REPORT": 1517,
-    "EARLY WARNING": 431,
-    "SPECULATIVE": 994,
-    "UNVERIFIED CLAIM": 9187,
-    "REFUTED": 442,
-    "DORMANT": 95022
+    "CONFIRMED": 144,
+    "CREDIBLE REPORT": 1507,
+    "EARLY WARNING": 408,
+    "SPECULATIVE": 967,
+    "UNVERIFIED CLAIM": 9119,
+    "REFUTED": 444,
+    "DORMANT": 95801
   },
   "confidence_distribution": {
-    "0-19": 487,
-    "20-39": 38386,
-    "40-59": 63657,
-    "60-79": 5120,
-    "80-100": 80
+    "0-19": 490,
+    "20-39": 38573,
+    "40-59": 64083,
+    "60-79": 5163,
+    "80-100": 81
   },
-  "anomaly_count": 16,
-  "historical_memory_count": 110640,
+  "anomaly_count": 18,
+  "historical_memory_count": 111302,
   "update_frequency_minutes": 30,
   "collection_blind_spots": [
     {
@@ -1147,7 +1147,17 @@
       "error": null
     },
     {
+      "source": "NASA Breaking News",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
       "source": "NOAA News",
+      "status": "stale",
+      "error": null
+    },
+    {
+      "source": "International Crisis Group",
       "status": "stale",
       "error": null
     },
