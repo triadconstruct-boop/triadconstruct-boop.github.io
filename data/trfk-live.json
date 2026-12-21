@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T06:14:05Z",
+  "generated_at": "2026-12-21T16:06:42Z",
   "claims": [
     {
       "id": "claim-d3225a143ac50e655b",
@@ -43,7 +43,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 73,
+        "recency": 71,
         "evidence_type": 73,
         "historical_reliability": 78,
         "claim_maturity": 41
@@ -182,7 +182,7 @@
           ]
         },
         {
-          "claim_id": "claim-881ad09ae9049b819c",
+          "claim_id": "claim-de0e3aeb49cfd09d5d",
           "shared_actors": [
             "UNITED STATES"
           ],
@@ -191,6 +191,7 @@
             "UNITED STATES"
           ],
           "domains": [
+            "POLITICAL",
             "WAR"
           ]
         },
@@ -205,18 +206,6 @@
           "domains": [
             "NUCLEAR",
             "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8bc47f7cf4524f6250",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "CYBER"
           ]
         },
         {
@@ -243,7 +232,17 @@
           ]
         },
         {
-          "claim_id": "claim-67bd608345d78a274b",
+          "claim_id": "claim-b49a85cb5cd2607c73",
+          "shared_actors": [],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "POLITICAL"
+          ]
+        },
+        {
+          "claim_id": "claim-55ce238fd615523b18",
           "shared_actors": [
             "UNITED STATES"
           ],
@@ -255,7 +254,7 @@
           ]
         },
         {
-          "claim_id": "claim-4fc9a988129bf7c0c9",
+          "claim_id": "claim-67bd608345d78a274b",
           "shared_actors": [
             "UNITED STATES"
           ],
@@ -274,19 +273,6 @@
           ],
           "domains": [
             "HUMANITARIAN",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-9ed9070b0e390bc9f9",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "SECURITY",
             "WAR"
           ]
         },
@@ -312,11 +298,21 @@
           "domains": [
             "NUCLEAR"
           ]
+        },
+        {
+          "claim_id": "claim-36a05ed707f97cb515",
+          "shared_actors": [],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "POLITICAL"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-a3481d9fc55e5bf8",
-        "anomaly-fa00e134912a3481"
+        "anomaly-76f074a4c29097d0",
+        "anomaly-c191bdd9ef1303f3"
       ],
       "threat_score": 3,
       "watch_priority": 59,
@@ -327,6 +323,110 @@
         "independent_roots": 1,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-17T18:50:22Z"
+      }
+    },
+    {
+      "id": "claim-f29f903bbe9c8c0d82",
+      "headline": "Thailand finds 240 migrants on uninhabited islands amid human trafficking probe",
+      "signature_tokens": [
+        "240",
+        "finds",
+        "human",
+        "islands",
+        "migrants",
+        "probe",
+        "thailand",
+        "trafficking",
+        "uninhabited"
+      ],
+      "observation_ids": [
+        "ec986694997f55917614"
+      ],
+      "first_seen": "2026-12-21T16:06:42Z",
+      "last_seen": "2026-12-21T16:06:42Z",
+      "material_time": "2026-12-21T14:20:08Z",
+      "domains": [
+        "TRAFFICKING"
+      ],
+      "regions": [
+        "GLOBAL"
+      ],
+      "actors": [],
+      "state": "SPECULATIVE",
+      "confidence": 58,
+      "confidence_direction": "NEW",
+      "confidence_components": {
+        "source_quality": 80,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 47,
+        "recency": 100,
+        "evidence_type": 67,
+        "historical_reliability": 80,
+        "claim_maturity": 35
+      },
+      "classification_reason": "The claim is explicitly conditional, alleged, or speculative and remains labeled as such.",
+      "supporting_observation_ids": [
+        "ec986694997f55917614"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "sources": [
+        "Euronews"
+      ],
+      "provenance_roots": [
+        "euronews"
+      ],
+      "evidence": [
+        {
+          "observation_id": "ec986694997f55917614",
+          "title": "Thailand finds 240 migrants on uninhabited islands amid human trafficking probe",
+          "source": "Euronews",
+          "source_class": "regional_local",
+          "provenance_root": "euronews",
+          "stance": "speculation",
+          "published": "2026-12-21T14:20:08Z",
+          "url": "https://www.euronews.com/2026/12/21/thailand-finds-240-migrants-on-uninhabited-islands-amid-human-trafficking-probe",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "Thailand finds 240 migrants on uninhabited islands amid human trafficking probe",
+        "plausible_explanations": [
+          "A genuine TRAFFICKING development involving the reported actors is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related TRAFFICKING indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [],
+      "cross_domain_links": [],
+      "anomaly_ids": [],
+      "threat_score": 2,
+      "watch_priority": 26,
+      "audit": {
+        "reason": "The claim is explicitly conditional, alleged, or speculative and remains labeled as such.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-21T14:20:08Z"
       }
     },
     {
@@ -359,7 +459,7 @@
       ],
       "actors": [],
       "state": "SPECULATIVE",
-      "confidence": 60,
+      "confidence": 59,
       "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 84,
@@ -367,10 +467,10 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 47,
-        "recency": 93,
+        "recency": 88,
         "evidence_type": 79,
         "historical_reliability": 84,
-        "claim_maturity": 36
+        "claim_maturity": 37
       },
       "classification_reason": "The claim is explicitly conditional, alleged, or speculative and remains labeled as such.",
       "supporting_observation_ids": [
