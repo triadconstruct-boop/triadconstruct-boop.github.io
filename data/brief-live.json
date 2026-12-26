@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:40:53Z",
+  "generated_at": "2026-12-26T09:05:49Z",
   "top_claims": [
     {
       "id": "claim-0eda7bd7ea1fe98452",
@@ -48,7 +48,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 95,
+        "recency": 92,
         "evidence_type": 12,
         "historical_reliability": 20,
         "claim_maturity": 25
@@ -210,6 +210,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -236,21 +251,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -359,8 +359,8 @@
       ],
       "anomaly_ids": [
         "anomaly-1f5e3eb078779e81",
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 4,
       "watch_priority": 77,
@@ -375,27 +375,27 @@
     },
     {
       "id": "claim-880a915a7bda7d32dd",
-      "headline": "Russian missiles strike residential building, critical infrastructure in Kyiv shortly after Christmas ceasefire ends",
+      "headline": "Russian missiles strike Kyiv after Christmas ceasefire ends - Latest news from Azerbaijan",
       "signature_tokens": [
-        "building",
+        "azerbaijan",
         "ceasefire",
         "christmas",
-        "critical",
         "ends",
-        "infrastructure",
         "kyiv",
+        "latest",
         "missiles",
-        "residential",
         "russian",
-        "shortly",
         "strike"
       ],
       "observation_ids": [
-        "7c0fa1dd52ba2bc9f231"
+        "7c0fa1dd52ba2bc9f231",
+        "56b09b9df9ddf2dfced1",
+        "405368ddc72cdbbd10de",
+        "056cd2fed1b644af0704"
       ],
       "first_seen": "2026-12-26T02:40:53Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-25T22:21:48Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T06:45:47Z",
       "domains": [
         "INFRA",
         "WAR"
@@ -410,34 +410,76 @@
         "UKRAINE",
         "UNITED STATES"
       ],
-      "state": "CREDIBLE REPORT",
-      "confidence": 61,
-      "confidence_direction": "NEW",
+      "state": "CONFIRMED",
+      "confidence": 90,
+      "confidence_direction": "UP",
       "confidence_components": {
-        "source_quality": 79,
-        "independence": 25,
-        "corroboration": 22,
+        "source_quality": 86,
+        "independence": 100,
+        "corroboration": 100,
         "contradiction": 0,
-        "specificity": 78,
+        "specificity": 80,
         "recency": 100,
-        "evidence_type": 67,
-        "historical_reliability": 79,
-        "claim_maturity": 35
+        "evidence_type": 79,
+        "historical_reliability": 84,
+        "claim_maturity": 68
       },
-      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
       "supporting_observation_ids": [
-        "7c0fa1dd52ba2bc9f231"
+        "7c0fa1dd52ba2bc9f231",
+        "56b09b9df9ddf2dfced1",
+        "405368ddc72cdbbd10de",
+        "056cd2fed1b644af0704"
       ],
       "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
+      "source_count": 4,
+      "independent_provenance_count": 4,
       "sources": [
-        "Kyiv Independent"
+        "Agence France-Presse",
+        "Al Jazeera English",
+        "Kyiv Independent",
+        "The Guardian World"
       ],
       "provenance_roots": [
-        "kyiv_independent"
+        "aljazeera",
+        "guardian_world",
+        "kyiv_independent",
+        "wire:afp_world"
       ],
       "evidence": [
+        {
+          "observation_id": "056cd2fed1b644af0704",
+          "title": "Russian missiles strike Kyiv after Christmas ceasefire ends - Latest news from Azerbaijan",
+          "source": "Agence France-Presse",
+          "source_class": "wire",
+          "provenance_root": "wire:afp_world",
+          "stance": "report",
+          "published": "2026-12-26T06:45:47Z",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSjlYYXllMXJXNUN4bS05S0hnQ01kOF82VHl6bjdFdUVSWUZYSFJBQjlDOENqVUVLcmhTdVI2V3NSVTVtSlY4VEZMbWR0NU1HZTBQNXBfanhiSHBLQ0c1ZlpwblRQNHZMTWRHWUpfRHR5Y256TjlDVDloSW1KYVpRRUhPRFIzeG8?oc=5",
+          "discovery_only": false
+        },
+        {
+          "observation_id": "405368ddc72cdbbd10de",
+          "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+          "source": "The Guardian World",
+          "source_class": "established_media",
+          "provenance_root": "guardian_world",
+          "stance": "report",
+          "published": "2026-12-26T05:10:34Z",
+          "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+          "discovery_only": false
+        },
+        {
+          "observation_id": "56b09b9df9ddf2dfced1",
+          "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
+          "source": "Al Jazeera English",
+          "source_class": "established_media",
+          "provenance_root": "aljazeera",
+          "stance": "report",
+          "published": "2026-12-26T03:26:31Z",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends?traffic_source=rss",
+          "discovery_only": false
+        },
         {
           "observation_id": "7c0fa1dd52ba2bc9f231",
           "title": "Russian missiles strike residential building, critical infrastructure in Kyiv shortly after Christmas ceasefire ends",
@@ -453,7 +495,7 @@
       "state_affiliated_reporting": false,
       "discovery_only": false,
       "branch_analysis": {
-        "current_observation": "Russian missiles strike residential building, critical infrastructure in Kyiv shortly after Christmas ceasefire ends",
+        "current_observation": "Russian missiles strike Kyiv after Christmas ceasefire ends - Latest news from Azerbaijan",
         "plausible_explanations": [
           "A genuine INFRA/WAR development involving RUSSIA, UKRAINE, UNITED STATES is unfolding as reported.",
           "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
@@ -475,53 +517,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-51f39eca5dc5322cd8",
-          "headline": "Report: Pentagon is Considering $15 Billion Loan to Navy Parts Supplier",
-          "material_time": "2026-11-26T02:16:00Z",
-          "shared_domains": [
-            "INFRA"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -535,9 +561,25 @@
           ]
         },
         {
-          "claim_id": "claim-9dee4e88a5039e0263",
-          "headline": "No good news from US on accelerating air defense missile deliveries, Zelensky says",
-          "material_time": "2026-11-25T23:05:31Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
           "shared_domains": [
             "WAR"
           ],
@@ -625,21 +667,6 @@
           ]
         },
         {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-c27e1c80e7248cb71b",
           "shared_actors": [
             "UNITED STATES"
@@ -722,22 +749,35 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-f965a14fdbb7046d3d",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "SECURITY"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b",
-        "anomaly-ea1a080ffe3ca486"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2",
+        "anomaly-e19fa481c35abf62"
       ],
-      "threat_score": 21,
-      "watch_priority": 69,
+      "threat_score": 42,
+      "watch_priority": 75,
       "audit": {
-        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "support_count": 1,
+        "reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
+        "support_count": 4,
         "contradiction_count": 0,
-        "independent_roots": 1,
+        "independent_roots": 4,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-25T22:21:48Z"
+        "material_time_used_for_decay": "2026-12-26T06:45:47Z"
       }
     },
     {
@@ -778,15 +818,15 @@
         "UKRAINE"
       ],
       "state": "CONFIRMED",
-      "confidence": 91,
-      "confidence_direction": "UP",
+      "confidence": 90,
+      "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 86,
         "independence": 100,
         "corroboration": 100,
         "contradiction": 0,
         "specificity": 82,
-        "recency": 95,
+        "recency": 92,
         "evidence_type": 79,
         "historical_reliability": 84,
         "claim_maturity": 100
@@ -922,39 +962,65 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-e7deea2ff6833ec073",
+          "headline": "What we know about Putin’s combined Q&A event, major news conference set for December 10",
+          "material_time": "2026-11-26T08:50:42Z",
           "shared_domains": [
-            "WAR"
+            "POLITICAL"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-5e3c2e4f743d0bb598",
-          "headline": "Russia loses over 7 lakh soldiers in Ukraine war, claims: Kremlin rejects casualty estimate, says only Defe... - Bhaskar English",
-          "material_time": "2026-11-26T02:16:53Z",
+          "claim_id": "claim-5ad3e7ea6ba3953d68",
+          "headline": "Lukoil invests about $10 bln annually in Russian projects — founder",
+          "material_time": "2026-11-26T08:50:17Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-4f8591567bcfb05119",
+          "headline": "Kremlin addresses European ultimatum, response to Russia’s invitation for talks",
+          "material_time": "2026-11-26T08:31:58Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-3e1a3c9e711f4a3d70",
+          "headline": "FACTBOX: What we know about Ukrainian drone attacks on Russian regions, 343 drones downed",
+          "material_time": "2026-11-26T08:30:41Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -965,36 +1031,6 @@
           "shared_regions": [
             "RUSSIA",
             "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-5b00f209403aeebcd1",
-          "headline": "OPEC blames EU for COP31 collapse",
-          "material_time": "2026-11-26T01:18:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
           ]
         }
       ],
@@ -1029,6 +1065,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -1055,21 +1106,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -1177,8 +1213,8 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 46,
       "watch_priority": 68,
@@ -1226,14 +1262,14 @@
       ],
       "state": "CREDIBLE REPORT",
       "confidence": 72,
-      "confidence_direction": "UP",
+      "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 84,
         "independence": 52,
         "corroboration": 52,
         "contradiction": 0,
         "specificity": 72,
-        "recency": 100,
+        "recency": 99,
         "evidence_type": 79,
         "historical_reliability": 84,
         "claim_maturity": 46
@@ -1303,23 +1339,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1333,9 +1383,9 @@
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1349,23 +1399,9 @@
           ]
         },
         {
-          "claim_id": "claim-9dee4e88a5039e0263",
-          "headline": "No good news from US on accelerating air defense missile deliveries, Zelensky says",
-          "material_time": "2026-11-25T23:05:31Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-acfa073fa27b1b0445",
-          "headline": "Iran denounces U.S. use of AI in war",
-          "material_time": "2026-11-25T22:03:17Z",
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1423,6 +1459,23 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -1449,21 +1502,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -1559,9 +1597,9 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b",
-        "anomaly-ea1a080ffe3ca486"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2",
+        "anomaly-e19fa481c35abf62"
       ],
       "threat_score": 21,
       "watch_priority": 61,
@@ -1572,6 +1610,390 @@
         "independent_roots": 2,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-26T02:03:46Z"
+      }
+    },
+    {
+      "id": "claim-0e0f83fcc6970d8421",
+      "headline": "Russia attacks Kyiv with missiles after ceasefire ends, mayor says",
+      "signature_tokens": [
+        "attacks",
+        "ceasefire",
+        "ends",
+        "kyiv",
+        "mayor",
+        "missiles",
+        "russia"
+      ],
+      "observation_ids": [
+        "6344b9c82881a75d3ca1",
+        "fc5bafdd00bba88ad727"
+      ],
+      "first_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T07:46:50Z",
+      "domains": [
+        "WAR"
+      ],
+      "regions": [
+        "RUSSIA",
+        "UKRAINE",
+        "UNITED STATES"
+      ],
+      "actors": [
+        "RUSSIA",
+        "UKRAINE",
+        "UNITED STATES"
+      ],
+      "state": "CREDIBLE REPORT",
+      "confidence": 72,
+      "confidence_direction": "NEW",
+      "confidence_components": {
+        "source_quality": 82,
+        "independence": 52,
+        "corroboration": 52,
+        "contradiction": 0,
+        "specificity": 72,
+        "recency": 100,
+        "evidence_type": 79,
+        "historical_reliability": 82,
+        "claim_maturity": 46
+      },
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "supporting_observation_ids": [
+        "6344b9c82881a75d3ca1",
+        "fc5bafdd00bba88ad727"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 2,
+      "independent_provenance_count": 2,
+      "sources": [
+        "CBS News World",
+        "Kyiv Independent"
+      ],
+      "provenance_roots": [
+        "cbs_world",
+        "kyiv_independent"
+      ],
+      "evidence": [
+        {
+          "observation_id": "fc5bafdd00bba88ad727",
+          "title": "Russia attacks Kyiv with missiles after ceasefire ends, mayor says",
+          "source": "CBS News World",
+          "source_class": "established_media",
+          "provenance_root": "cbs_world",
+          "stance": "report",
+          "published": "2026-12-26T07:46:50Z",
+          "url": "https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks",
+          "discovery_only": false
+        },
+        {
+          "observation_id": "6344b9c82881a75d3ca1",
+          "title": "1 killed, 13 injured in Kyiv after Russia attacks energy infrastructure shortly after Christmas ceasefire ends",
+          "source": "Kyiv Independent",
+          "source_class": "regional_local",
+          "provenance_root": "kyiv_independent",
+          "stance": "report",
+          "published": "2026-12-25T22:21:48Z",
+          "url": "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "Russia attacks Kyiv with missiles after ceasefire ends, mayor says",
+        "plausible_explanations": [
+          "A genuine WAR development involving RUSSIA, UKRAINE, UNITED STATES is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-0eda7bd7ea1fe98452",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "CYBER",
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-3b570600296e034a89",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "NUCLEAR",
+            "TERRORISM",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-3ccec90ad9abe9497a",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-a2ae5b0fd209535269",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-d2a65f0e0bf13c3fe4",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-abacd42df6c7199e2f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-9a68cbb66f6b537e30",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "SPACE",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-effea64a966f0f2e29",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-f965a14fdbb7046d3d",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "SECURITY"
+          ]
+        },
+        {
+          "claim_id": "claim-bf061467ca8d5c3ef9",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "SECURITY"
+          ]
+        },
+        {
+          "claim_id": "claim-667e56db9d4075757f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2",
+        "anomaly-e19fa481c35abf62"
+      ],
+      "threat_score": 19,
+      "watch_priority": 58,
+      "audit": {
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "support_count": 2,
+        "contradiction_count": 0,
+        "independent_roots": 2,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-26T07:46:50Z"
       }
     },
     {
@@ -1595,7 +2017,7 @@
         "b3337f11c0c536d7704b"
       ],
       "first_seen": "2026-12-24T17:43:29Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T22:31:41Z",
       "domains": [
         "WAR"
@@ -1611,7 +2033,7 @@
         "UNITED STATES"
       ],
       "state": "CREDIBLE REPORT",
-      "confidence": 90,
+      "confidence": 89,
       "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 88,
@@ -1619,10 +2041,10 @@
         "corroboration": 100,
         "contradiction": 0,
         "specificity": 75,
-        "recency": 100,
+        "recency": 97,
         "evidence_type": 79,
         "historical_reliability": 87,
-        "claim_maturity": 68
+        "claim_maturity": 69
       },
       "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
       "supporting_observation_ids": [
@@ -1717,23 +2139,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1747,9 +2183,9 @@
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1763,23 +2199,9 @@
           ]
         },
         {
-          "claim_id": "claim-9dee4e88a5039e0263",
-          "headline": "No good news from US on accelerating air defense missile deliveries, Zelensky says",
-          "material_time": "2026-11-25T23:05:31Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-acfa073fa27b1b0445",
-          "headline": "Iran denounces U.S. use of AI in war",
-          "material_time": "2026-11-25T22:03:17Z",
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
           "shared_domains": [
             "WAR"
           ],
@@ -1837,6 +2259,23 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -1863,21 +2302,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -1973,9 +2397,9 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b",
-        "anomaly-ea1a080ffe3ca486"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2",
+        "anomaly-e19fa481c35abf62"
       ],
       "threat_score": 21,
       "watch_priority": 58,
@@ -2008,8 +2432,8 @@
         "da2db3d2584a969f4491"
       ],
       "first_seen": "2026-12-24T17:43:29Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-26T00:52:16Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T07:22:14Z",
       "domains": [
         "POLITICAL",
         "WAR"
@@ -2066,7 +2490,7 @@
           "source_class": "wire",
           "provenance_root": "wire:ap_top",
           "stance": "report",
-          "published": "2026-12-26T00:52:16Z",
+          "published": "2026-12-26T07:22:14Z",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPREo5QmxJX1BDSG9LU1RGSzZXX1kyR1pQMFBGSWRmVXI1am5CRk1YQkg1RDhnRGZiejBnR3ZKOTRIMTR2QVFpVnV3aWszNzVwSnBIT3JqaXcwZ0FPaWRJSk5Ya3RWLXhvN3NHc2IwSHdjZGpqYW5tSnc4R3pFUUJhOXVRMVREX243OGo0bUJTSGlYcnFRdTB3?oc=5",
           "discovery_only": false
         },
@@ -2129,39 +2553,65 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-e7deea2ff6833ec073",
+          "headline": "What we know about Putin’s combined Q&A event, major news conference set for December 10",
+          "material_time": "2026-11-26T08:50:42Z",
           "shared_domains": [
-            "WAR"
+            "POLITICAL"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-5e3c2e4f743d0bb598",
-          "headline": "Russia loses over 7 lakh soldiers in Ukraine war, claims: Kremlin rejects casualty estimate, says only Defe... - Bhaskar English",
-          "material_time": "2026-11-26T02:16:53Z",
+          "claim_id": "claim-5ad3e7ea6ba3953d68",
+          "headline": "Lukoil invests about $10 bln annually in Russian projects — founder",
+          "material_time": "2026-11-26T08:50:17Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-4f8591567bcfb05119",
+          "headline": "Kremlin addresses European ultimatum, response to Russia’s invitation for talks",
+          "material_time": "2026-11-26T08:31:58Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-3e1a3c9e711f4a3d70",
+          "headline": "FACTBOX: What we know about Ukrainian drone attacks on Russian regions, 343 drones downed",
+          "material_time": "2026-11-26T08:30:41Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -2172,36 +2622,6 @@
           "shared_regions": [
             "RUSSIA",
             "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-5b00f209403aeebcd1",
-          "headline": "OPEC blames EU for COP31 collapse",
-          "material_time": "2026-11-26T01:18:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
           ]
         }
       ],
@@ -2236,6 +2656,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -2262,21 +2697,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -2384,8 +2804,8 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 24,
       "watch_priority": 57,
@@ -2395,7 +2815,7 @@
         "contradiction_count": 0,
         "independent_roots": 4,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-26T00:52:16Z"
+        "material_time_used_for_decay": "2026-12-26T07:22:14Z"
       }
     },
     {
@@ -2413,7 +2833,7 @@
         "476261b05a60385efab8"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T11:48:19Z",
       "domains": [
         "WAR"
@@ -2433,7 +2853,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 95,
+        "recency": 92,
         "evidence_type": 67,
         "historical_reliability": 72,
         "claim_maturity": 36
@@ -2489,6 +2909,20 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
           "claim_id": "claim-9dee4e88a5039e0263",
           "headline": "No good news from US on accelerating air defense missile deliveries, Zelensky says",
           "material_time": "2026-11-25T23:05:31Z",
@@ -2543,36 +2977,9 @@
           "shared_regions": [
             "UNITED STATES"
           ]
-        },
-        {
-          "claim_id": "claim-633c2d261c926b5fd5",
-          "headline": "US Air Force buys final KC-46 lot under Boeing’s original tanker deal",
-          "material_time": "2026-11-25T14:58:13Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
         }
       ],
       "cross_domain_links": [
-        {
-          "claim_id": "claim-f965a14fdbb7046d3d",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "SECURITY"
-          ]
-        },
         {
           "claim_id": "claim-880a915a7bda7d32dd",
           "shared_actors": [
@@ -2584,6 +2991,19 @@
           "domains": [
             "INFRA",
             "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-f965a14fdbb7046d3d",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "SECURITY"
           ]
         },
         {
@@ -2613,18 +3033,6 @@
             "INFRA",
             "SECURITY",
             "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-da6978e8414caf797c",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "CYBER"
           ]
         },
         {
@@ -2716,10 +3124,22 @@
             "SPACE",
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-5e085df8be67919d4a",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "ECONOMIC"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-ea1a080ffe3ca486"
+        "anomaly-e19fa481c35abf62"
       ],
       "threat_score": 7,
       "watch_priority": 57,
@@ -2730,384 +3150,6 @@
         "independent_roots": 1,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-25T11:48:19Z"
-      }
-    },
-    {
-      "id": "claim-ddff51b8461f8f98b6",
-      "headline": "Live: NATO chief slams Finland airspace violation as 'dangerous' result of Russia-Ukraine war",
-      "signature_tokens": [
-        "airspace",
-        "chief",
-        "dangerous",
-        "finland",
-        "live",
-        "nato",
-        "result",
-        "russia-ukraine",
-        "slams",
-        "violation",
-        "war"
-      ],
-      "observation_ids": [
-        "05fb1f35899762fa5910"
-      ],
-      "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-25T17:32:23Z",
-      "material_time": "2026-12-25T06:18:22Z",
-      "domains": [
-        "WAR"
-      ],
-      "regions": [
-        "EUROPE",
-        "RUSSIA",
-        "UKRAINE"
-      ],
-      "actors": [
-        "NATO",
-        "RUSSIA",
-        "UKRAINE"
-      ],
-      "state": "CREDIBLE REPORT",
-      "confidence": 64,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 84,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 88,
-        "recency": 92,
-        "evidence_type": 79,
-        "historical_reliability": 84,
-        "claim_maturity": 36
-      },
-      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-      "supporting_observation_ids": [
-        "05fb1f35899762fa5910"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "sources": [
-        "France 24 World"
-      ],
-      "provenance_roots": [
-        "france24"
-      ],
-      "evidence": [
-        {
-          "observation_id": "05fb1f35899762fa5910",
-          "title": "Live: NATO chief slams Finland airspace violation as 'dangerous' result of Russia-Ukraine war",
-          "source": "France 24 World",
-          "source_class": "established_media",
-          "provenance_root": "france24",
-          "stance": "allegation",
-          "published": "2026-12-25T06:18:22Z",
-          "url": "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": false,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "Live: NATO chief slams Finland airspace violation as 'dangerous' result of Russia-Ukraine war",
-        "plausible_explanations": [
-          "A genuine WAR development involving NATO, RUSSIA, UKRAINE is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-4c8bd9bedb397e056a",
-          "headline": "NATO expects US to postpone decision on withdrawing troops from Europe — news agency",
-          "material_time": "2026-11-26T01:15:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "NATO"
-          ],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-0eda7bd7ea1fe98452",
-          "shared_actors": [
-            "NATO",
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "EUROPE",
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "CYBER",
-            "INFRA"
-          ]
-        },
-        {
-          "claim_id": "claim-3b570600296e034a89",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "NUCLEAR",
-            "TERRORISM",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-3ccec90ad9abe9497a",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-a2ae5b0fd209535269",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-d2a65f0e0bf13c3fe4",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-abacd42df6c7199e2f",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-9a68cbb66f6b537e30",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "SPACE",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-effea64a966f0f2e29",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-bf061467ca8d5c3ef9",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "EUROPE",
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "INFRA",
-            "SECURITY"
-          ]
-        },
-        {
-          "claim_id": "claim-667e56db9d4075757f",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-880a915a7bda7d32dd",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-1f5e3eb078779e81",
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
-      ],
-      "threat_score": 17,
-      "watch_priority": 57,
-      "audit": {
-        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-25T06:18:22Z"
       }
     },
     {
@@ -3130,11 +3172,12 @@
       ],
       "observation_ids": [
         "e4adfcafaa4d76666e51",
+        "98ee72527dd9e3495e73",
         "0271a5d6972fb0a3e255",
         "9ff8285a121136ce609b"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T22:54:57Z",
       "domains": [
         "WAR"
@@ -3150,22 +3193,23 @@
         "UKRAINE"
       ],
       "state": "CONFIRMED",
-      "confidence": 75,
+      "confidence": 77,
       "confidence_direction": "UP",
       "confidence_components": {
-        "source_quality": 90,
+        "source_quality": 93,
         "independence": 52,
-        "corroboration": 55,
+        "corroboration": 58,
         "contradiction": 0,
-        "specificity": 73,
-        "recency": 100,
+        "specificity": 72,
+        "recency": 98,
         "evidence_type": 79,
-        "historical_reliability": 90,
-        "claim_maturity": 57
+        "historical_reliability": 91,
+        "claim_maturity": 69
       },
       "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
       "supporting_observation_ids": [
         "e4adfcafaa4d76666e51",
+        "98ee72527dd9e3495e73",
         "0271a5d6972fb0a3e255",
         "9ff8285a121136ce609b"
       ],
@@ -3201,6 +3245,17 @@
           "stance": "report",
           "published": "2026-12-25T18:03:04Z",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE40YWNqSnQ4WWNhdHd0WFhpa3BhTnI4V0RvNkxMYVhYdjR4WEphTkREcFZvWlRSMnRxY1JlbzBXTW9mTllNWVVQanVPVXdrUFo0SlJUU2dZSDllaVdKU2FWMGZYUmRqQi1QdGp5TWxfT3N1SWhTWGJJbjN1T01aMjQ?oc=5",
+          "discovery_only": false
+        },
+        {
+          "observation_id": "98ee72527dd9e3495e73",
+          "title": "Russian cruise missile 'shot down in Finland's airspace' in 'serious and exceptional' escalation against Nato state - www.the-sun.com",
+          "source": "Agence France-Presse",
+          "source_class": "wire",
+          "provenance_root": "wire:afp_world",
+          "stance": "report",
+          "published": "2026-12-25T15:13:08Z",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TVExjMTJwLWVyMXdRaXptT0dlWVhHdW9UQ2RKaHJEU1R4SzBnZ1c3SDV2ZW5DLUpGVEFsMVFWaHlTNHlRZFFnc1N0amdOM045b2F3UC1Zd3VyQjZZWVRXU1hmMjZtZjl5elhyWm1lY0o1bkM3emctc2lfbTk2dw?oc=5",
           "discovery_only": false
         },
         {
@@ -3240,23 +3295,56 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
+            "NATO",
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "EUROPE",
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "NATO",
+            "RUSSIA",
             "UKRAINE"
           ],
           "shared_regions": [
+            "RUSSIA",
             "UKRAINE"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
           "shared_domains": [
             "WAR"
           ],
@@ -3270,39 +3358,9 @@
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-4c8bd9bedb397e056a",
-          "headline": "NATO expects US to postpone decision on withdrawing troops from Europe — news agency",
-          "material_time": "2026-11-26T01:15:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "NATO"
-          ],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
           "shared_domains": [
             "WAR"
           ],
@@ -3364,6 +3422,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -3390,21 +3463,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -3487,31 +3545,27 @@
           ]
         },
         {
-          "claim_id": "claim-880a915a7bda7d32dd",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
+          "claim_id": "claim-d99aac28d934adc8ac",
+          "shared_actors": [],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "EUROPE"
           ],
           "domains": [
-            "INFRA",
-            "WAR"
+            "POLITICAL",
+            "SECURITY"
           ]
         }
       ],
       "anomaly_ids": [
         "anomaly-1f5e3eb078779e81",
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 25,
       "watch_priority": 56,
       "audit": {
         "reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
-        "support_count": 3,
+        "support_count": 4,
         "contradiction_count": 0,
         "independent_roots": 2,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
@@ -3520,33 +3574,37 @@
     },
     {
       "id": "claim-391a0a3781048b0feb",
-      "headline": "Israeli hostage Tamir Nimrodi, abducted by Hamas, likely killed in IDF airstrike 2 days after Oct. 7 - New York Post",
+      "headline": "IDF Probe Finds Hostage Tamir Nimrodi Was Likely Killed in Gaza Airstrike Two Days After Oct . 7 Abduction",
       "signature_tokens": [
-        "abducted",
+        "abduction",
         "airstrike",
         "days",
-        "hamas",
+        "finds",
+        "gaza",
         "hostage",
         "idf",
-        "israeli",
         "killed",
         "likely",
         "nimrodi",
         "oct",
-        "post",
+        "probe",
         "tamir",
-        "york"
+        "two",
+        "was"
       ],
       "observation_ids": [
         "7a9444b45566c3f69288",
         "9f4098a3f31cf4991f1a",
         "606a9a2aeed76d229dc3",
+        "e540e26ccd43b4bcf0ef",
         "c4257902c83e92e73d65",
-        "429b34739616e2b70a12"
+        "429b34739616e2b70a12",
+        "d36726ef7ea371ad1350",
+        "a7aad62aae29c3104224"
       ],
       "first_seen": "2026-12-25T10:19:04Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-25T11:17:00Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-25T12:00:00Z",
       "domains": [
         "TERRORISM",
         "WAR"
@@ -3566,8 +3624,8 @@
         "independence": 25,
         "corroboration": 22,
         "contradiction": 0,
-        "specificity": 71,
-        "recency": 95,
+        "specificity": 70,
+        "recency": 92,
         "evidence_type": 12,
         "historical_reliability": 20,
         "claim_maturity": 25
@@ -3577,19 +3635,50 @@
         "7a9444b45566c3f69288",
         "9f4098a3f31cf4991f1a",
         "606a9a2aeed76d229dc3",
+        "e540e26ccd43b4bcf0ef",
         "c4257902c83e92e73d65",
-        "429b34739616e2b70a12"
+        "429b34739616e2b70a12",
+        "d36726ef7ea371ad1350",
+        "a7aad62aae29c3104224"
       ],
       "contradictory_observation_ids": [],
-      "source_count": 1,
+      "source_count": 4,
       "independent_provenance_count": 0,
       "sources": [
-        "GDELT Global Discovery"
+        "GDELT Global Discovery",
+        "clevelandjewishnews.com",
+        "haaretz.com",
+        "jns.org"
       ],
       "provenance_roots": [
-        "gdelt_global"
+        "clevelandjewishnews.com",
+        "gdelt_global",
+        "haaretz.com",
+        "jns.org"
       ],
       "evidence": [
+        {
+          "observation_id": "d36726ef7ea371ad1350",
+          "title": "IDF probe : Gaza hostage Tamir Nimrodi was likely killed in Israeli airstrike",
+          "source": "jns.org",
+          "source_class": "low_confidence",
+          "provenance_root": "jns.org",
+          "stance": "report",
+          "published": "2026-12-25T12:00:00Z",
+          "url": "https://www.jns.org/news/israel-news/idf-probe-gaza-hostage-tamir-nimrodi-was-likely-killed-in-israeli-airstrike",
+          "discovery_only": true
+        },
+        {
+          "observation_id": "a7aad62aae29c3104224",
+          "title": "IDF probe : Gaza hostage Tamir Nimrodi was likely killed in Israeli airstrike",
+          "source": "clevelandjewishnews.com",
+          "source_class": "low_confidence",
+          "provenance_root": "clevelandjewishnews.com",
+          "stance": "report",
+          "published": "2026-12-25T12:00:00Z",
+          "url": "https://www.clevelandjewishnews.com/jns/idf-probe-gaza-hostage-tamir-nimrodi-was-likely-killed-in-israeli-airstrike/article_6dd9a69c-19ef-5984-87fb-237336cafa82.html",
+          "discovery_only": true
+        },
         {
           "observation_id": "429b34739616e2b70a12",
           "title": "Israeli hostage Tamir Nimrodi, abducted by Hamas, likely killed in IDF airstrike 2 days after Oct. 7 - New York Post",
@@ -3610,6 +3699,17 @@
           "stance": "report",
           "published": "2026-12-25T10:20:32Z",
           "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdmFYa25ienkza3psMmlyYUdpZnhhaE9BaWJrQU5pbVlhNmlfSC16M0Q5UTRZcER5S1Q4MDRBU1k1clhxZmFmanRuWXhxdDdidUQ3RE5MSzJpWWg0UlB3SlFUTU1rRXdmTFBSejFzbnZlWjVvSVQ0VDZrUWoxTmE5Smo1bGdjNDNPOWRVWUZVYmM0cnltV1k4MXRpeV9BbnpFMkR2ck9pVWF6QmwyTVJtT2ltUHRPN29KdDFGNEJVRTI3QjFRNFB4YnF1OS1ldXcwc0VZV1c4aVJCbFF6?oc=5",
+          "discovery_only": true
+        },
+        {
+          "observation_id": "e540e26ccd43b4bcf0ef",
+          "title": "IDF Probe Finds Hostage Tamir Nimrodi Was Likely Killed in Gaza Airstrike Two Days After Oct . 7 Abduction",
+          "source": "haaretz.com",
+          "source_class": "low_confidence",
+          "provenance_root": "haaretz.com",
+          "stance": "report",
+          "published": "2026-12-25T10:15:00Z",
+          "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-25/ty-article/.premium/idf-probe-finds-hostage-likely-killed-in-gaza-airstrike-two-days-after-october-7/000001a2-ac03-d5f3-a9f3-bfb35f4b0000",
           "discovery_only": true
         },
         {
@@ -3649,7 +3749,7 @@
       "state_affiliated_reporting": false,
       "discovery_only": true,
       "branch_analysis": {
-        "current_observation": "Israeli hostage Tamir Nimrodi, abducted by Hamas, likely killed in IDF airstrike 2 days after Oct. 7 - New York Post",
+        "current_observation": "IDF Probe Finds Hostage Tamir Nimrodi Was Likely Killed in Gaza Airstrike Two Days After Oct . 7 Abduction",
         "plausible_explanations": [
           "A genuine TERRORISM/WAR development involving HAMAS, ISRAEL is unfolding as reported.",
           "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
@@ -3819,31 +3919,6 @@
           ]
         },
         {
-          "claim_id": "claim-8461a91e4166fbbcac",
-          "shared_actors": [
-            "ISRAEL"
-          ],
-          "shared_regions": [
-            "ISRAEL/PALESTINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-841858a3ff97d4cf16",
-          "shared_actors": [
-            "ISRAEL"
-          ],
-          "shared_regions": [
-            "ISRAEL/PALESTINE"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-b098af1160d5ae347e",
           "shared_actors": [
             "ISRAEL"
@@ -3882,6 +3957,18 @@
           ]
         },
         {
+          "claim_id": "claim-ed2867c14dd4d4330d",
+          "shared_actors": [
+            "ISRAEL"
+          ],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "ECONOMIC"
+          ]
+        },
+        {
           "claim_id": "claim-09b246e12016e330d6",
           "shared_actors": [
             "ISRAEL"
@@ -3893,21 +3980,407 @@
             "BIO",
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-19e2e9c1298a4883ef",
+          "shared_actors": [
+            "HAMAS",
+            "ISRAEL"
+          ],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "POLITICAL"
+          ]
         }
       ],
       "anomaly_ids": [
         "anomaly-e4e7eace0fdb4bdf",
-        "anomaly-988fd8bf009bd738"
+        "anomaly-e3fa3ed5664df610"
       ],
       "threat_score": 1,
       "watch_priority": 56,
       "audit": {
         "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-        "support_count": 5,
+        "support_count": 8,
         "contradiction_count": 0,
         "independent_roots": 0,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-25T11:17:00Z"
+        "material_time_used_for_decay": "2026-12-25T12:00:00Z"
+      }
+    },
+    {
+      "id": "claim-7dbb14f25dc090c4b8",
+      "headline": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
+      "signature_tokens": [
+        "christmas",
+        "ends",
+        "killed",
+        "kyiv",
+        "least",
+        "live",
+        "missiles",
+        "one",
+        "russian",
+        "strikes",
+        "truce",
+        "ukraine",
+        "war"
+      ],
+      "observation_ids": [
+        "dd301d3d8c8a583643a2"
+      ],
+      "first_seen": "2026-12-26T09:05:49Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T06:05:34Z",
+      "domains": [
+        "WAR"
+      ],
+      "regions": [
+        "RUSSIA",
+        "UKRAINE"
+      ],
+      "actors": [
+        "RUSSIA",
+        "UKRAINE"
+      ],
+      "state": "CREDIBLE REPORT",
+      "confidence": 66,
+      "confidence_direction": "NEW",
+      "confidence_components": {
+        "source_quality": 84,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 91,
+        "recency": 100,
+        "evidence_type": 79,
+        "historical_reliability": 84,
+        "claim_maturity": 35
+      },
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "supporting_observation_ids": [
+        "dd301d3d8c8a583643a2"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "sources": [
+        "France 24 World"
+      ],
+      "provenance_roots": [
+        "france24"
+      ],
+      "evidence": [
+        {
+          "observation_id": "dd301d3d8c8a583643a2",
+          "title": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
+          "source": "France 24 World",
+          "source_class": "established_media",
+          "provenance_root": "france24",
+          "stance": "report",
+          "published": "2026-12-26T06:05:34Z",
+          "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
+        "plausible_explanations": [
+          "A genuine WAR development involving RUSSIA, UKRAINE is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-0eda7bd7ea1fe98452",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "CYBER",
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-3b570600296e034a89",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "NUCLEAR",
+            "TERRORISM",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-3ccec90ad9abe9497a",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-a2ae5b0fd209535269",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-d2a65f0e0bf13c3fe4",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-abacd42df6c7199e2f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-9a68cbb66f6b537e30",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "SPACE",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-effea64a966f0f2e29",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-bf061467ca8d5c3ef9",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "SECURITY"
+          ]
+        },
+        {
+          "claim_id": "claim-667e56db9d4075757f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-b9330b263f0b7d531f",
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ],
+          "domains": [
+            "NUCLEAR",
+            "WAR"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
+      ],
+      "threat_score": 22,
+      "watch_priority": 54,
+      "audit": {
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-26T06:05:34Z"
       }
     },
     {
@@ -3953,7 +4426,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 99,
+        "recency": 95,
         "evidence_type": 12,
         "historical_reliability": 20,
         "claim_maturity": 25
@@ -4009,6 +4482,34 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-43cbcbdf5e9b1c6485",
+          "headline": "Over 700,000 Russian soldiers killed in Ukraine war? Leaked Rosstat records expose Moscow's... - Moneycontrol.com",
+          "material_time": "2026-11-26T03:34:12Z",
+          "shared_domains": [
+            "SECURITY"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-7d188119904cbe96df",
+          "headline": "South Africa's Biovac aims to dramatically increase vaccine production with help from an EU loan",
+          "material_time": "2026-11-26T02:45:00Z",
+          "shared_domains": [
+            "SECURITY"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "EUROPE"
+          ]
+        },
+        {
           "claim_id": "claim-eea9f8eedd33ebc8b8",
           "headline": "‘Russia wants more than Ukraine,’ Germany’s Merz warns – as it happened",
           "material_time": "2026-11-26T01:15:00Z",
@@ -4052,36 +4553,6 @@
           ],
           "shared_regions": [
             "RUSSIA"
-          ]
-        },
-        {
-          "claim_id": "claim-028dcb39abcfc01b57",
-          "headline": "Beyond Putin’s warships: Ukraine reportedly struck Iranian ship in Libya on behalf of US - Ynetnews",
-          "material_time": "2026-11-25T16:41:42Z",
-          "shared_domains": [
-            "SECURITY"
-          ],
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-f0cd347c71cbe14889",
-          "headline": "British officials warn UK firms aiding Ukraine to brace for Russian sabotage attempts - AP News",
-          "material_time": "2026-11-25T13:00:00Z",
-          "shared_domains": [
-            "SECURITY"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
           ]
         }
       ],
@@ -4132,6 +4603,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -4158,21 +4644,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -4265,8 +4736,8 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 2,
       "watch_priority": 54,
@@ -4297,7 +4768,7 @@
         "777c085b9db1feb66542"
       ],
       "first_seen": "2026-12-26T02:40:53Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-26T01:27:27Z",
       "domains": [
         "WAR"
@@ -4311,18 +4782,18 @@
         "UKRAINE"
       ],
       "state": "CREDIBLE REPORT",
-      "confidence": 64,
-      "confidence_direction": "NEW",
+      "confidence": 63,
+      "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 82,
         "independence": 25,
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 100,
+        "recency": 99,
         "evidence_type": 79,
         "historical_reliability": 82,
-        "claim_maturity": 35
+        "claim_maturity": 36
       },
       "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
       "supporting_observation_ids": [
@@ -4375,55 +4846,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -4437,9 +4890,25 @@
           ]
         },
         {
-          "claim_id": "claim-6edb4f4128a8fb99b4",
-          "headline": "Did GTA 6 really recreate Charlie Kirk's assassination?",
-          "material_time": "2026-11-25T20:38:28Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
           "shared_domains": [
             "WAR"
           ],
@@ -4499,6 +4968,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -4525,21 +5009,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -4621,26 +5090,24 @@
           ]
         },
         {
-          "claim_id": "claim-880a915a7bda7d32dd",
+          "claim_id": "claim-b9330b263f0b7d531f",
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "domains": [
-            "INFRA",
+            "NUCLEAR",
             "WAR"
           ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
-      "threat_score": 22,
+      "threat_score": 21,
       "watch_priority": 53,
       "audit": {
         "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
@@ -4691,7 +5158,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 95,
+        "recency": 91,
         "evidence_type": 12,
         "historical_reliability": 20,
         "claim_maturity": 25
@@ -4882,19 +5349,6 @@
           ]
         },
         {
-          "claim_id": "claim-8461a91e4166fbbcac",
-          "shared_actors": [
-            "ISRAEL"
-          ],
-          "shared_regions": [
-            "ISRAEL/PALESTINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-4d30f27165674133e3",
           "shared_actors": [
             "ISRAEL"
@@ -4934,6 +5388,18 @@
           ]
         },
         {
+          "claim_id": "claim-ed2867c14dd4d4330d",
+          "shared_actors": [
+            "ISRAEL"
+          ],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "ECONOMIC"
+          ]
+        },
+        {
           "claim_id": "claim-09b246e12016e330d6",
           "shared_actors": [
             "ISRAEL"
@@ -4947,18 +5413,6 @@
           ]
         },
         {
-          "claim_id": "claim-ed2867c14dd4d4330d",
-          "shared_actors": [
-            "ISRAEL"
-          ],
-          "shared_regions": [
-            "ISRAEL/PALESTINE"
-          ],
-          "domains": [
-            "ECONOMIC"
-          ]
-        },
-        {
           "claim_id": "claim-19e2e9c1298a4883ef",
           "shared_actors": [
             "ISRAEL"
@@ -4969,6 +5423,18 @@
           "domains": [
             "HUMANITARIAN",
             "POLITICAL"
+          ]
+        },
+        {
+          "claim_id": "claim-2eecce8b76f77a4587",
+          "shared_actors": [
+            "ISRAEL"
+          ],
+          "shared_regions": [
+            "ISRAEL/PALESTINE"
+          ],
+          "domains": [
+            "INFRA"
           ]
         }
       ],
@@ -4987,7 +5453,7 @@
       }
     },
     {
-      "id": "claim-c79250246e3efbb2a1",
+      "id": "claim-f2c5d8e0be0ccd7ac0",
       "headline": "Finland says it downed a suspected Russian cruise missile carrying explosives",
       "signature_tokens": [
         "carrying",
@@ -5000,12 +5466,12 @@
         "suspected"
       ],
       "observation_ids": [
-        "911803498fc1d61c196d",
-        "f241f2435743791f24b7"
+        "f241f2435743791f24b7",
+        "911803498fc1d61c196d"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-26T00:31:00Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T09:02:06Z",
       "domains": [
         "POLITICAL",
         "WAR"
@@ -5020,7 +5486,7 @@
       ],
       "state": "CONFIRMED",
       "confidence": 73,
-      "confidence_direction": "UP",
+      "confidence_direction": "NEW",
       "confidence_components": {
         "source_quality": 83,
         "independence": 52,
@@ -5034,8 +5500,8 @@
       },
       "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
       "supporting_observation_ids": [
-        "911803498fc1d61c196d",
-        "f241f2435743791f24b7"
+        "f241f2435743791f24b7",
+        "911803498fc1d61c196d"
       ],
       "contradictory_observation_ids": [],
       "source_count": 2,
@@ -5050,6 +5516,17 @@
       ],
       "evidence": [
         {
+          "observation_id": "911803498fc1d61c196d",
+          "title": "Finland says it downed a suspected Russian cruise missile carrying explosives",
+          "source": "Washington Post World",
+          "source_class": "established_media",
+          "provenance_root": "washington_post_world",
+          "stance": "report",
+          "published": "2026-12-26T09:02:06Z",
+          "url": "https://www.washingtonpost.com/world/2026/12/25/finland-says-it-downed-suspected-russian-cruise-missile-carrying-explosives",
+          "discovery_only": false
+        },
+        {
           "observation_id": "f241f2435743791f24b7",
           "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
           "source": "Japan Times",
@@ -5058,17 +5535,6 @@
           "stance": "report",
           "published": "2026-12-26T00:31:00Z",
           "url": "https://www.japantimes.co.jp/news/2026/12/26/world/finland-russian-plane-violation",
-          "discovery_only": false
-        },
-        {
-          "observation_id": "911803498fc1d61c196d",
-          "title": "Finland says it downed a suspected Russian cruise missile carrying explosives",
-          "source": "Washington Post World",
-          "source_class": "established_media",
-          "provenance_root": "washington_post_world",
-          "stance": "report",
-          "published": "2026-12-25T15:20:48Z",
-          "url": "https://www.washingtonpost.com/world/2026/12/25/finland-says-it-downed-suspected-russian-cruise-missile-carrying-explosives",
           "discovery_only": false
         }
       ],
@@ -5097,39 +5563,65 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-e7deea2ff6833ec073",
+          "headline": "What we know about Putin’s combined Q&A event, major news conference set for December 10",
+          "material_time": "2026-11-26T08:50:42Z",
           "shared_domains": [
-            "WAR"
+            "POLITICAL"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-5e3c2e4f743d0bb598",
-          "headline": "Russia loses over 7 lakh soldiers in Ukraine war, claims: Kremlin rejects casualty estimate, says only Defe... - Bhaskar English",
-          "material_time": "2026-11-26T02:16:53Z",
+          "claim_id": "claim-5ad3e7ea6ba3953d68",
+          "headline": "Lukoil invests about $10 bln annually in Russian projects — founder",
+          "material_time": "2026-11-26T08:50:17Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-4f8591567bcfb05119",
+          "headline": "Kremlin addresses European ultimatum, response to Russia’s invitation for talks",
+          "material_time": "2026-11-26T08:31:58Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-3e1a3c9e711f4a3d70",
+          "headline": "FACTBOX: What we know about Ukrainian drone attacks on Russian regions, 343 drones downed",
+          "material_time": "2026-11-26T08:30:41Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -5140,36 +5632,6 @@
           "shared_regions": [
             "RUSSIA",
             "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-5b00f209403aeebcd1",
-          "headline": "OPEC blames EU for COP31 collapse",
-          "material_time": "2026-11-26T01:18:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
           ]
         }
       ],
@@ -5204,6 +5666,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -5230,21 +5707,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -5352,8 +5814,8 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 24,
       "watch_priority": 52,
@@ -5363,345 +5825,7 @@
         "contradiction_count": 0,
         "independent_roots": 2,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-26T00:31:00Z"
-      }
-    },
-    {
-      "id": "claim-9dc5c9ad386e1cdf31",
-      "headline": "Tehran supports Russia’s initiative to act as mediator in Persian Gulf — envoy",
-      "signature_tokens": [
-        "act",
-        "envoy",
-        "gulf",
-        "initiative",
-        "mediator",
-        "persian",
-        "russia",
-        "supports",
-        "tehran"
-      ],
-      "observation_ids": [
-        "daa74ae41884149bd3ef"
-      ],
-      "first_seen": "2026-12-25T10:19:04Z",
-      "last_seen": "2026-12-25T10:19:04Z",
-      "material_time": "2026-12-25T04:30:01Z",
-      "domains": [
-        "POLITICAL"
-      ],
-      "regions": [
-        "CHINA",
-        "IRAN",
-        "RUSSIA"
-      ],
-      "actors": [
-        "CHINA",
-        "IRAN",
-        "RUSSIA"
-      ],
-      "state": "UNVERIFIED CLAIM",
-      "confidence": 47,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 50,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 66,
-        "recency": 91,
-        "evidence_type": 40,
-        "historical_reliability": 50,
-        "claim_maturity": 36
-      },
-      "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-      "supporting_observation_ids": [
-        "daa74ae41884149bd3ef"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "sources": [
-        "TASS World"
-      ],
-      "provenance_roots": [
-        "tass"
-      ],
-      "evidence": [
-        {
-          "observation_id": "daa74ae41884149bd3ef",
-          "title": "Tehran supports Russia’s initiative to act as mediator in Persian Gulf — envoy",
-          "source": "TASS World",
-          "source_class": "state_media",
-          "provenance_root": "tass",
-          "stance": "report",
-          "published": "2026-12-25T04:30:01Z",
-          "url": "https://tass.com/world/2240971",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": true,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "Tehran supports Russia’s initiative to act as mediator in Persian Gulf — envoy",
-        "plausible_explanations": [
-          "A genuine POLITICAL development involving CHINA, IRAN, RUSSIA is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related POLITICAL indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-5e3c2e4f743d0bb598",
-          "headline": "Russia loses over 7 lakh soldiers in Ukraine war, claims: Kremlin rejects casualty estimate, says only Defe... - Bhaskar English",
-          "material_time": "2026-11-26T02:16:53Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ]
-        },
-        {
-          "claim_id": "claim-5b00f209403aeebcd1",
-          "headline": "OPEC blames EU for COP31 collapse",
-          "material_time": "2026-11-26T01:18:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ]
-        },
-        {
-          "claim_id": "claim-eea9f8eedd33ebc8b8",
-          "headline": "‘Russia wants more than Ukraine,’ Germany’s Merz warns – as it happened",
-          "material_time": "2026-11-26T01:15:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ]
-        },
-        {
-          "claim_id": "claim-812a247f766565a8ff",
-          "headline": "US, Russia discuss ways to eliminate mutual threats — envoy",
-          "material_time": "2026-11-26T00:27:01Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ]
-        },
-        {
-          "claim_id": "claim-eada88d9bfe688d8b5",
-          "headline": "Patrick Radden Keefe’s London Falling named Waterstones book of the year",
-          "material_time": "2026-11-26T00:01:39Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-0eda7bd7ea1fe98452",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "CYBER",
-            "INFRA"
-          ]
-        },
-        {
-          "claim_id": "claim-3ccec90ad9abe9497a",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-d2a65f0e0bf13c3fe4",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "INFRA",
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-abacd42df6c7199e2f",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8020665f4388798813",
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ],
-          "domains": [
-            "NUCLEAR",
-            "POLITICAL"
-          ]
-        },
-        {
-          "claim_id": "claim-9a68cbb66f6b537e30",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "INFRA",
-            "SPACE",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-988ba9d767f76b69c3",
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4f57a37fb4039486f2",
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-954a14e479a68e61e2",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-7b813f7c9bf9b3dcd8",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-a2b87621037931742d",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-e263d318180a7b9f1d",
-          "shared_actors": [
-            "RUSSIA"
-          ],
-          "shared_regions": [
-            "RUSSIA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-7458c599b8a4929c",
-        "anomaly-317f38c267ef5b6e"
-      ],
-      "threat_score": 1,
-      "watch_priority": 52,
-      "audit": {
-        "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-25T04:30:01Z"
+        "material_time_used_for_decay": "2026-12-26T09:02:06Z"
       }
     },
     {
@@ -5722,7 +5846,7 @@
         "ea9e6fc8f6183998446d"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T13:38:38Z",
       "domains": [
         "WAR"
@@ -5744,7 +5868,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 96,
+        "recency": 93,
         "evidence_type": 40,
         "historical_reliability": 50,
         "claim_maturity": 36
@@ -5800,55 +5924,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -5862,9 +5968,25 @@
           ]
         },
         {
-          "claim_id": "claim-6edb4f4128a8fb99b4",
-          "headline": "Did GTA 6 really recreate Charlie Kirk's assassination?",
-          "material_time": "2026-11-25T20:38:28Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
           "shared_domains": [
             "WAR"
           ],
@@ -5924,6 +6046,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -5950,21 +6087,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -6046,24 +6168,22 @@
           ]
         },
         {
-          "claim_id": "claim-880a915a7bda7d32dd",
+          "claim_id": "claim-b9330b263f0b7d531f",
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "domains": [
-            "INFRA",
+            "NUCLEAR",
             "WAR"
           ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 2,
       "watch_priority": 51,
@@ -6074,378 +6194,6 @@
         "independent_roots": 1,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-25T13:38:38Z"
-      }
-    },
-    {
-      "id": "claim-1a856e3291cc78bc6d",
-      "headline": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
-      "signature_tokens": [
-        "cemetery",
-        "christmas",
-        "eve",
-        "fallen",
-        "families",
-        "honour",
-        "lviv",
-        "soldiers",
-        "ukrainian"
-      ],
-      "observation_ids": [
-        "be95c71d4a943cc84538"
-      ],
-      "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-25T09:59:02Z",
-      "domains": [
-        "WAR"
-      ],
-      "regions": [
-        "RUSSIA",
-        "UKRAINE"
-      ],
-      "actors": [
-        "RUSSIA",
-        "UKRAINE"
-      ],
-      "state": "UNVERIFIED CLAIM",
-      "confidence": 60,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 80,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 66,
-        "recency": 94,
-        "evidence_type": 67,
-        "historical_reliability": 80,
-        "claim_maturity": 36
-      },
-      "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-      "supporting_observation_ids": [
-        "be95c71d4a943cc84538"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "sources": [
-        "Euronews"
-      ],
-      "provenance_roots": [
-        "euronews"
-      ],
-      "evidence": [
-        {
-          "observation_id": "be95c71d4a943cc84538",
-          "title": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
-          "source": "Euronews",
-          "source_class": "regional_local",
-          "provenance_root": "euronews",
-          "stance": "report",
-          "published": "2026-12-25T09:59:02Z",
-          "url": "https://www.euronews.com/video/2026/12/25/ukrainian-families-honour-fallen-soldiers-in-lviv-cemetery-on-christmas-eve",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": false,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
-        "plausible_explanations": [
-          "A genuine WAR development involving RUSSIA, UKRAINE is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-6edb4f4128a8fb99b4",
-          "headline": "Did GTA 6 really recreate Charlie Kirk's assassination?",
-          "material_time": "2026-11-25T20:38:28Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-0eda7bd7ea1fe98452",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "CYBER",
-            "INFRA"
-          ]
-        },
-        {
-          "claim_id": "claim-3b570600296e034a89",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "NUCLEAR",
-            "TERRORISM",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-3ccec90ad9abe9497a",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-a2ae5b0fd209535269",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-d2a65f0e0bf13c3fe4",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-abacd42df6c7199e2f",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-9a68cbb66f6b537e30",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "SPACE",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-effea64a966f0f2e29",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-bf061467ca8d5c3ef9",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "INFRA",
-            "SECURITY"
-          ]
-        },
-        {
-          "claim_id": "claim-667e56db9d4075757f",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-880a915a7bda7d32dd",
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
-      ],
-      "threat_score": 2,
-      "watch_priority": 51,
-      "audit": {
-        "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-25T09:59:02Z"
       }
     },
     {
@@ -6464,11 +6212,12 @@
       "observation_ids": [
         "71d05862dc20432dec83",
         "7c5ca8220294b628b615",
-        "051ff7c8af5967a08986"
+        "051ff7c8af5967a08986",
+        "14494109e869967b225a"
       ],
       "first_seen": "2026-12-25T22:13:56Z",
-      "last_seen": "2026-12-26T02:40:53Z",
-      "material_time": "2026-12-26T00:31:00Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-26T05:03:39Z",
       "domains": [
         "POLITICAL",
         "WAR"
@@ -6479,24 +6228,25 @@
       ],
       "actors": [],
       "state": "CONFIRMED",
-      "confidence": 73,
+      "confidence": 75,
       "confidence_direction": "UP",
       "confidence_components": {
-        "source_quality": 86,
+        "source_quality": 93,
         "independence": 52,
-        "corroboration": 55,
+        "corroboration": 58,
         "contradiction": 0,
-        "specificity": 61,
+        "specificity": 58,
         "recency": 100,
         "evidence_type": 79,
-        "historical_reliability": 86,
-        "claim_maturity": 57
+        "historical_reliability": 88,
+        "claim_maturity": 68
       },
       "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
       "supporting_observation_ids": [
         "71d05862dc20432dec83",
         "7c5ca8220294b628b615",
-        "051ff7c8af5967a08986"
+        "051ff7c8af5967a08986",
+        "14494109e869967b225a"
       ],
       "contradictory_observation_ids": [],
       "source_count": 2,
@@ -6510,6 +6260,17 @@
         "wire:afp_world"
       ],
       "evidence": [
+        {
+          "observation_id": "14494109e869967b225a",
+          "title": "Three killed as Sudan army says RSF attacked from Ethiopia - Kuwait Times",
+          "source": "Agence France-Presse",
+          "source_class": "wire",
+          "provenance_root": "wire:afp_world",
+          "stance": "report",
+          "published": "2026-12-26T05:03:39Z",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZTBHdEVWLXU3amo1dWk3X3ZnZFpNYVR1b1ppWjBHX0E4V01nTDdrZlBZVEpjeGItZ0N0bG56SmdOSlg4VGsyTFBPSFBIRWRQYVVjeFFRZTh5SXNxa0dXNDRIdVlyYlpacGkzOVFkUUZYRlpnYW1ZV001ZHdKVi16bVpaVDk1alRPTExWQTdOVjVPZDFjaUhUQ2FyYzhXYzBTeEhhUXJB0gGqAUFVX3lxTE9XTlJSTVdZeldJZmtzRktCLTluS2xIQVViRUhyS2ZrUlg5WW1LcHdkT1hsSDJleFJfd0t6SU5tZzYya2VncGhfanN4Sm5TOHQwU2RnZmtCYjRUbzkwRmZBVzRncmR1R1hPUGNWNFJZa2pzeGFfZ3dFcXNOYk5laGF1QWdEWXNZdHJzdjZjd0NRSjJSWWpkMEJ5SVhqVHE2OTVmTExOYjQ3UGtB?oc=5",
+          "discovery_only": false
+        },
         {
           "observation_id": "051ff7c8af5967a08986",
           "title": "Three dead as Sudan army says RSF attacked from Ethiopia - Modern Ghana",
@@ -6569,11 +6330,47 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-bc66f133c9c952088c",
-          "headline": "As foreign troops withdraw from Somalia, could al-Shabab take over?",
-          "material_time": "2026-11-26T02:06:10Z",
+          "claim_id": "claim-9ba97a84302d65dddf",
+          "headline": "Italy asks Germany to intervene over Henkel factory closure - Reuters",
+          "material_time": "2026-11-26T09:05:43Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "EUROPE"
+          ]
+        },
+        {
+          "claim_id": "claim-3f9a9177ba49b1c38b",
+          "headline": "Gas stocks in leading European countries at all-time low",
+          "material_time": "2026-11-26T08:55:46Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "EUROPE"
+          ]
+        },
+        {
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "EUROPE"
+          ]
+        },
+        {
+          "claim_id": "claim-19dfae0f15113486fb",
+          "headline": "Nigeria opposition accuses ruling APC of attacks on presidential candidate Peter Obi",
+          "material_time": "2026-11-26T08:47:45Z",
+          "shared_domains": [
+            "POLITICAL"
           ],
           "shared_actors": [],
           "shared_regions": [
@@ -6581,51 +6378,15 @@
           ]
         },
         {
-          "claim_id": "claim-a7702a8c6326e14ad1",
-          "headline": "Springboks want to win Nations Championship for banned coach Rassie Erasmus",
-          "material_time": "2026-11-26T01:41:00Z",
+          "claim_id": "claim-8fa65b7517036dad89",
+          "headline": "'We are not fighting culture, we fight to end FGM: It's a human rights violation of women and girls'",
+          "material_time": "2026-11-26T08:39:26Z",
           "shared_domains": [
             "POLITICAL"
           ],
           "shared_actors": [],
           "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-eea9f8eedd33ebc8b8",
-          "headline": "‘Russia wants more than Ukraine,’ Germany’s Merz warns – as it happened",
-          "material_time": "2026-11-26T01:15:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-4c8bd9bedb397e056a",
-          "headline": "NATO expects US to postpone decision on withdrawing troops from Europe — news agency",
-          "material_time": "2026-11-26T01:15:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-92c373a066f949c45d",
-          "headline": "France's political mainstream risks presidential vote debacle with no clear candidate",
-          "material_time": "2026-11-26T00:23:27Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "EUROPE"
+            "AFRICA"
           ]
         }
       ],
@@ -6759,18 +6520,18 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-25809304b8a0da57",
-        "anomaly-536bb413a7392caa"
+        "anomaly-912b6c7f70628e1b",
+        "anomaly-f2da4a11553a9ddc"
       ],
-      "threat_score": 24,
+      "threat_score": 25,
       "watch_priority": 50,
       "audit": {
         "reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
-        "support_count": 3,
+        "support_count": 4,
         "contradiction_count": 0,
         "independent_roots": 2,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-26T00:31:00Z"
+        "material_time_used_for_decay": "2026-12-26T05:03:39Z"
       }
     },
     {
@@ -6796,7 +6557,7 @@
         "ee5b5f1a5b327ef1c3c3"
       ],
       "first_seen": "2026-12-24T22:47:44Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T13:23:27Z",
       "domains": [
         "WAR"
@@ -6810,7 +6571,7 @@
         "UKRAINE"
       ],
       "state": "CONFIRMED",
-      "confidence": 82,
+      "confidence": 81,
       "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 83,
@@ -6818,7 +6579,7 @@
         "corroboration": 82,
         "contradiction": 0,
         "specificity": 81,
-        "recency": 96,
+        "recency": 92,
         "evidence_type": 79,
         "historical_reliability": 83,
         "claim_maturity": 58
@@ -6902,55 +6663,37 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-8f846364048512e0b4",
-          "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
-          "material_time": "2026-11-26T02:30:00Z",
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
           "shared_domains": [
             "WAR"
           ],
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-7668101a22dab93c41",
-          "headline": "Russia slams Kyiv in ballistic missile attack, hits shopping center, injures 4",
-          "material_time": "2026-11-25T21:42:35Z",
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
           "shared_domains": [
             "WAR"
           ],
@@ -6964,9 +6707,25 @@
           ]
         },
         {
-          "claim_id": "claim-6edb4f4128a8fb99b4",
-          "headline": "Did GTA 6 really recreate Charlie Kirk's assassination?",
-          "material_time": "2026-11-25T20:38:28Z",
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
           "shared_domains": [
             "WAR"
           ],
@@ -7026,6 +6785,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -7052,21 +6826,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -7148,24 +6907,22 @@
           ]
         },
         {
-          "claim_id": "claim-880a915a7bda7d32dd",
+          "claim_id": "claim-b9330b263f0b7d531f",
           "shared_actors": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "RUSSIA",
-            "UKRAINE"
+            "RUSSIA"
           ],
           "domains": [
-            "INFRA",
+            "NUCLEAR",
             "WAR"
           ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-706876a87ec074eb",
-        "anomaly-763e32a1dcc0f71b"
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
       ],
       "threat_score": 30,
       "watch_priority": 50,
@@ -7197,7 +6954,7 @@
         "fcac134c6fe38fa3e653"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-26T02:40:53Z",
+      "last_seen": "2026-12-26T09:05:49Z",
       "material_time": "2026-12-25T12:52:25Z",
       "domains": [
         "WAR"
@@ -7219,7 +6976,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 96,
+        "recency": 92,
         "evidence_type": 67,
         "historical_reliability": 79,
         "claim_maturity": 36
@@ -7275,6 +7032,62 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-a8339a9bf6487a32b5",
+          "headline": "US Army may fall short by nearly 500 missiles without procurement approval — news agency",
+          "material_time": "2026-11-26T03:32:01Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ]
+        },
+        {
           "claim_id": "claim-8f846364048512e0b4",
           "headline": "Libyan army vows retaliation after two naval officers die from Ukrainian drone attack",
           "material_time": "2026-11-26T02:30:00Z",
@@ -7286,62 +7099,6 @@
           ],
           "shared_regions": [
             "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-9ed705b3d9cb0397a8",
-          "headline": "Over 30 countries demand Russia stop using chemical agents as weapons of war in Ukraine",
-          "material_time": "2026-11-26T02:18:57Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-a3a1fda81c135c5433",
-          "headline": "Ukraine attacks Russian military base, says five planes struck",
-          "material_time": "2026-11-26T01:39:46Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ]
-        },
-        {
-          "claim_id": "claim-9dee4e88a5039e0263",
-          "headline": "No good news from US on accelerating air defense missile deliveries, Zelensky says",
-          "material_time": "2026-11-25T23:05:31Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-acfa073fa27b1b0445",
-          "headline": "Iran denounces U.S. use of AI in war",
-          "material_time": "2026-11-25T22:03:17Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
           ]
         }
       ],
@@ -7387,6 +7144,21 @@
           ]
         },
         {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UKRAINE",
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-a2ae5b0fd209535269",
           "shared_actors": [
             "UKRAINE"
@@ -7411,21 +7183,6 @@
           "domains": [
             "INFRA",
             "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-4badaad14376bbff65",
-          "shared_actors": [
-            "UKRAINE"
-          ],
-          "shared_regions": [
-            "UKRAINE"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN",
-            "INFRA",
             "WAR"
           ]
         },
@@ -7511,8 +7268,8 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-763e32a1dcc0f71b",
-        "anomaly-ea1a080ffe3ca486"
+        "anomaly-faa073c29c477cc2",
+        "anomaly-e19fa481c35abf62"
       ],
       "threat_score": 2,
       "watch_priority": 50,
@@ -7524,30 +7281,398 @@
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-25T12:52:25Z"
       }
+    },
+    {
+      "id": "claim-1a856e3291cc78bc6d",
+      "headline": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
+      "signature_tokens": [
+        "cemetery",
+        "christmas",
+        "eve",
+        "fallen",
+        "families",
+        "honour",
+        "lviv",
+        "soldiers",
+        "ukrainian"
+      ],
+      "observation_ids": [
+        "be95c71d4a943cc84538"
+      ],
+      "first_seen": "2026-12-25T17:32:23Z",
+      "last_seen": "2026-12-26T09:05:49Z",
+      "material_time": "2026-12-25T09:59:02Z",
+      "domains": [
+        "WAR"
+      ],
+      "regions": [
+        "RUSSIA",
+        "UKRAINE"
+      ],
+      "actors": [
+        "RUSSIA",
+        "UKRAINE"
+      ],
+      "state": "UNVERIFIED CLAIM",
+      "confidence": 59,
+      "confidence_direction": "STABLE",
+      "confidence_components": {
+        "source_quality": 80,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 66,
+        "recency": 91,
+        "evidence_type": 67,
+        "historical_reliability": 80,
+        "claim_maturity": 37
+      },
+      "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+      "supporting_observation_ids": [
+        "be95c71d4a943cc84538"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "sources": [
+        "Euronews"
+      ],
+      "provenance_roots": [
+        "euronews"
+      ],
+      "evidence": [
+        {
+          "observation_id": "be95c71d4a943cc84538",
+          "title": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
+          "source": "Euronews",
+          "source_class": "regional_local",
+          "provenance_root": "euronews",
+          "stance": "report",
+          "published": "2026-12-25T09:59:02Z",
+          "url": "https://www.euronews.com/video/2026/12/25/ukrainian-families-honour-fallen-soldiers-in-lviv-cemetery-on-christmas-eve",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "Ukrainian families honour fallen soldiers in Lviv cemetery on Christmas Eve",
+        "plausible_explanations": [
+          "A genuine WAR development involving RUSSIA, UKRAINE is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-05e7e6a15d5146d234",
+          "headline": "Shoigu says NATO secretary general juggles with figures",
+          "material_time": "2026-11-26T08:54:59Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-d0416f460d32c6965f",
+          "headline": "Footage Shows Significant New Updates to Russia’s Latest Batch of Su-57 Fifth Generation Fighters - Military Watch Magazine",
+          "material_time": "2026-11-26T07:25:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ]
+        },
+        {
+          "claim_id": "claim-75f4b7c3d8eba17994",
+          "headline": "LIVE updates : Kyiv hit by ballistic missiles as Trump, NATO's Rutte urge Russia not to expand war - Latest news from Azerbaijan",
+          "material_time": "2026-11-26T07:01:09Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-ef94a7b51380d4cbbf",
+          "headline": "Can Rassvet, 'Russia's Starlink' change the course of the war in Ukraine?",
+          "material_time": "2026-11-26T05:45:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        },
+        {
+          "claim_id": "claim-064d45f35bc7f66938",
+          "headline": "Ukrainian drones attack key Russian fertilizer plant linked to explosives production, Stavropol Krai governor says",
+          "material_time": "2026-11-26T03:14:17Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-0eda7bd7ea1fe98452",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "CYBER",
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-3b570600296e034a89",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "NUCLEAR",
+            "TERRORISM",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-3ccec90ad9abe9497a",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-a2ae5b0fd209535269",
+          "shared_actors": [
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-d2a65f0e0bf13c3fe4",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-abacd42df6c7199e2f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-9a68cbb66f6b537e30",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "SPACE",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-effea64a966f0f2e29",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-bf061467ca8d5c3ef9",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "INFRA",
+            "SECURITY"
+          ]
+        },
+        {
+          "claim_id": "claim-667e56db9d4075757f",
+          "shared_actors": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "shared_regions": [
+            "RUSSIA",
+            "UKRAINE"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-b9330b263f0b7d531f",
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ],
+          "domains": [
+            "NUCLEAR",
+            "WAR"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-f29d8ed3dbe0736c",
+        "anomaly-faa073c29c477cc2"
+      ],
+      "threat_score": 2,
+      "watch_priority": 50,
+      "audit": {
+        "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-25T09:59:02Z"
+      }
     }
   ],
   "state_counts": {
-    "CONFIRMED": 131,
-    "CREDIBLE REPORT": 1466,
-    "EARLY WARNING": 401,
-    "SPECULATIVE": 1000,
-    "UNVERIFIED CLAIM": 9797,
+    "CONFIRMED": 132,
+    "CREDIBLE REPORT": 1439,
+    "EARLY WARNING": 399,
+    "SPECULATIVE": 996,
+    "UNVERIFIED CLAIM": 9931,
     "REFUTED": 465,
-    "DORMANT": 105863
+    "DORMANT": 105999
   },
   "domain_counts": {
-    "POLITICAL": 3148,
-    "SECURITY": 1095,
-    "WAR": 750,
-    "BIO": 277,
-    "HUMANITARIAN": 280,
-    "INFRA": 294,
+    "POLITICAL": 3147,
+    "SECURITY": 1178,
+    "WAR": 752,
+    "BIO": 276,
+    "HUMANITARIAN": 273,
+    "INFRA": 298,
     "NUCLEAR": 64,
-    "SPACE": 64,
-    "ECONOMIC": 81,
-    "CYBER": 320,
-    "TERRORISM": 47,
-    "CLIMATE": 168,
+    "SPACE": 63,
+    "ECONOMIC": 79,
+    "CYBER": 318,
+    "TERRORISM": 46,
+    "CLIMATE": 172,
     "TRAFFICKING": 5
   },
   "note": "Layered machine brief: every item retains its explicit claim state and confidence."
