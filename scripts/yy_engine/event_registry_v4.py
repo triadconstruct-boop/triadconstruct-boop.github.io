@@ -1,0 +1,70 @@
+"""Offline, append-only evidence registry for reviewed aggregate events."""
+import copy
+import hashlib
+import json
+
+from .analysis import normalize_root
+from .util import canonical_url, hostname, parse_time
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode()).hexdigest()
+
+
+def normalize_evidence(evidence):
+    required = ("canonical_url", "content_digest", "stance", "published_at", "collected_at")
+    if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
+        raise ValueError("incomplete evidence")
+    row = {k: evidence[k].strip() for k in required}
+    row["canonical_url"] = canonical_url(row["canonical_url"])
+    if not row["canonical_url"].startswith(("https://", "http://")) or not hostname(row["canonical_url"]):
+        raise ValueError("invalid evidence URL")
+    if row["stance"] not in ("support", "refutation", "uncertain"):
+        raise ValueError("invalid stance")
+    published, collected = (parse_time(row[k]) for k in ("published_at", "collected_at"))
+    if published.year == 1970 or collected.year == 1970 or published > collected:
+        raise ValueError("invalid evidence timestamps")
+    row["provenance_root"] = normalize_root(evidence.get("provenance_root"))
+    row["discovery_only"] = bool(evidence.get("discovery_only"))
+    return row
+
+
+def register(registry, event_key, evidence):
+    """Return a new registry and change classification; never mutate input.
+
+    A reviewed event key represents an aggregate event, never a person.
+    Same content/URL/stance on another poll is repeated; new attribution is
+    retained but cannot manufacture corroboration from the same URL.
+    """
+    if not isinstance(event_key, str) or not event_key.strip():
+        raise ValueError("reviewed event key required")
+    row = normalize_evidence(evidence)
+    result = copy.deepcopy(registry)
+    key = event_key.strip()
+    event_id = "event-" + digest(key)
+    new = event_id not in result
+    event = result.setdefault(event_id, {"event_id": event_id, "event_key": key, "revisions": []})
+    identity = digest([row[k] for k in ("canonical_url", "content_digest", "stance",
+                                       "provenance_root", "discovery_only")])
+    revisions = event["revisions"]
+    if any(r["evidence_id"] == identity for r in revisions):
+        return result, "REPEATED"
+    eligible = [r["evidence"] for r in revisions if not r["evidence"]["discovery_only"]]
+    supporting = [r for r in eligible if r["stance"] == "support" and r["provenance_root"]]
+    roots = {r["provenance_root"] for r in eligible}
+    # Reused URLs can never count as additional independent corroboration.
+    root = row["provenance_root"]
+    if new:
+        change = "NEW"
+    elif row["stance"] == "refutation" and not row["discovery_only"]:
+        change = "CONTRADICTED"
+    elif (row["stance"] == "support" and not row["discovery_only"] and supporting
+          and root and root not in roots
+          and all(r["evidence"]["canonical_url"] != row["canonical_url"] for r in revisions)
+          and all(r["content_digest"] != row["content_digest"] for r in supporting)):
+        change = "CORROBORATED"
+    else:
+        change = "UPDATED"
+    revisions.append({"evidence_id": identity, "change": change, "evidence": row})
+    return result, change
