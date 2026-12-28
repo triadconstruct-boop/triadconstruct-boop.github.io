@@ -42,7 +42,12 @@ def _source_summary(catalog: dict, health: list[dict]) -> dict:
             entry["healthy"] += 1
         elif status not in ("unpolled", None):
             entry["failed_or_stale"] += 1
+    trafficking = [health_by_id.get(source["id"], {"id": source["id"], "status": "unpolled"})
+                   for source in enabled if source.get("coverage_group") == "trafficking"]
     return {
+        "trafficking": {"enabled": len(trafficking),
+                        "healthy": sum(row.get("status") in ("healthy", "quiet") for row in trafficking),
+                        "sources": [{"id": row["id"], "status": row.get("status"), "newest_item": row.get("newest_item")} for row in trafficking]},
         "configured": len(catalog.get("sources", [])),
         "enabled": len(enabled),
         "disabled": len(catalog.get("sources", [])) - len(enabled),
@@ -51,6 +56,8 @@ def _source_summary(catalog: dict, health: list[dict]) -> dict:
         "failed": sum(row.get("status") == "failed" for row in health),
         "empty": sum(row.get("status") == "empty" for row in health),
         "stale": sum(row.get("status") == "stale" for row in health),
+        "undated": sum(row.get("status") == "undated" for row in health),
+        "deferred": sum(bool(row.get("poll_deferred")) for row in health),
         "quiet": sum(row.get("status") == "quiet" for row in health),
         "coverage_percent": round(len(healthy) / max(1, len(enabled)) * 100),
         "reachability_percent": round(len(reachable) / max(1, len(enabled)) * 100),
@@ -67,9 +74,19 @@ def _situation_label(active_count: int, coverage: int) -> str:
 
 
 def _offline_health(catalog: dict, prior_registry: dict, prior_status: dict) -> list[dict]:
-    prior = prior_registry.get("sources", [])
-    if prior and any("status" in row for row in prior):
-        return prior
+    prior = {row["id"]: row for row in prior_registry.get("sources", []) if row.get("id")}
+    if prior and any("status" in row for row in prior.values()):
+        rows = []
+        for source in catalog.get("sources", []):
+            old = prior.get(source["id"], {})
+            enabled = source.get("enabled", True)
+            status = ("disabled" if not enabled else old.get("status", "unpolled")
+                      if old.get("enabled", True) and old.get("url") == source.get("url") else "unpolled")
+            rows.append({**old, **source, "enabled": enabled, "status": status,
+                         "reachable": bool(old.get("reachable")) and status not in ("disabled", "unpolled"),
+                         "useful": status in ("healthy", "quiet"),
+                         "error": source.get("disabled_reason") if not enabled else old.get("error")})
+        return rows
     old_rows = prior_status.get("source_status", [])
     old_by_id = {row.get("id"): row for row in old_rows}
     rows = []
@@ -149,7 +166,7 @@ def run(root: Path, offline: bool = False, now: dt.datetime | None = None) -> di
     source_summary = _source_summary(catalog, health)
     active_claims = [claim for claim in claims if claim.get("state") in ACTIVE_STATES and now - parse_time(claim.get("material_time")) <= dt.timedelta(days=7)]
     situation = _situation_label(len(active_claims), source_summary["coverage_percent"])
-    failures = [row for row in health if row.get("status") in ("failed", "empty", "stale")]
+    failures = [row for row in health if row.get("status") in ("failed", "empty", "stale", "undated", "unpolled")]
 
     catalog_by_id = {source["id"]: source for source in catalog.get("sources", [])}
     registry_rows = []
@@ -157,7 +174,13 @@ def run(root: Path, offline: bool = False, now: dt.datetime | None = None) -> di
         merged = dict(catalog_by_id.get(row["id"], {}))
         merged.update(row)
         registry_rows.append(merged)
+    last_live_poll = (prior_status.get("last_live_poll") or
+                      (prior_status.get("last_poll") if prior_status.get("poll_mode") == "LIVE COLLECTION" else None)) if offline else iso_z(now)
+    last_new_observation = iso_z(now) if not offline and new_observations else prior_status.get("last_new_observation_at")
     status = {
+        "last_live_poll": last_live_poll,
+        "last_new_observation_at": last_new_observation,
+        "overdue_after_minutes": 75,
         "engine": "Y&Y Intelligence Engine",
         "version": ENGINE_VERSION,
         "rules_version": RULES_VERSION,
@@ -188,7 +211,7 @@ def run(root: Path, offline: bool = False, now: dt.datetime | None = None) -> di
         "historical_memory_count": len(memory),
         "update_frequency_minutes": 30,
         "collection_blind_spots": [
-            {"source": row.get("name"), "status": row.get("status"), "error": row.get("error")}
+            {"source": row.get("name"), "source_id": row.get("id"), "status": row.get("status"), "error": row.get("error")}
             for row in failures
         ],
         "chatgpt_dependency": False,
@@ -233,11 +256,14 @@ def run(root: Path, offline: bool = False, now: dt.datetime | None = None) -> di
     write_json(data / "anomalies.json", {"generated_at": iso_z(now), "anomalies": anomalies})
     write_json(data / "edges-live.json", edges_product)
     write_json(data / "autonomy-status.json", status)
-    write_json(data / "live-events.json", {"generated_at": iso_z(now), "events": live_observations})
+    write_json(data / "live-events.json", {"generated_at": iso_z(now), "last_live_poll": last_live_poll, "events": live_observations})
     write_json(data / "worldwatch-live.json", build_worldwatch(ranked_claims, iso_z(now), state_counts))
     write_json(data / "atlas-live.json", {"generated_at": iso_z(now), "claims": atlas_claims})
     write_json(data / "infrawatch-live.json", {"generated_at": iso_z(now), "claims": infra_claims})
-    write_json(data / "trfk-live.json", {"generated_at": iso_z(now), "claims": trafficking_claims})
+    write_json(data / "trfk-live.json", {"generated_at": iso_z(now), "claims": trafficking_claims, "source_coverage": source_summary["trafficking"]})
+    for signal in (threshold, wwt):
+        signal["collection_coverage_percent"] = source_summary["coverage_percent"]
+        signal["last_live_poll"] = last_live_poll
     write_json(data / "threshold-live.json", threshold)
     write_json(data / "wwt-live.json", wwt)
     write_json(data / "brief-live.json", {

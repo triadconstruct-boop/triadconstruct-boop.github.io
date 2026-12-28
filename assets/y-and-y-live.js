@@ -35,12 +35,15 @@
   };
   const score = value => Number.isFinite(Number(value)) ? Number(value) : 0;
   const date = value => {
+    if (!value) return "—";
     const parsed = new Date(value);
     return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleString([], {year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"});
   };
   const age = value => {
+    if (!value) return null;
     const parsed = new Date(value);
-    return Number.isNaN(parsed.getTime()) ? null : Math.max(0, Math.round((Date.now() - parsed.getTime()) / 60000));
+    const minutes = (Date.now() - parsed.getTime()) / 60000;
+    return !Number.isFinite(minutes) || minutes < 0 ? null : Math.floor(minutes);
   };
   const claimsFrom = data => {
     if (Array.isArray(data?.claims)) return data.claims;
@@ -67,6 +70,10 @@
       @media(max-width:680px){#yy-live-panel{right:7px;bottom:7px;width:calc(100vw - 14px);max-height:66vh}.yy-layer-head{display:block}.yy-coverage{text-align:left;margin-top:7px}.yy-dual-grid{grid-template-columns:1fr}}
       @media print{#yy-live-panel{display:none!important}}
       :is(#worldwatch-live-mount,#trfk-live-mount) #yy-intel-layer{width:100%;margin:18px 0 24px;padding:18px}.yy-geography{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}.yy-select-label{display:flex;flex-direction:column;gap:7px;color:#ba9999;font-size:11px;letter-spacing:.08em}.yy-select{width:100%;min-height:44px;border:1px solid #703030;border-radius:0;background:#100404;color:#f4dfdf;padding:9px 30px 9px 10px;font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.yy-select:focus-visible,.yy-filter:focus-visible,.yy-more:focus-visible{outline:2px solid #ff7777;outline-offset:3px}.yy-view-summary{margin:14px 0;color:#cbaaaa;font-size:12px}.yy-view-note{margin:8px 0 14px;color:#a48787;font-size:11px}.yy-region-label{display:block;color:#ff8f8f;font-size:10px;letter-spacing:.07em;margin-bottom:8px}.yy-more{display:block;min-height:44px;margin:18px auto 0;padding:10px 22px;border:1px solid #823030;background:#200606;color:#f0dede;font:12px ui-monospace,monospace;cursor:pointer}.yy-more[hidden]{display:none}.yy-coverage{font-size:11px}.yy-region-counts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.yy-region-jump{border:1px solid #482020;background:#0c0303;color:#bd9999;padding:7px 9px;font:10px ui-monospace,monospace;cursor:pointer}.yy-region-jump[aria-pressed="true"]{color:#fff;border-color:#e94040}.yy-region-jump:focus-visible{outline:2px solid #ff7777;outline-offset:2px}@media(max-width:600px){.yy-geography{grid-template-columns:1fr}:is(#worldwatch-live-mount,#trfk-live-mount) #yy-intel-layer{padding:12px}.yy-card-top{align-items:flex-start;flex-wrap:wrap}.yy-scores{white-space:normal}}
+    `;
+    style.textContent += `
+      .yy-freshness{box-sizing:border-box;width:min(1180px,calc(100% - 28px));margin:10px auto;padding:9px 12px;border:1px solid #5d3030;background:#0e0404;color:#d7b9b9;font:12px/1.5 ui-monospace,monospace;text-shadow:none}
+      .yy-freshness.yy-warn{color:#ffc075;border-color:#aa733a;background:#180e03}
     `;
     document.head.appendChild(style);
   }
@@ -120,6 +127,39 @@
     });
   }
 
+  function liveStamp(status) {
+    return status.last_live_poll || (status.poll_mode === "LIVE COLLECTION" ? status.last_poll : null);
+  }
+
+  function freshnessText(status) {
+    const stamp = liveStamp(status);
+    const minutes = age(stamp);
+    const overdue = minutes === null || minutes > (status.overdue_after_minutes || 75);
+    const coverage = Number(status.source_health_percent);
+    const warning = overdue || !Number.isFinite(coverage) || coverage < 90;
+    const label = minutes === null ? "LIVE COLLECTION UNVERIFIED"
+      : overdue ? "COLLECTION OVERDUE" : "COLLECTION CURRENT";
+    return {warning, text: label + " // " + (minutes === null ? "no valid live poll" : minutes + "m since loaded live poll")
+      + " // " + (Number.isFinite(coverage) ? coverage + "% coverage at poll" : "coverage unknown")
+      + (warning ? " // Refresh for latest status; absence of signals is not evidence of safety." : "")};
+  }
+
+  function renderFreshness(status) {
+    const banner = node("div", "yy-freshness");
+    banner.id = "yy-freshness-banner";
+    banner.setAttribute("role", "status");
+    const update = () => {
+      const state = freshnessText(status);
+      banner.classList.toggle("yy-warn", state.warning);
+      banner.textContent = state.text;
+    };
+    update();
+    const header = document.querySelector("header");
+    if (header) header.insertAdjacentElement("afterend", banner);
+    else (document.querySelector("main") || document.body).prepend(banner);
+    setInterval(update, 60000);
+  }
+
   function renderPanel(status, data) {
     const panel = document.createElement("details");
     panel.id = "yy-live-panel";
@@ -127,12 +167,13 @@
     panel.open = !keepClosed && window.innerWidth >= 980;
     panel.appendChild(node("summary", "", `${routeLabel} // INTELLIGENCE LIVE`));
     const body = node("div", "yy-live-body");
-    const freshness = age(status.last_poll);
+    const freshness = age(liveStamp(status));
     const coverage = score(status.source_health_percent);
     addRow(body, "ENGINE", `${status.mode || "UNKNOWN"} / v${status.version || "—"}`, status.mode === "AUTONOMOUS" ? "yy-good" : "yy-warn");
     addRow(body, "SITUATION", status.situation || "UNASSESSED", String(status.situation || "").includes("GAP") ? "yy-warn" : "yy-good");
-    addRow(body, "LAST POLL", `${date(status.last_poll)}${freshness !== null ? ` (${freshness}m ago)` : ""}`, freshness !== null && freshness > 90 ? "yy-stale" : "");
-    addRow(body, "SOURCE COVERAGE", `${coverage}% // ${status.sources_ok || 0}/${status.sources_total || 0}`, coverage >= 80 ? "yy-good" : coverage >= 55 ? "yy-warn" : "yy-bad");
+    addRow(body, "LAST LIVE POLL", `${date(liveStamp(status))}${freshness !== null ? ` (${freshness}m ago)` : ""}`, freshness === null || freshness > (status.overdue_after_minutes || 75) ? "yy-stale" : "");
+    addRow(body, "LAST NEW OBSERVATION", date(status.last_new_observation_at));
+    addRow(body, "SOURCE COVERAGE", `${coverage}% // ${status.sources_ok || 0}/${status.sources_total || 0}`, coverage >= 90 ? "yy-good" : coverage >= 55 ? "yy-warn" : "yy-bad");
     addRow(body, "CLAIMS", status.claim_count || 0);
     addRow(body, "ANOMALIES", status.anomaly_count || 0);
     addRow(body, "CHATGPT DEP.", status.chatgpt_dependency ? "YES" : "NO", status.chatgpt_dependency ? "yy-bad" : "yy-good");
@@ -188,7 +229,7 @@
     return card;
   }
 
-  function renderTrfk(data) {
+  function renderTrfk(data, status) {
     const mount = document.getElementById("trfk-live-mount");
     if (!mount) return;
     const claims = claimsFrom(data);
@@ -202,6 +243,13 @@
     );
     head.append(copy, node("div", "yy-coverage", `${claims.length} CLAIMS // ${date(data.generated_at)}`));
     section.appendChild(head);
+    const coverage = data.source_coverage || status?.source_diagnostics?.trafficking;
+    if (coverage) {
+      section.appendChild(node("p", coverage.healthy < coverage.enabled ? "yy-warn" : "yy-meta",
+        `Trafficking-related source coverage: ${coverage.healthy}/${coverage.enabled}. ${(coverage.sources || []).map(row => row.id + ": " + (row.status || "unknown")).join(" · ")}. A small claim count is not evidence of a reduction in trafficking.`));
+    } else {
+      section.appendChild(node("p", "yy-warn", "Dedicated trafficking source coverage unavailable in this snapshot."));
+    }
     if (claims.length) {
       const grid = node("div", "yy-claim-grid");
       claims.forEach((claim, index) => grid.appendChild(renderCard(claim, index + 1)));
@@ -345,7 +393,7 @@
     else document.body.insertBefore(section, document.body.firstChild);
   }
 
-  function renderDual(data) {
+  function renderDual(data, status) {
     const threshold = route.includes("/threshold");
     const wwt = route.includes("/wwt");
     if (!threshold && !wwt) return;
@@ -360,10 +408,11 @@
     [[hardKey, hardLabel], [earlyKey, earlyLabel]].forEach(([key, label]) => {
       const value = data[key] || {};
       const box = node("div", "yy-signal-box");
-      box.append(node("h3", "", label), node("div", "yy-signal-score", score(value.score)), node("p", "", `${value.claim_count || 0} qualifying claim(s)`));
+      box.append(node("h3", "", label), node("div", "yy-signal-score", score(value.score)), node("p", "", `${value.claim_count || 0} qualifying claim(s)${value.uncapped_score !== undefined ? " · raw " + value.uncapped_score + " · " + value.contributing_root_count + " contributing roots" : ""}`));
       grid.appendChild(box);
     });
     section.appendChild(grid);
+    section.appendChild(node("div", freshnessText(status).warning ? "yy-warn" : "yy-note", freshnessText(status).text));
     section.appendChild(node("div", "yy-note", data.safeguard || "Weak signals cannot enter the verified channel."));
     const header = document.querySelector("header");
     if (header) header.insertAdjacentElement("afterend", section);
@@ -381,8 +430,9 @@
       if (!statusResponse.ok || !dataResponse.ok) throw new Error(`HTTP ${statusResponse.status}/${dataResponse.status}`);
       const [status, data] = await Promise.all([statusResponse.json(), dataResponse.json()]);
       renderWorldwatch(status, data);
-      renderTrfk(data);
-      renderDual(data);
+      renderTrfk(data, status);
+      renderDual(data, status);
+      renderFreshness(status);
       renderPanel(status, data);
     } catch (error) {
       const mount = document.getElementById("worldwatch-live-mount");

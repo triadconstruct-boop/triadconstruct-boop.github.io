@@ -62,15 +62,21 @@ def refresh_us_releases(path: Path, now: dt.datetime, fetch=_fetch_bytes) -> Non
             continue
         cutoff = now - dt.timedelta(days=30)
         records = {r["url"]: r for r in previous.get("events", []) if parse_time(r.get("published")) >= cutoff}
+        retained_before = set(records)
         records.update((r["url"], r) for r in fresh if parse_time(r["published"]) >= cutoff)
+        new_urls = len(set(records) - retained_before)
         newest = max(parse_time(r["published"]) for r in fresh)
         state = "stale" if now - newest > dt.timedelta(days=7) else "ok"
         write_json(path, {"status": state, "last_attempt": iso_z(now), "last_success": iso_z(now),
                           "latest_release": iso_z(newest), "channel": channel, "errors": problems,
+                          "new_release_urls": new_urls,
+                          "last_new_release_at": iso_z(now) if new_urls else previous.get("last_new_release_at"),
+                          "overdue_after_minutes": 120,
                           "events": sorted(records.values(), key=lambda r: (r["published"], r["url"]), reverse=True)})
         return
     write_json(path, {**previous, "status": "unavailable", "last_attempt": iso_z(now),
                       "last_success": previous.get("last_success"), "errors": problems,
+                       "new_release_urls": 0, "overdue_after_minutes": 120,
                       "events": previous.get("events", [])})
 
 

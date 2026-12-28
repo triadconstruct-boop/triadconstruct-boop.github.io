@@ -1,0 +1,42 @@
+name: Y&Y Review Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'config/**'
+      - 'tests/**'
+      - 'assets/**'
+      - '**/index.html'
+      - 'worldwatch/east-coast/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Regression tests and interface checks
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/validate_site.py
+          python3 scripts/test_generated_fixture.py
+          python3 -m py_compile scripts/yy_engine/*.py
+          node --check assets/y-and-y-live.js
+          node --check worldwatch/east-coast/app.js
+          node tests/test_worldwatch_views.cjs
+          node tests/test_edges_groups.cjs
+          node tests/test_regional_cases.cjs

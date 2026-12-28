@@ -1,0 +1,20 @@
+# P1 maintenance — 2026-12-28
+
+Review-only implementation following audit of main at 60aa1254.
+
+## Schedule recovery
+- Existing 30-minute and hourly collection schedules remain unchanged. A distinct staggered watchdog schedule and completion-event trigger inspect committed live timestamps. It warns when the engine is overdue by 75 minutes or the regional collector by 120 minutes, checks for active or recently created runs, and requests at most one eligible main-branch catch-up per cooldown (60/90 minutes). A queued or running job suppresses dispatch. API errors fail closed. The watcher never writes data itself.
+- The autonomous job uses shallow checkout and refuses non-main dispatch. Review CI executes regression tests and syntax checks without live collection or publishing. GitHub documents that scheduled events can be delayed or dropped: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule. This is complementary recovery within GitHub, not an external availability guarantee. The owner should check Actions settings, permissions, runner scheduling, and the next seven days of cadence after merge.
+- Interfaces distinguish last live poll, last newly ingested observation, source coverage at poll, and the regional last new URL time. Old data may remain visible with warnings. Offline analysis is not live polling.
+
+## Collection
+- Suspend times_israel (1,245 consecutive HTTP 403 errors recorded in the audit); retain health history and stored articles. Re-enable only after confirming authorized endpoint access. HTTP 403 does not establish publisher-wide discontinuation.
+- Access and rate-limit errors have bounded exponential backoff; deferred attempts retain failed status and do not increment failures. A response with only undated items does not count as current coverage.
+- Add DOJ national public releases (existing regional API, fallback to official RSS) and DOL official national/regional RSS (https://www.dol.gov/rss). These are broad official enforcement sources, not automatically trafficking claims; existing domain eligibility is retained. DOJ components share a provenance root. TRFK shows coverage of the four tracked trafficking-related sources and remains uncapped. The two older specialist feeds remain enabled pending genuine replacement; stale source dates are not artificially cleared.
+- Europol acknowledges its RSS newsfeed but available endpoint reports indicate missing item publication dates; validate official dates before enabling. INTERPOL, UNODC, and HHS endpoints require separate verification. Do not add guessed feeds or bypass 403 restrictions.
+
+## Provenance and scoring (rules 3.1)
+- Retain observation identifiers, raw articles, and separate support/refutation rows. Normalize known wire and ownership aliases; collapse identical normalized URLs across roots conservatively when counting evidence. Count one best-quality representative per independent group in confidence and corroboration rather than rewarding repetition.
+- WWT/Threshold split each claim's capped contribution across its independent supporting roots, keep only the maximum share per root, select at most ten roots, then apply the existing multiplier and 0–100 clamp. Report contributing roots and unclamped score. Discovery-only/contradictory/rootless records cannot contribute to pressure. Claims with no actual supporting-path evidence cannot enter those signal channels. This is a conservative heuristic, not calibrated risk.
+- New formula means the next generated scores are not directly comparable with 3.0 scores; use the rules version and replay a preserved snapshot before interpreting a score delta. Identical URLs can conservatively collapse otherwise distinct provenance, and reporting not captured by aliases may still be duplicated.
+- No generated data is included in the review branch. The initial live run after approval must validate retained archives and generated products; test results use fixtures, not a full production replay.

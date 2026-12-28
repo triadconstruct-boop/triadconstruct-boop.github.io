@@ -495,7 +495,7 @@
           ...match,
         });
       }
-      const collected = national ? body.last_success : body.generated_at;
+      const collected = national ? body.last_success : (Object.hasOwn(body, "last_live_poll") ? body.last_live_poll : body.generated_at);
       feeds[provider.id] = {
         checked: now,
         lastGood: collected || null,
@@ -505,6 +505,9 @@
         edition: national ? body.latest_release : "",
         upstream: national ? body.status : "ok",
         attempt: body.last_attempt || "",
+        lastNew: national ? body.last_new_release_at || "" : "",
+        newUrls: national ? body.new_release_urls : null,
+        overdueMinutes: national ? body.overdue_after_minutes || 120 : 75,
         channel: body.channel || "",
       };
     } catch (error) {
@@ -582,7 +585,13 @@
               checkTime(s.lastGood) +
               (s.edition ? " · newest release " + checkTime(s.edition) : "") +
               (s.channel ? " · " + s.channel : "");
-          return '<div class="health">' + esc(p.label) + " · " + esc(status) + "</div>";
+          const minutes = s?.lastGood ? (Date.now() - new Date(s.lastGood).getTime()) / 60000 : NaN;
+          const overdue = !Number.isFinite(minutes) || minutes < 0 || minutes > (s?.overdueMinutes || (p.id === "doj" ? 120 : 75));
+          if (s?.attempt) status += " · attempted " + checkTime(s.attempt);
+          if (s?.newUrls != null) status += " · new URLs: " + s.newUrls;
+          if (s?.lastNew) status += " · last new URL " + checkTime(s.lastNew);
+          if (overdue) status = "COLLECTION OVERDUE / UNVERIFIED · " + status;
+          return '<div class="health"' + (overdue ? ' style="color:#ffc075"' : '') + '>' + esc(p.label) + " · " + esc(status) + "</div>";
         })
         .join("") + (cacheNotice ? '<div class="health">' + esc(cacheNotice) + "</div>" : "");
     $("leadList").innerHTML = candidates.length
