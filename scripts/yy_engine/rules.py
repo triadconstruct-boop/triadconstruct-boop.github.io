@@ -40,7 +40,7 @@ DOMAIN_TERMS = {
     "ECONOMIC": ("sanction", "tariff", "export control", "embargo", "shipping disruption", "supply chain", "asset freeze", "financial restriction", "energy price"),
     "POLITICAL": ("coup", "election", "government collapse", "martial law", "state of emergency", "constitutional crisis", "protest", "unrest", "diplomatic"),
     "TERRORISM": ("terror", "terrorist", "terrorism", "isis", "isil", "al-qaeda", "al qaeda", "extremist", "bomb plot", "attack plot", "mass casualty"),
-    "TRAFFICKING": ("human trafficking", "sex trafficking", "labor trafficking", "labour trafficking", "forced labor", "forced labour", "modern slavery", "trafficking network", "exploitation ring"),
+    "TRAFFICKING": ("human trafficking", "trafficking in persons", "sex trafficking", "labor trafficking", "labour trafficking", "forced labor", "forced labour", "modern slavery", "trafficking network", "exploitation ring"),
     "BIO": ("outbreak", "pathogen", "pandemic", "biosecurity", "biosafety", "biological", "public health emergency", "zoonotic", "epidemic"),
     "SPACE": ("satellite", "orbital", "space force", "anti-satellite", "asat", "spacecraft", "launch vehicle"),
     "CLIMATE": ("earthquake", "tsunami", "hurricane", "tornado", "wildfire", "flood", "cyclone", "storm surge", "extreme weather"),

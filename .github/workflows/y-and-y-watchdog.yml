@@ -1,0 +1,37 @@
+name: Y&Y Collection Watchdog
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_run:
+    workflows: ["Y&Y Intelligence Engine", "WorldWatch East Coast hourly refresh"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: y-and-y-collection-watchdog
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Inspect live collection and catch up if overdue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.yy_engine.watchdog

@@ -31,3 +31,7 @@ The WORLDWATCH export reserves regional and conflict/topic coverage before its 2
 5. Never manually relabel a claim by editing generated JSON. Change evidence/rules, add a reviewed override mechanism, or record an explicit source correction.
 
 
+
+## P1 collection maintenance (2026-12-28)
+See [P1 maintenance](MAINTENANCE-P1-2026-12-28.md) for the watchdog thresholds,
+catch-up cooldown, source changes, collection freshness semantics, and scoring migration.

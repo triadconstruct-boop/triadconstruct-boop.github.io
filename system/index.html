@@ -16,7 +16,7 @@
     </header>
     <section class="grid">
       <article class="panel summary"><h2>COLLECTION / INGESTION HEALTH</h2><div id="summary" class="metric-grid"></div><p id="interpretation"></p></article>
-      <article class="panel health"><h2>SOURCE HEALTH</h2><div class="scroll"><table><thead><tr><th>SOURCE</th><th>CLASS</th><th>STATUS</th><th>ITEMS</th><th>LAST SUCCESS</th></tr></thead><tbody id="sources"></tbody></table></div></article>
+      <article class="panel health"><h2>SOURCE HEALTH</h2><div class="scroll"><table><thead><tr><th>SOURCE</th><th>CLASS</th><th>STATUS</th><th>ITEMS</th><th>LAST RESPONSE</th><th>NEWEST DATED ITEM</th><th>NEXT ATTEMPT</th></tr></thead><tbody id="sources"></tbody></table></div></article>
       <article class="panel states"><h2>CLAIM STATES</h2><div id="states"></div></article>
       <article class="panel confidence"><h2>CONFIDENCE DISTRIBUTION</h2><div id="confidence"></div></article>
       <article class="panel signals"><h2>SEPARATED STRATEGIC SIGNALS</h2><div id="signals" class="signal-grid"></div></article>
@@ -35,14 +35,18 @@
         const names=["autonomy-status.json","source-registry.json","anomalies.json","threshold-live.json","wwt-live.json"];
         const docs=await Promise.all(names.map(name=>fetch(`/data/${name}`,{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error(`${name}: HTTP ${response.status}`);return response.json()})));
         const [status,registry,anomalies,threshold,wwt]=docs;
-        $("stamp").innerHTML="";$("stamp").append(document.createTextNode(`${status.situation} // ${new Date(status.last_poll).toLocaleString()}`));
+        const live=status.last_live_poll||(status.poll_mode==="LIVE COLLECTION"?status.last_poll:null);
+        const minutes=live?(Date.now()-new Date(live).getTime())/60000:NaN;
+        const overdue=!Number.isFinite(minutes)||minutes<0||minutes>(status.overdue_after_minutes||75);
+        $("stamp").textContent=`${overdue?"COLLECTION OVERDUE / UNVERIFIED":status.situation} // LAST LIVE POLL: ${live?new Date(live).toLocaleString():"unknown"}`;
+        if(overdue)$("stamp").className="warn";
         [[`${status.source_health_percent}%`,"SOURCE COVERAGE"],[status.sources_ok,"HEALTHY / QUIET"],[status.sources_total,"ENABLED SOURCES"],[status.observation_count,"PRESERVED OBSERVATIONS"],[status.claim_count,"LIFECYCLE CLAIMS"],[status.anomaly_count,"ACTIVE ANOMALIES"]].forEach(([v,l])=>$("summary").appendChild(metric(v,l)));
-        $("interpretation").textContent=status.quiet_interpretation||"No interpretation supplied.";
-        (registry.sources||[]).forEach(source=>{const tr=document.createElement("tr");[source.name,source.source_class,source.status,source.items??0,source.last_success?new Date(source.last_success).toLocaleString():"—"].forEach((value,index)=>{const td=document.createElement("td");td.textContent=esc(value);if(index===2)td.className=cls(source.status);tr.appendChild(td)});$("sources").appendChild(tr)});
+        $("interpretation").textContent=(status.quiet_interpretation||"No interpretation supplied.")+" Last new observation: "+(status.last_new_observation_at?new Date(status.last_new_observation_at).toLocaleString():"not recorded in this snapshot")+". ";
+        (registry.sources||[]).forEach(source=>{const tr=document.createElement("tr");[source.name,source.source_class,source.status,source.items??0,source.last_success?new Date(source.last_success).toLocaleString():"—",source.newest_item?new Date(source.newest_item).toLocaleString():"—",source.poll_deferred&&source.next_attempt?new Date(source.next_attempt).toLocaleString():"—"].forEach((value,index)=>{const td=document.createElement("td");td.textContent=esc(value);if(index===2)td.className=cls(source.status);tr.appendChild(td)});$("sources").appendChild(tr)});
         const stateCounts=status.claim_status_counts||{};const stateMax=Math.max(1,...Object.values(stateCounts));Object.entries(stateCounts).forEach(([label,value])=>bar($("states"),label,value,stateMax));
         const confidence=status.confidence_distribution||{};const confidenceMax=Math.max(1,...Object.values(confidence));Object.entries(confidence).forEach(([label,value])=>bar($("confidence"),label,value,confidenceMax));
         [["CONFIRMED HOMELAND SIGNAL",threshold.confirmed_homeland_signal],["PRECURSOR / SPECULATIVE SIGNAL",threshold.precursor_speculative_signal],["VERIFIED PRESSURE",wwt.verified_pressure],["EARLY-WARNING PRESSURE",wwt.early_warning_pressure]].forEach(([label,value])=>{const d=document.createElement("div");d.className="signal";const b=document.createElement("b");b.textContent=value?.score??0;const s=document.createElement("span");s.textContent=`${label} // ${value?.claim_count??0} claims`;d.append(b,s);$("signals").appendChild(d)});
-        const gaps=status.collection_blind_spots||[];if(!gaps.length)$("blind").textContent="No current source failures, stale feeds, or empty non-sparse feeds.";gaps.forEach(gap=>{const p=document.createElement("p");p.className=cls(gap.status);p.textContent=`${gap.source} // ${gap.status} // ${gap.error||"no current items"}`;$("blind").appendChild(p)});
+        const gaps=status.collection_blind_spots||[];if(!gaps.length)$("blind").textContent="No current enabled source failures, stale, undated, or empty non-sparse feeds.";gaps.forEach(gap=>{const p=document.createElement("p");p.className=cls(gap.status);p.textContent=`${gap.source} // ${gap.status} // ${gap.error||"no current items"}`;$("blind").appendChild(p)});
         const rows=anomalies.anomalies||[];if(!rows.length)$("anomalies").textContent="No cross-domain convergence anomaly met the current rule set.";rows.slice(0,20).forEach(item=>{const p=document.createElement("p");p.textContent=`P${item.priority} // ${item.subject} // ${(item.domains||[]).join("+")} // ${item.reason}`;$("anomalies").appendChild(p)});
       }catch(error){$("stamp").className="bad";$("stamp").textContent=`DATA ERROR // ${error}`}
     }

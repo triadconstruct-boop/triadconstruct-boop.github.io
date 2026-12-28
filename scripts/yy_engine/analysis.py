@@ -17,7 +17,8 @@ from .rules import (
     impact_score,
     stance,
 )
-from .util import canonical_url, clamp, iso_z, jaccard, parse_time, stable_id, tokens, utcnow
+from .util import canonical_url, clamp, hostname, iso_z, jaccard, parse_time, stable_id, tokens, utcnow
+from . import RULES_VERSION
 
 STATES = (
     "CONFIRMED",
@@ -51,6 +52,74 @@ def _contains_any(text: str, terms: Iterable[str]) -> bool:
     return any(term in low for term in terms)
 
 
+ROOT_ALIASES = {
+    "reuters_world": "wire:reuters", "wire:reuters_world": "wire:reuters", "reuters.com": "wire:reuters",
+    "ap_top": "wire:ap", "wire:ap_top": "wire:ap", "apnews.com": "wire:ap",
+    "afp_world": "wire:afp", "wire:afp_world": "wire:afp", "afp.com": "wire:afp",
+    "bbc_world": "bbc", "bbc_uk": "bbc", "bbc.com": "bbc", "bbc.co.uk": "bbc",
+    "doj_nsd": "doj", "doj_releases": "doj", "justice.gov": "doj",
+}
+
+
+def normalize_root(root: object) -> str:
+    key = str(root or "").strip().lower()
+    if key.startswith("publisher:"):
+        key = key.removeprefix("publisher:")
+    if key.startswith("wire:publisher:"):
+        key = key.removeprefix("wire:publisher:")
+    return "" if key in {"unknown", "unresolved", "gdelt-unresolved", "wire:unknown"} else ROOT_ALIASES.get(key, key)
+
+
+def _row_root(row: dict) -> str:
+    return normalize_root(row.get("provenance_root") or row.get("ownership_root") or row.get("source_id"))
+
+
+def _root_components(rows: Iterable[dict]) -> dict[str, str]:
+    """Collapse shared canonical article URLs conservatively, retaining raw records.
+    Only originating, non-discovery evidence participates. Union-find makes aliases
+    deterministic across claims without counting an article twice.
+    """
+    parent: dict[str, str] = {}
+    url_roots: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for row in rows:
+        if row.get("discovery_only"):
+            continue
+        root = _row_root(row)
+        if not root:
+            continue
+        find(root)
+        url = canonical_url(str(row.get("url") or ""))
+        if not url or not hostname(url):
+            continue
+        if url in url_roots:
+            a, b = sorted((find(root), find(url_roots[url])))
+            parent[b] = a
+        else:
+            url_roots[url] = root
+    return {root: find(root) for root in parent}
+
+
+def _independent_rows(rows: list[dict]) -> list[dict]:
+    eligible = [row for row in rows if not row.get("discovery_only") and _row_root(row)]
+    aliases = _root_components(eligible)
+    representatives = {}
+    for row in eligible:
+        root = aliases.get(_row_root(row), _row_root(row))
+        quality = (float(row.get("source_reliability", 0)), float(row.get("specificity", 0)),
+                   str(row.get("id", "")))
+        if root not in representatives or quality > representatives[root][0]:
+            representatives[root] = (quality, {**row, "provenance_root": root})
+    return [representatives[root][1] for root in sorted(representatives)]
+
+
 def _attribution_root(text: str, item: dict) -> str:
     low = f" {text.lower()} "
     patterns = {
@@ -62,9 +131,11 @@ def _attribution_root(text: str, item: dict) -> str:
     for root, markers in patterns.items():
         if any(marker in low for marker in markers):
             return root
+    source_id = str(item.get("source_id") or "")
+    ownership = normalize_root(item.get("ownership_root") or source_id)
     if item.get("source_class") == "wire":
-        return f"wire:{item.get('source_id', 'unknown')}"
-    return str(item.get("ownership_root") or item.get("source_id") or "unknown")
+        return ownership if ownership.startswith("wire:") else normalize_root(f"wire:{source_id}")
+    return ownership or "unknown"
 
 
 def _specificity(text: str) -> float:
@@ -162,6 +233,7 @@ def enrich_item(item: dict, now: dt.datetime | None = None, existing: dict | Non
         "source_reliability": round(clamp(reliability, 0, 1), 3),
         "evidence_type": evidence_type,
         "provenance_root": _attribution_root(text, item),
+        "ownership_root": item.get("ownership_root") or item.get("source_id"),
         "state_affiliated": bool(item.get("state_affiliated")),
         "discovered_via": item.get("discovered_via"),
         "discovery_only": bool(item.get("discovery_only")) or source_class == "discovery",
@@ -276,20 +348,22 @@ def _age_recency(material_time: str, now: dt.datetime) -> float:
 
 
 def confidence_model(support: list[dict], contradiction: list[dict], material_time: str, now: dt.datetime) -> tuple[int, dict]:
-    evidence = [row for row in support if not row.get("discovery_only")]
-    roots = {row.get("provenance_root") for row in evidence if row.get("provenance_root")}
+    evidence = _independent_rows(support)
+    roots = {row["provenance_root"] for row in evidence}
     source_values = [100 * float(row.get("source_reliability", 0.4)) for row in evidence]
     source_quality = sum(sorted(source_values, reverse=True)[:3]) / max(1, min(3, len(source_values))) if source_values else 15
     independence = min(100, 25 + max(0, len(roots) - 1) * 27)
-    corroboration = min(100, 22 + max(0, len(roots) - 1) * 30 + max(0, len(evidence) - len(roots)) * 3)
-    specificity = 100 * sum(float(row.get("specificity", 0.25)) for row in support) / max(1, len(support))
+    corroboration = min(100, 22 + max(0, len(roots) - 1) * 30)
+    specificity_rows = evidence or support
+    specificity = 100 * sum(float(row.get("specificity", 0.25)) for row in specificity_rows) / max(1, len(specificity_rows))
     recency = _age_recency(material_time, now)
     evidence_type = 100 * max((EVIDENCE_PRIOR.get(row.get("evidence_type"), 0.4) for row in evidence), default=0.12)
     historical_reliability = sum(source_values) / max(1, len(source_values)) if source_values else 20
     age_days = max(0, (now - parse_time(material_time)).total_seconds() / 86400)
     maturity = min(100, 24 + len(evidence) * 11 + min(age_days, 14) * 1.6)
-    contradiction_roots = {row.get("provenance_root") for row in contradiction if row.get("provenance_root")}
-    contradiction_quality = max((float(row.get("source_reliability", 0)) for row in contradiction), default=0)
+    independent_contradiction = _independent_rows(contradiction)
+    contradiction_roots = {row["provenance_root"] for row in independent_contradiction}
+    contradiction_quality = max((float(row.get("source_reliability", 0)) for row in independent_contradiction), default=0)
     contradiction_penalty = min(100, len(contradiction_roots) * 32 + contradiction_quality * 45)
     components = {
         "source_quality": round(source_quality),
@@ -312,13 +386,13 @@ def confidence_model(support: list[dict], contradiction: list[dict], material_ti
 
 def classify_claim(support: list[dict], contradiction: list[dict], confidence: int, material_time: str, now: dt.datetime) -> tuple[str, str]:
     age_hours = max(0, (now - parse_time(material_time)).total_seconds() / 3600)
-    credible_contradiction = [row for row in contradiction if row.get("source_reliability", 0) >= 0.72 and not row.get("discovery_only")]
-    credible_support = [row for row in support if row.get("source_reliability", 0) >= 0.65 and not row.get("discovery_only")]
+    credible_contradiction = _independent_rows([row for row in contradiction if row.get("source_reliability", 0) >= 0.72])
+    credible_support = _independent_rows([row for row in support if row.get("source_reliability", 0) >= 0.65])
     if credible_contradiction and (not credible_support or (len({r.get('provenance_root') for r in credible_contradiction}) >= 2 and len(credible_support) <= 1)):
         return "REFUTED", "Credible refuting evidence outweighs or stands without credible supporting evidence."
     if age_hours > 336:
         return "DORMANT", "No material evidence arrived within the 14-day active window; the claim remains preserved."
-    direct = any(row.get("evidence_type") in ("sensor_data", "legal_record", "official_data") and row.get("source_class") == "primary_official" for row in support)
+    direct = any(row.get("evidence_type") in ("sensor_data", "legal_record", "official_data") and row.get("source_class") == "primary_official" and not row.get("discovery_only") for row in support)
     roots = {row.get("provenance_root") for row in credible_support}
     speculative = any(row.get("stance") in ("speculation", "allegation") for row in support)
     warning = any(row.get("stance") == "warning" for row in support)
@@ -362,7 +436,8 @@ def _branches(claim: dict, contradiction: list[dict]) -> dict:
 def _score_claim(claim: dict, support: list[dict]) -> tuple[int, int]:
     if claim["state"] == "REFUTED":
         return 0, 0
-    severity = max((int(row.get("severity", 0)) for row in support), default=0)
+    origin_support = [row for row in support if not row.get("discovery_only")]
+    severity = max((int(row.get("severity", 0)) for row in (origin_support or support)), default=0)
     confidence = claim["confidence"]
     threat_factors = {
         "CONFIRMED": 1.0, "CREDIBLE REPORT": 0.72, "EARLY WARNING": 0.33,
@@ -416,6 +491,7 @@ def build_claims(observations: list[dict], prior_claims: list[dict], now: dt.dat
         headline_pool = support or rows
         headline_pick = max(headline_pool, key=lambda row: (float(row.get("source_reliability", 0)), float(row.get("specificity", 0)), row.get("published", "")))
         material_time = max((row.get("published", "") for row in rows), default=claim.get("material_time"))
+        independent_support = _independent_rows(support)
         confidence, components = confidence_model(support, contradiction, material_time, now)
         state, reason = classify_claim(support, contradiction, confidence, material_time, now)
         old = prior_by_id.get(claim["id"], {})
@@ -438,7 +514,8 @@ def build_claims(observations: list[dict], prior_claims: list[dict], now: dt.dat
             "supporting_observation_ids": [row["id"] for row in support],
             "contradictory_observation_ids": [row["id"] for row in contradiction],
             "source_count": len({row.get("source_id") for row in rows}),
-            "independent_provenance_count": len({row.get("provenance_root") for row in support if not row.get("discovery_only")}),
+            "independent_provenance_count": len(independent_support),
+            "supporting_provenance_roots": sorted(row["provenance_root"] for row in independent_support),
             "sources": sorted({row.get("source") for row in rows if row.get("source")}),
             "provenance_roots": sorted({row.get("provenance_root") for row in rows if row.get("provenance_root")}),
             "evidence": [{
@@ -513,7 +590,7 @@ def detect_anomalies(claims: list[dict], now: dt.datetime | None = None) -> list
     anomalies = []
     for key, members in groups.items():
         domains = sorted({domain for claim in members for domain in claim.get("domains", [])})
-        roots = {root for claim in members for root in claim.get("provenance_roots", [])}
+        roots = {root for claim in members for root in claim.get("supporting_provenance_roots", [])}
         if len(domains) < 2 or len(members) < 2:
             continue
         unusual = any(set(pair).issubset(domains) for pair in (("WAR", "CYBER"), ("WAR", "NUCLEAR"), ("CYBER", "INFRA"), ("BIO", "TRAFFICKING"), ("SPACE", "WAR")))
@@ -597,8 +674,10 @@ def update_historical_memory(claims: list[dict], prior_memory: list[dict], now: 
 
 
 def _claim_text(claim: dict, observations: dict[str, dict]) -> str:
-    rows = [observations[oid] for oid in claim.get("observation_ids", []) if oid in observations]
-    return " ".join([claim.get("headline", "")] + [f"{row.get('title', '')} {row.get('summary', '')}" for row in rows]).lower()
+    rows = [observations[oid] for oid in claim.get("supporting_observation_ids", claim.get("observation_ids", []))
+            if oid in observations and not observations[oid].get("discovery_only")
+            and observations[oid].get("stance") != "refutation"]
+    return " ".join(f"{row.get('title', '')} {row.get('summary', '')}" for row in rows).lower()
 
 
 WWT_VECTORS = {
@@ -632,14 +711,42 @@ def _wwt_vector_matches(claim: dict, text: str) -> list[str]:
     return matches
 
 
-def _provenance_capped_score(claims: list[dict], metric: str, cap: int = 18) -> int:
-    by_root: dict[str, int] = {}
+def _provenance_score_details(claims: list[dict], metric: str, cap: int = 18,
+                              observations: dict[str, dict] | None = None) -> dict:
+    """Split one claim's contribution across its independent supporting roots.
+    Per-root maximum prevents repeat coverage multiplying pressure. Discovery,
+    contradictions and rootless records do not contribute; all claims remain visible.
+    """
+    rows_by_claim = {}
     for claim in claims:
-        contribution = min(cap, round(claim.get(metric, 0) * 0.24))
-        roots = claim.get("provenance_roots") or [claim["id"]]
-        root = roots[0]
-        by_root[root] = max(by_root.get(root, 0), contribution)
-    return round(clamp(sum(sorted(by_root.values(), reverse=True)[:10]) * 0.85))
+        if observations is not None:
+            ids = claim.get("supporting_observation_ids", claim.get("observation_ids", []))
+            rows = [observations[oid] for oid in ids if oid in observations
+                    and not observations[oid].get("discovery_only") and observations[oid].get("stance") != "refutation"]
+        else:
+            rows = [{"provenance_root": root} for root in claim.get("supporting_provenance_roots", [])
+                    if not claim.get("discovery_only")]
+        rows_by_claim[claim["id"]] = rows
+    aliases = _root_components(row for rows in rows_by_claim.values() for row in rows)
+    by_root: dict[str, float] = {}
+    for claim in claims:
+        contribution = min(cap, max(0, round(claim.get(metric, 0) * 0.24)))
+        roots = {aliases.get(_row_root(row), _row_root(row)) for row in rows_by_claim[claim["id"]] if _row_root(row)}
+        if not roots or not contribution:
+            continue
+        share = contribution / len(roots)
+        for root in roots:
+            by_root[root] = max(by_root.get(root, 0), share)
+    selected = sorted(by_root.items(), key=lambda item: (-item[1], item[0]))[:10]
+    raw_score = sum(value for _, value in selected) * 0.85
+    return {"score": round(clamp(raw_score)), "uncapped_score": round(raw_score, 2),
+            "contributing_root_count": len(by_root),
+            "contributing_roots": [{"root": root, "contribution": round(value, 3)} for root, value in selected]}
+
+
+def _provenance_capped_score(claims: list[dict], metric: str, cap: int = 18,
+                             observations: dict[str, dict] | None = None) -> int:
+    return _provenance_score_details(claims, metric, cap, observations)["score"]
 
 
 def build_wwt(claims: list[dict], observations: list[dict], now: dt.datetime | None = None) -> dict:
@@ -654,19 +761,19 @@ def build_wwt(claims: list[dict], observations: list[dict], now: dt.datetime | N
     vector_claim_counts = {}
     for name in WWT_VECTORS:
         matches = [claim for claim in qualified if name in matches_by_claim[claim["id"]]]
-        vectors[name] = _provenance_capped_score(matches, "watch_priority", cap=16)
+        vectors[name] = _provenance_capped_score(matches, "watch_priority", cap=16, observations=observation_map)
         vector_claim_counts[name] = len(matches)
-    verified_score = _provenance_capped_score(verified, "threat_score")
-    early_score = _provenance_capped_score(early, "watch_priority")
+    verified_details = _provenance_score_details(verified, "threat_score", observations=observation_map)
+    early_details = _provenance_score_details(early, "watch_priority", observations=observation_map)
     return {
         "generated_at": iso_z(now),
-        "rules_version": "3.0-layered-early-warning",
-        "score": verified_score,
-        "verified_pressure": {"score": verified_score, "claim_count": len(verified), "top_claims": verified[:12]},
-        "early_warning_pressure": {"score": early_score, "claim_count": len(early), "top_claims": early[:12]},
+        "rules_version": RULES_VERSION,
+        "score": verified_details["score"],
+        "verified_pressure": {**verified_details, "claim_count": len(verified), "top_claims": verified[:12]},
+        "early_warning_pressure": {**early_details, "claim_count": len(early), "top_claims": early[:12]},
         "vectors": vectors,
         "vector_claim_counts": vector_claim_counts,
-        "formula": "Independent-provenance-capped claim contributions; verified and early-warning pressure remain separate.",
+        "formula": "Claim contributions are split across independent supporting roots; repeated roots contribute only their maximum share. Discovery and refutation do not increase pressure.",
         "safeguard": "Republished stories sharing one provenance root cannot multiply pressure; speculative claims never enter Verified Pressure.",
         "disclaimer": "Machine-generated public-source warning indicators, not a probability of world war or an official warning.",
         "top_claims": (verified + early)[:16],
@@ -683,19 +790,21 @@ def build_threshold(claims: list[dict], observations: list[dict], now: dt.dateti
         text = _claim_text(claim, observation_map)
         if _contains_any(text, RETROSPECTIVE_MARKERS):
             continue
-        path = any(observation_map.get(oid, {}).get("homeland_pathway") for oid in claim.get("observation_ids", []))
+        path = any(row.get("homeland_pathway") and not row.get("discovery_only") and row.get("stance") != "refutation"
+                   for oid in claim.get("supporting_observation_ids", claim.get("observation_ids", []))
+                   if (row := observation_map.get(oid)))
         if path:
             candidates.append(claim)
     confirmed = [claim for claim in candidates if claim.get("state") == "CONFIRMED"]
     precursor = [claim for claim in candidates if claim.get("state") != "CONFIRMED"]
-    confirmed_score = _provenance_capped_score(confirmed, "threat_score", cap=22)
-    precursor_score = _provenance_capped_score(precursor, "watch_priority", cap=18)
+    confirmed_details = _provenance_score_details(confirmed, "threat_score", cap=22, observations=observation_map)
+    precursor_details = _provenance_score_details(precursor, "watch_priority", cap=18, observations=observation_map)
     return {
         "generated_at": iso_z(now),
-        "rules_version": "3.0-layered-early-warning",
-        "score": confirmed_score,
-        "confirmed_homeland_signal": {"score": confirmed_score, "claim_count": len(confirmed), "top_claims": confirmed[:12]},
-        "precursor_speculative_signal": {"score": precursor_score, "claim_count": len(precursor), "top_claims": precursor[:12]},
+        "rules_version": RULES_VERSION,
+        "score": confirmed_details["score"],
+        "confirmed_homeland_signal": {**confirmed_details, "claim_count": len(confirmed), "top_claims": confirmed[:12]},
+        "precursor_speculative_signal": {**precursor_details, "claim_count": len(precursor), "top_claims": precursor[:12]},
         "evidence_gate": "Requires an explicit U.S. location or target and a concrete attack, terror, cyber-infrastructure, biological, or critical-infrastructure pathway; historical retrospectives are excluded.",
         "safeguard": "Credible, early-warning, speculative, and unverified material cannot enter Confirmed Homeland Signal.",
         "disclaimer": "Machine-generated public-source signal, not a calibrated probability or official homeland warning.",

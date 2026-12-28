@@ -41,7 +41,7 @@ def _fetch_bytes(url: str, retries: int = 1) -> bytes:
                 return response.read()
         except Exception as exc:  # isolated per source and reported in diagnostics
             last_error = exc
-            if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 429):
                 break
             if attempt < retries:
                 time.sleep(0.8 * (attempt + 1))
@@ -174,6 +174,28 @@ def parse_federal_register(source: dict, payload: bytes) -> list[dict]:
     return output
 
 
+def parse_doj_releases(source: dict, payload: bytes) -> list[dict]:
+    """Official national index, already used by the East Coast collector."""
+    records = json.loads(payload)["results"]
+    if not isinstance(records, list):
+        raise ValueError("expected DOJ release list")
+    output = []
+    for record in records[:MAX_ITEMS_PER_SOURCE]:
+        if not isinstance(record, dict):
+            continue
+        title, url, published = record.get("title"), record.get("url"), record.get("date")
+        if not title or not isinstance(url, str) or hostname(url) != "justice.gov" or not url.startswith("https://"):
+            continue
+        if str(published).isdigit():
+            published = int(published)
+        if parse_time(published).year < 1990:
+            continue
+        output.append(_base_item(source, title, record.get("body") or record.get("teaser") or "", url, published))
+    if not output:
+        raise ValueError("no dated official DOJ releases")
+    return output
+
+
 KNOWN_PUBLISHERS = {
     "reuters.com": ("Reuters", "wire", 0.94),
     "apnews.com": ("Associated Press", "wire", 0.94),
@@ -221,6 +243,7 @@ PARSERS = {
     "usgs": parse_usgs,
     "federal_register": parse_federal_register,
     "gdelt": parse_gdelt,
+    "doj_releases": parse_doj_releases,
 }
 
 
@@ -247,15 +270,21 @@ def fetch_source(source: dict) -> tuple[list[dict], str | None]:
 
 def _health(source: dict, items: list[dict], error: str | None, previous: dict, now: dt.datetime) -> dict:
     old = previous.get(source["id"], {}) if isinstance(previous, dict) else {}
+    dated = [item for item in items if not item.get("published_inferred") and item.get("published") and parse_time(item["published"]) <= now + dt.timedelta(hours=2)]
     if error:
         status = "failed"
     elif not items:
         status = "quiet" if source.get("sparse_ok") else "empty"
+    elif not dated:
+        status = "undated"
     else:
-        newest = max(parse_time(item.get("published")) for item in items)
+        newest = max(parse_time(item["published"]) for item in dated)
         stale_after = int(source.get("stale_after_hours", 168))
         status = "stale" if now - newest > dt.timedelta(hours=stale_after) and not source.get("sparse_ok") else "healthy"
     reachable = error is None
+    failure_count = int(old.get("consecutive_failures", 0)) + 1 if error else 0
+    cooldown = min(24 * 60, 60 * 2 ** min(5, max(0, failure_count - 1))) if error and ("HTTP Error 403" in error or "HTTP Error 429" in error) else 0
+    newest_item = max((item["published"] for item in dated), default=None)
     useful = status in ("healthy", "quiet")
     return {
         "id": source["id"],
@@ -271,8 +300,12 @@ def _health(source: dict, items: list[dict], error: str | None, previous: dict, 
         "error": error,
         "last_success": iso_z(now) if reachable else old.get("last_success"),
         "last_failure": iso_z(now) if error else None,
-        "consecutive_failures": int(old.get("consecutive_failures", 0)) + 1 if error else 0,
-        "newest_item": max((item.get("published", "") for item in items), default=None),
+        "consecutive_failures": failure_count,
+        "last_attempt": iso_z(now),
+        "next_attempt": iso_z(now + dt.timedelta(minutes=cooldown)) if cooldown else None,
+        "newest_item": newest_item,
+        "last_observed_publication": max(filter(None, (newest_item, old.get("last_observed_publication"), old.get("newest_item"))), default=None),
+        "undated_items": len(items) - len(dated),
     }
 
 
@@ -283,8 +316,14 @@ def collect_sources(catalog: dict, previous_registry: dict | None = None, now: d
     }
     enabled = [source for source in catalog.get("sources", []) if source.get("enabled", True)]
     results: dict[str, tuple[list[dict], str | None]] = {}
+    deferred = {
+        source["id"] for source in enabled
+        if previous_by_id.get(source["id"], {}).get("status") == "failed"
+        and previous_by_id[source["id"]].get("url") == source.get("url")
+        and parse_time(previous_by_id[source["id"]].get("next_attempt")) > now
+    }
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(12, max(1, len(enabled)))) as executor:
-        pending = {executor.submit(fetch_source, source): source for source in enabled}
+        pending = {executor.submit(fetch_source, source): source for source in enabled if source["id"] not in deferred}
         for future in concurrent.futures.as_completed(pending):
             source = pending[future]
             try:
@@ -294,17 +333,25 @@ def collect_sources(catalog: dict, previous_registry: dict | None = None, now: d
     items: list[dict] = []
     health: list[dict] = []
     for source in enabled:
+        if source["id"] in deferred:
+            old = previous_by_id[source["id"]]
+            health.append({**old, "status": "failed", "reachable": False, "useful": False,
+                           "items": 0, "poll_deferred": True})
+            continue
         source_items, error = results[source["id"]]
         items.extend(source_items)
         health.append(_health(source, source_items, error, previous_by_id, now))
     for source in catalog.get("sources", []):
         if source.get("enabled", True):
             continue
+        old = previous_by_id.get(source["id"], {})
         health.append({
             "id": source["id"], "name": source["name"], "url": source["url"],
             "source_class": source["source_class"], "reliability": source.get("reliability"),
             "enabled": False, "status": "disabled", "reachable": False, "useful": False,
-            "items": 0, "error": source.get("disabled_reason"), "last_success": None,
-            "last_failure": None, "consecutive_failures": 0, "newest_item": None,
+            "items": 0, "error": source.get("disabled_reason"), "last_success": old.get("last_success"),
+            "last_failure": old.get("last_failure"), "consecutive_failures": old.get("consecutive_failures", 0),
+            "last_attempt": old.get("last_attempt"), "next_attempt": None, "newest_item": None,
+            "last_observed_publication": old.get("last_observed_publication") or old.get("newest_item"),
         })
     return items, health
