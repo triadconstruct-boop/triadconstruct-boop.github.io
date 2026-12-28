@@ -16,7 +16,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_corroboration_and_refutation(self):
         first, _ = register({}, "public-policy-event", self.evidence())
-        second, status = register(first, "public-policy-event", self.evidence(canonical_url="https://example.net/b", provenance_root="publisher-b"))
+        second, status = register(first, "public-policy-event", self.evidence(canonical_url="https://example.net/b", provenance_root="publisher-b", content_digest="b"))
         self.assertEqual(status, "CORROBORATED")
         third, status = register(second, "public-policy-event", self.evidence(stance="refutation"))
         self.assertEqual(status, "CONTRADICTED")
