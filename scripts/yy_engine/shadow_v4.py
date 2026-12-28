@@ -8,7 +8,7 @@ from datetime import date
 import json
 
 from .analysis import normalize_root
-from .event_registry_v4 import digest, register, normalize_evidence
+from .event_registry_v4 import digest, register_owned, normalize_evidence
 from .util import parse_time, canonical_url
 
 SCOPES = {"public_policy", "public_infrastructure", "public_health", "economic_indicator",
@@ -128,8 +128,7 @@ def replay_batch(batch, state):
             if (len(batch_urls[url]) > 1 or len(batch_claims[claim_id]) > 1
                     or url in url_owners and url_owners[url] != eid):
                 raise ValueError("shared URL or claim with incompatible event keys")
-            registry, change = register(registry, key, evidence)
-            state["registry"] = registry
+            change = register_owned(registry, key, evidence)
         except (KeyError, ValueError, TypeError):
             counts["REVIEW_REQUIRED"] += 1
             continue

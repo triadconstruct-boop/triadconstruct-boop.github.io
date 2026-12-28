@@ -37,19 +37,24 @@ def register(registry, event_key, evidence):
     Same content/URL/stance on another poll is repeated; new attribution is
     retained but cannot manufacture corroboration from the same URL.
     """
+    result = copy.deepcopy(registry)
+    return result, register_owned(result, event_key, evidence)
+
+
+def register_owned(registry, event_key, evidence):
+    """Mutate an exclusively owned replay state, avoiding whole-ledger copying."""
     if not isinstance(event_key, str) or not event_key.strip():
         raise ValueError("reviewed event key required")
     row = normalize_evidence(evidence)
-    result = copy.deepcopy(registry)
     key = event_key.strip()
     event_id = "event-" + digest(key)
-    new = event_id not in result
-    event = result.setdefault(event_id, {"event_id": event_id, "event_key": key, "revisions": []})
+    new = event_id not in registry
+    event = registry.setdefault(event_id, {"event_id": event_id, "event_key": key, "revisions": []})
     identity = digest([row[k] for k in ("canonical_url", "content_digest", "stance",
                                        "provenance_root", "discovery_only")])
     revisions = event["revisions"]
     if any(r["evidence_id"] == identity for r in revisions):
-        return result, "REPEATED"
+        return "REPEATED"
     eligible = [r["evidence"] for r in revisions if not r["evidence"]["discovery_only"]]
     supporting = [r for r in eligible if r["stance"] == "support" and r["provenance_root"]]
     roots = {r["provenance_root"] for r in eligible}
@@ -67,4 +72,4 @@ def register(registry, event_key, evidence):
     else:
         change = "UPDATED"
     revisions.append({"evidence_id": identity, "change": change, "evidence": row})
-    return result, change
+    return change

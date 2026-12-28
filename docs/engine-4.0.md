@@ -122,3 +122,24 @@ pipeline, WWT/Threshold methodology, source schedules and uncapped TRFK ranking
 are unchanged. The new modules remain offline-only. Full production replay,
 labeled matching accuracy, representative anomaly and edge validation, and
 performance testing remain release gates.
+
+### Pinned full-archive integrity replay
+
+The review workflow has an additional read-only job restricted to the
+development/engine-4.0 pull request. The pinned weekly manifest identifies
+32 retained global collection commits and exact Git blob hashes/byte lengths
+for all four compressed archives plus status, anomaly and EDGES products.
+The runner downloads one snapshot at a time, checks every byte against
+the pinned Git blob ID, scans complete archives, and deletes temporary files.
+Its logs contain aggregate metrics only, never records or speculative content.
+
+The structural replay distinguishes content/provenance fingerprints from poll
+timestamps, exact membership-set identity churn from partition changes, and
+anomaly subject continuity from membership/domain changes. These comparisons
+are diagnostics, not proof that a claim split or merge is semantically correct.
+Review-based 4.0 event matching remains a separate gate; no archive-wide
+individual event review is inferred from successful structural checks.
+
+The reviewed registry now mutates an exclusively owned replay state rather
+than copying the complete ledger for every insertion. The public immutable
+registry API remains unchanged.
