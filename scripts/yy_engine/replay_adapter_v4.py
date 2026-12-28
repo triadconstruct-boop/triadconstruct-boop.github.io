@@ -57,13 +57,15 @@ def adapt_snapshot(claims_doc, observations_doc, reviews, edges_doc=None, anomal
     anomalies = [{**a, "subject_kind": anomaly_reviews[a["id"]]["subject_kind"],
                   "reviewed_aggregate": anomaly_reviews[a["id"]].get("reviewed_aggregate") is True}
                  for a in (anomaly_doc or {}).get("anomalies", []) if a["id"] in anomaly_reviews]
-    return {"as_of": stamp, "records": records, "edges": (edges_doc or {}).get("edges", []), "anomalies": anomalies}
+    return {"as_of": stamp, "records": records, "edges": (edges_doc or {}).get("edges", []), "anomalies": anomalies,
+            "reviewed_absent_lineages": reviews.get("reviewed_absent_lineages", [])}
 
 
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
+    parser.add_argument("--database", type=Path, help="private SQLite file outside the repository")
     args = parser.parse_args()
     directory = args.manifest.resolve().parent
     batches = []
@@ -72,7 +74,15 @@ def main():
             return _read(directory / entry[key]) if key in entry else None
         batches.append(adapt_snapshot(load("claims"), load("observations"), load("reviews"),
                                       load("edges"), load("anomalies")))
-    print(json.dumps(replay(batches), sort_keys=True, indent=2))
+    if args.database:
+        from .storage_v4 import ReplayStore
+        with ReplayStore(args.database) as store:
+            for batch in batches:
+                store.apply(batch)
+            result = store.metrics()
+    else:
+        result = replay(batches)
+    print(json.dumps(result, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":
