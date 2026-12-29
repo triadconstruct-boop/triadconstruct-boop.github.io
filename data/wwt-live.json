@@ -1,14 +1,18 @@
 {
-  "generated_at": "2026-12-29T10:44:36Z",
+  "generated_at": "2026-12-29T13:42:51Z",
   "rules_version": "3.1-provenance-normalized",
-  "score": 29,
+  "score": 31,
   "verified_pressure": {
-    "score": 29,
-    "uncapped_score": 29.47,
+    "score": 31,
+    "uncapped_score": 31.17,
     "contributing_root_count": 13,
     "contributing_roots": [
       {
         "root": "dw_world",
+        "contribution": 5.0
+      },
+      {
+        "root": "guardian_world",
         "contribution": 5.0
       },
       {
@@ -36,10 +40,6 @@
         "contribution": 3.0
       },
       {
-        "root": "guardian_world",
-        "contribution": 3.0
-      },
-      {
         "root": "usni_news",
         "contribution": 3.0
       },
@@ -48,7 +48,7 @@
         "contribution": 2.667
       }
     ],
-    "claim_count": 19,
+    "claim_count": 21,
     "top_claims": [
       {
         "id": "claim-fdaf4bd2972fb87342",
@@ -86,7 +86,7 @@
           "corroboration": 82,
           "contradiction": 0,
           "specificity": 50,
-          "recency": 89,
+          "recency": 88,
           "evidence_type": 79,
           "historical_reliability": 84,
           "claim_maturity": 59
@@ -222,7 +222,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 51,
-          "recency": 93,
+          "recency": 92,
           "evidence_type": 79,
           "historical_reliability": 86,
           "claim_maturity": 36
@@ -343,6 +343,16 @@
         ],
         "cross_domain_links": [
           {
+            "claim_id": "claim-b1266a89738af1b6a0",
+            "shared_actors": [
+              "ISIS"
+            ],
+            "shared_regions": [],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-fd064dee1fd466f430",
             "shared_actors": [
               "ISIS"
@@ -350,16 +360,6 @@
             "shared_regions": [],
             "domains": [
               "HUMANITARIAN",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-b1266a89738af1b6a0",
-            "shared_actors": [
-              "ISIS"
-            ],
-            "shared_regions": [],
-            "domains": [
               "WAR"
             ]
           },
@@ -396,13 +396,13 @@
             ]
           },
           {
-            "claim_id": "claim-788b00e4c62d559ce3",
+            "claim_id": "claim-5ba76555c5466f6a7a",
             "shared_actors": [
               "ISIS"
             ],
             "shared_regions": [],
             "domains": [
-              "ECONOMIC"
+              "POLITICAL"
             ]
           },
           {
@@ -468,7 +468,7 @@
           }
         ],
         "anomaly_ids": [
-          "anomaly-d69a41753dde6654"
+          "anomaly-bce2b8d433e0268a"
         ],
         "threat_score": 19,
         "watch_priority": 52,
@@ -479,6 +479,308 @@
           "independent_roots": 1,
           "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
           "material_time_used_for_decay": "2026-12-28T16:33:00Z"
+        }
+      },
+      {
+        "id": "claim-3396983a520af6467b",
+        "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+        "signature_tokens": [
+          "attacks",
+          "cuba",
+          "first",
+          "further",
+          "here",
+          "nobody",
+          "surrenders",
+          "thing",
+          "threatens",
+          "trump"
+        ],
+        "observation_ids": [
+          "94b72cefe183194053d2"
+        ],
+        "first_seen": "2026-12-29T13:42:51Z",
+        "last_seen": "2026-12-29T13:42:51Z",
+        "material_time": "2026-12-29T11:09:31Z",
+        "domains": [
+          "ECONOMIC",
+          "WAR"
+        ],
+        "regions": [
+          "LATIN AMERICA",
+          "UNITED STATES"
+        ],
+        "actors": [],
+        "state": "CREDIBLE REPORT",
+        "confidence": 65,
+        "confidence_direction": "NEW",
+        "confidence_components": {
+          "source_quality": 84,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 84,
+          "recency": 100,
+          "evidence_type": 79,
+          "historical_reliability": 84,
+          "claim_maturity": 35
+        },
+        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "supporting_observation_ids": [
+          "94b72cefe183194053d2"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "guardian_world"
+        ],
+        "sources": [
+          "The Guardian World"
+        ],
+        "provenance_roots": [
+          "guardian_world"
+        ],
+        "evidence": [
+          {
+            "observation_id": "94b72cefe183194053d2",
+            "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+            "source": "The Guardian World",
+            "source_class": "established_media",
+            "provenance_root": "guardian_world",
+            "stance": "warning",
+            "published": "2026-12-29T11:09:31Z",
+            "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": false,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+          "plausible_explanations": [
+            "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-416f04175363184a89",
+            "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
+            "material_time": "2026-11-29T09:09:04Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-87d36cf45a68d8fe53",
+            "headline": "Unity to be tested at ICC assembly after U.S. sanctions",
+            "material_time": "2026-11-29T03:07:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-332e7d34ce83ba812f",
+            "headline": "U.S. forces disable vessel that tried to breach blockade of Iranian ports",
+            "material_time": "2026-11-29T02:04:15Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-7c4f868433206f7114",
+            "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
+            "material_time": "2026-11-28T22:15:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-880a915a7bda7d32dd",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8141c96d3f24d25523",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8709dfad3c5ca15578",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-003aabaf0efb7ce0a1",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-ac0654f7af573b9265",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-c27e1c80e7248cb71b",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-e3d11317fafece5dc5",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-71091352c973246a5b",
+            "shared_actors": [],
+            "shared_regions": [
+              "LATIN AMERICA"
+            ],
+            "domains": [
+              "CLIMATE",
+              "HUMANITARIAN"
+            ]
+          },
+          {
+            "claim_id": "claim-f99dc815cab93c591d",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA"
+            ]
+          },
+          {
+            "claim_id": "claim-2a8311915dc29287fa",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-493a79e88888728897",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "TERRORISM"
+            ]
+          },
+          {
+            "claim_id": "claim-20b85c3c472cf60765",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-e16eb59d4ffa0eea",
+          "anomaly-95fd7e1013ef37cc"
+        ],
+        "threat_score": 22,
+        "watch_priority": 58,
+        "audit": {
+          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-29T11:09:31Z"
         }
       },
       {
@@ -520,10 +822,10 @@
           "corroboration": 52,
           "contradiction": 0,
           "specificity": 77,
-          "recency": 87,
+          "recency": 86,
           "evidence_type": 79,
           "historical_reliability": 82,
-          "claim_maturity": 48
+          "claim_maturity": 49
         },
         "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
         "supporting_observation_ids": [
@@ -682,18 +984,6 @@
             ]
           },
           {
-            "claim_id": "claim-63a9c629484aaca0b1",
-            "shared_actors": [
-              "CHINA"
-            ],
-            "shared_regions": [
-              "CHINA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-fe6b5eaf75c6ae7897",
             "shared_actors": [
               "CHINA"
@@ -778,6 +1068,19 @@
             ]
           },
           {
+            "claim_id": "claim-048b3cde30ed1adc79",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-34d3eb7a58b1eaff85",
             "shared_actors": [
               "CHINA"
@@ -815,7 +1118,7 @@
           }
         ],
         "anomaly_ids": [
-          "anomaly-2b6b0e7cc93925a9"
+          "anomaly-d9716c61521df8be"
         ],
         "threat_score": 22,
         "watch_priority": 48,
@@ -844,7 +1147,7 @@
           "27a4e9bda9b5b167633f"
         ],
         "first_seen": "2026-12-28T20:02:44Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-28T15:23:51Z",
         "domains": [
           "ECONOMIC",
@@ -867,7 +1170,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 88,
-          "recency": 93,
+          "recency": 91,
           "evidence_type": 73,
           "historical_reliability": 78,
           "claim_maturity": 36
@@ -926,6 +1229,48 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-40f9ab1f5c37c00e85",
+            "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+            "material_time": "2026-11-29T11:49:30Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
+            "claim_id": "claim-aa4ea9856a0c850061",
+            "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+            "material_time": "2026-11-29T11:29:44Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
             "claim_id": "claim-8af0d2900238644f59",
             "headline": "Saudi and Houthi forces continue to trade strikes",
             "material_time": "2026-11-29T10:25:41Z",
@@ -952,48 +1297,6 @@
             ],
             "shared_regions": [
               "IRAN",
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-25aad1bcc509bda64a",
-            "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
-            "material_time": "2026-11-29T03:33:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-d7d3ff2575923c7cbb",
-            "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-            "material_time": "2026-11-29T03:07:01Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-87d36cf45a68d8fe53",
-            "headline": "Unity to be tested at ICC assembly after U.S. sanctions",
-            "material_time": "2026-11-29T03:07:00Z",
-            "shared_domains": [
-              "ECONOMIC"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
               "UNITED STATES"
             ]
           }
@@ -1090,18 +1393,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -1150,10 +1441,22 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01",
+          "anomaly-e16eb59d4ffa0eea",
           "anomaly-ec4fb6d5112c943f"
         ],
         "threat_score": 17,
@@ -1213,7 +1516,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 75,
-          "recency": 78,
+          "recency": 77,
           "evidence_type": 79,
           "historical_reliability": 84,
           "claim_maturity": 39
@@ -1310,23 +1613,9 @@
         },
         "historical_matches": [
           {
-            "claim_id": "claim-e42f52da3558293e73",
-            "headline": "Iran 'used Starlink in drone attack on US soldiers that killed 6' as raging Elon Musk 'sacked 2 execs' over deadly blitz - The Sun",
-            "material_time": "2026-11-29T10:41:52Z",
-            "shared_domains": [
-              "POLITICAL"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-8af0d2900238644f59",
-            "headline": "Saudi and Houthi forces continue to trade strikes",
-            "material_time": "2026-11-29T10:25:41Z",
+            "claim_id": "claim-40f9ab1f5c37c00e85",
+            "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+            "material_time": "2026-11-29T11:49:30Z",
             "shared_domains": [
               "WAR"
             ],
@@ -1338,33 +1627,9 @@
             ]
           },
           {
-            "claim_id": "claim-108805b5566ad8d4fb",
-            "headline": "More than 50 dead after military air strikes in Myanmar, including on market and wedding - France 24",
-            "material_time": "2026-11-29T10:21:17Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "EUROPE"
-            ]
-          },
-          {
-            "claim_id": "claim-3324125b71f10792f6",
-            "headline": "Kremlin using sport to legitimise aggression, says Estonia PM as he pushes for EU ban on Russian athletes",
-            "material_time": "2026-11-29T10:00:06Z",
-            "shared_domains": [
-              "POLITICAL"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "EUROPE"
-            ]
-          },
-          {
-            "claim_id": "claim-ffca871d3e14ee77e2",
-            "headline": "Botched air base plot shows Iran’s ambitions and limits in hitting U.S. targets",
-            "material_time": "2026-11-29T10:00:00Z",
+            "claim_id": "claim-5ec60a6d4dced945ec",
+            "headline": "Iranian tennis player Yazdani withdraws from match against Israeli opponent",
+            "material_time": "2026-11-29T11:37:11Z",
             "shared_domains": [
               "POLITICAL"
             ],
@@ -1373,6 +1638,46 @@
             ],
             "shared_regions": [
               "IRAN"
+            ]
+          },
+          {
+            "claim_id": "claim-4fd697d154174ac81d",
+            "headline": "Dollar rate in Iran first time hit 3 mln rials — website",
+            "material_time": "2026-11-29T11:30:57Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
+            "claim_id": "claim-aa4ea9856a0c850061",
+            "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+            "material_time": "2026-11-29T11:29:44Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
+            "claim_id": "claim-ac101c55df3f2ad1bb",
+            "headline": "France's election rules bar big spenders like Musk and can derail maverick runs for the presidency",
+            "material_time": "2026-11-29T11:02:45Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "EUROPE"
             ]
           }
         ],
@@ -1572,7 +1877,7 @@
           "corroboration": 82,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 76,
+          "recency": 75,
           "evidence_type": 79,
           "historical_reliability": 83,
           "claim_maturity": 62
@@ -1661,9 +1966,9 @@
         },
         "historical_matches": [
           {
-            "claim_id": "claim-e7c9c26389d53cf6cf",
-            "headline": "Kremlin aide questions sobriety of German Foreign Minister over statement on confrontation",
-            "material_time": "2026-11-29T10:42:02Z",
+            "claim_id": "claim-deef4fcb68691bf172",
+            "headline": "Russian weapons very helpful for Myanmar — President",
+            "material_time": "2026-11-29T12:42:56Z",
             "shared_domains": [
               "POLITICAL"
             ],
@@ -1675,9 +1980,9 @@
             ]
           },
           {
-            "claim_id": "claim-87665dfb1016412085",
-            "headline": "Russian army established control over Kolomiytsy settlement",
-            "material_time": "2026-11-29T10:32:01Z",
+            "claim_id": "claim-a43a91216e99ac24d7",
+            "headline": "Russia formed trend to use AI, robotization in tanks productions",
+            "material_time": "2026-11-29T12:01:21Z",
             "shared_domains": [
               "POLITICAL"
             ],
@@ -1689,9 +1994,9 @@
             ]
           },
           {
-            "claim_id": "claim-3324125b71f10792f6",
-            "headline": "Kremlin using sport to legitimise aggression, says Estonia PM as he pushes for EU ban on Russian athletes",
-            "material_time": "2026-11-29T10:00:06Z",
+            "claim_id": "claim-88155d2d402c876b55",
+            "headline": "Azerbaijani-Russian trade turnover down more than 1.4 times in 10M 2026",
+            "material_time": "2026-11-29T11:52:55Z",
             "shared_domains": [
               "POLITICAL"
             ],
@@ -1703,23 +2008,23 @@
             ]
           },
           {
-            "claim_id": "claim-8e3a76ec7813cf9841",
-            "headline": "Pakistan’s donkey trade to China puts rural livelihoods at risk",
-            "material_time": "2026-11-29T09:40:14Z",
+            "claim_id": "claim-42070d34283c9f4d56",
+            "headline": "Putin found AI Journey really interesting — Kremlin",
+            "material_time": "2026-11-29T11:19:51Z",
             "shared_domains": [
               "POLITICAL"
             ],
             "shared_actors": [
-              "CHINA"
+              "RUSSIA"
             ],
             "shared_regions": [
-              "CHINA"
+              "RUSSIA"
             ]
           },
           {
-            "claim_id": "claim-2c1ac082ba46b1ea6b",
-            "headline": "Establishing relations between Russia and France depends on Paris — senator",
-            "material_time": "2026-11-29T09:02:40Z",
+            "claim_id": "claim-553dbfecce7bfbce49",
+            "headline": "Russian attacks kill at least 3 in Ukraine as Moscow says it downed over 1,000 drones",
+            "material_time": "2026-11-29T11:15:34Z",
             "shared_domains": [
               "POLITICAL"
             ],
@@ -1812,6 +2117,18 @@
             ]
           },
           {
+            "claim_id": "claim-a7d86f167a23f19960",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "TERRORISM"
+            ]
+          },
+          {
             "claim_id": "claim-a5d8d6303e780b100f",
             "shared_actors": [
               "RUSSIA"
@@ -1834,18 +2151,6 @@
             ],
             "domains": [
               "TERRORISM",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-63a9c629484aaca0b1",
-            "shared_actors": [
-              "CHINA"
-            ],
-            "shared_regions": [
-              "CHINA"
-            ],
-            "domains": [
               "WAR"
             ]
           },
@@ -1890,9 +2195,9 @@
           }
         ],
         "anomaly_ids": [
-          "anomaly-987b79eeda3d3dd2",
-          "anomaly-2b6b0e7cc93925a9",
-          "anomaly-1a05c90019fb12b1"
+          "anomaly-527bb275e25f7ef1",
+          "anomaly-d9716c61521df8be",
+          "anomaly-009ed095dae72288"
         ],
         "threat_score": 20,
         "watch_priority": 55,
@@ -1921,7 +2226,7 @@
           "ba5d98e2f0ce9a712eba"
         ],
         "first_seen": "2026-12-28T20:02:44Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-28T14:39:11Z",
         "domains": [
           "ECONOMIC",
@@ -1942,10 +2247,10 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 78,
-          "recency": 92,
+          "recency": 91,
           "evidence_type": 67,
           "historical_reliability": 80,
-          "claim_maturity": 36
+          "claim_maturity": 37
         },
         "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
         "supporting_observation_ids": [
@@ -2001,6 +2306,20 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
             "claim_id": "claim-416f04175363184a89",
             "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
             "material_time": "2026-11-29T09:09:04Z",
@@ -2046,20 +2365,6 @@
             "claim_id": "claim-7c4f868433206f7114",
             "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
             "material_time": "2026-11-28T22:15:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-268d4f87dbd093aac7",
-            "headline": "Pentagon Reportedly Talking With GM, Ford To Scale US Military Drone Production - Aero-News Network",
-            "material_time": "2026-11-28T22:03:12Z",
             "shared_domains": [
               "WAR"
             ],
@@ -2161,18 +2466,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -2221,10 +2514,22 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01"
+          "anomaly-e16eb59d4ffa0eea"
         ],
         "threat_score": 14,
         "watch_priority": 40,
@@ -2275,7 +2580,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 86,
+          "recency": 85,
           "evidence_type": 79,
           "historical_reliability": 87,
           "claim_maturity": 38
@@ -2334,6 +2639,20 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
             "claim_id": "claim-416f04175363184a89",
             "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
             "material_time": "2026-11-29T09:09:04Z",
@@ -2379,20 +2698,6 @@
             "claim_id": "claim-7c4f868433206f7114",
             "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
             "material_time": "2026-11-28T22:15:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-268d4f87dbd093aac7",
-            "headline": "Pentagon Reportedly Talking With GM, Ford To Scale US Military Drone Production - Aero-News Network",
-            "material_time": "2026-11-28T22:03:12Z",
             "shared_domains": [
               "WAR"
             ],
@@ -2494,18 +2799,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -2554,10 +2847,22 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01"
+          "anomaly-e16eb59d4ffa0eea"
         ],
         "threat_score": 15,
         "watch_priority": 40,
@@ -2592,7 +2897,7 @@
           "0d2db6df3515e2dfde31"
         ],
         "first_seen": "2026-12-28T08:56:39Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-28T18:17:48Z",
         "domains": [
           "POLITICAL",
@@ -2614,7 +2919,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 78,
-          "recency": 94,
+          "recency": 93,
           "evidence_type": 79,
           "historical_reliability": 83,
           "claim_maturity": 36
@@ -2747,6 +3052,48 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-62b0c5546db2616588",
+            "headline": "Top Maga figures lead new rightwing group seeking recruits for ‘cold civil war’",
+            "material_time": "2026-11-29T12:00:09Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-4da49c361f295b1dfe",
+            "headline": "Reconstruction: How America rewrote the end of slavery",
+            "material_time": "2026-11-29T11:26:00Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-ac101c55df3f2ad1bb",
+            "headline": "France's election rules bar big spenders like Musk and can derail maverick runs for the presidency",
+            "material_time": "2026-11-29T11:02:45Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
             "claim_id": "claim-be5607c4ecd80bfc84",
             "headline": "Iran Used Elon Musk’s Starlink to Help Wage Attacks Against U.S., Report Claims - TechStory",
             "material_time": "2026-11-29T10:29:32Z",
@@ -2766,48 +3113,6 @@
             "material_time": "2026-11-29T10:00:00Z",
             "shared_domains": [
               "POLITICAL"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-b4eb3cdf572305bb4a",
-            "headline": "El Salvador’s Bukele exports gang fight to Haiti to popular acclaim, concern",
-            "material_time": "2026-11-29T10:00:00Z",
-            "shared_domains": [
-              "POLITICAL"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-c06243d517a18058bf",
-            "headline": "Iran Reportedly Used Elon Musk’s Starlink Against U.S. Forces, Exposing a Major National Security Failure - SFL Media",
-            "material_time": "2026-11-29T08:32:36Z",
-            "shared_domains": [
-              "SECURITY"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-e9f6fc4796a2357d3a",
-            "headline": "Mike Pompeo Warns Iran Could Try to Break US Blockade, Triggering New Round of American Strikes - Benzinga",
-            "material_time": "2026-11-29T07:57:35Z",
-            "shared_domains": [
-              "SECURITY"
             ],
             "shared_actors": [
               "UNITED STATES"
@@ -2907,18 +3212,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -2967,10 +3260,22 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01"
+          "anomaly-e16eb59d4ffa0eea"
         ],
         "threat_score": 10,
         "watch_priority": 33,
@@ -3000,7 +3305,7 @@
           "0e7ac623aecd37e99ac4"
         ],
         "first_seen": "2026-12-29T10:44:36Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-29T10:00:00Z",
         "domains": [
           "ECONOMIC"
@@ -3015,7 +3320,7 @@
         ],
         "state": "CREDIBLE REPORT",
         "confidence": 64,
-        "confidence_direction": "NEW",
+        "confidence_direction": "STABLE",
         "confidence_components": {
           "source_quality": 87,
           "independence": 25,
@@ -3241,18 +3546,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -3303,11 +3596,23 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01",
-          "anomaly-2b6b0e7cc93925a9"
+          "anomaly-e16eb59d4ffa0eea",
+          "anomaly-d9716c61521df8be"
         ],
         "threat_score": 12,
         "watch_priority": 40,
@@ -3337,7 +3642,7 @@
           "26c8d31e9f905d139d6c"
         ],
         "first_seen": "2026-12-29T10:44:36Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-29T08:19:45Z",
         "domains": [
           "WAR"
@@ -3347,8 +3652,8 @@
         ],
         "actors": [],
         "state": "CREDIBLE REPORT",
-        "confidence": 61,
-        "confidence_direction": "NEW",
+        "confidence": 62,
+        "confidence_direction": "STABLE",
         "confidence_components": {
           "source_quality": 84,
           "independence": 25,
@@ -3425,123 +3730,17 @@
           "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
           "material_time_used_for_decay": "2026-12-29T08:19:45Z"
         }
-      },
-      {
-        "id": "claim-59a65fbc18b93f3b60",
-        "headline": "Trump signs law to boost retirement benefits for combat-injured veterans",
-        "signature_tokens": [
-          "benefits",
-          "boost",
-          "combat-injured",
-          "law",
-          "retirement",
-          "signs",
-          "trump",
-          "veterans"
-        ],
-        "observation_ids": [
-          "95a6f357342c503e76df"
-        ],
-        "first_seen": "2026-12-29T02:53:18Z",
-        "last_seen": "2026-12-29T10:44:36Z",
-        "material_time": "2026-12-28T22:58:25Z",
-        "domains": [
-          "WAR"
-        ],
-        "regions": [
-          "GLOBAL"
-        ],
-        "actors": [],
-        "state": "CREDIBLE REPORT",
-        "confidence": 61,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 84,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 56,
-          "recency": 97,
-          "evidence_type": 79,
-          "historical_reliability": 84,
-          "claim_maturity": 36
-        },
-        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "supporting_observation_ids": [
-          "95a6f357342c503e76df"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "guardian_world"
-        ],
-        "sources": [
-          "The Guardian World"
-        ],
-        "provenance_roots": [
-          "guardian_world"
-        ],
-        "evidence": [
-          {
-            "observation_id": "95a6f357342c503e76df",
-            "title": "Trump signs law to boost retirement benefits for combat-injured veterans",
-            "source": "The Guardian World",
-            "source_class": "established_media",
-            "provenance_root": "guardian_world",
-            "stance": "report",
-            "published": "2026-12-28T22:58:25Z",
-            "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-veterans-law",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": false,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "Trump signs law to boost retirement benefits for combat-injured veterans",
-          "plausible_explanations": [
-            "A genuine WAR development involving the reported actors is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [],
-        "cross_domain_links": [],
-        "anomaly_ids": [],
-        "threat_score": 13,
-        "watch_priority": 18,
-        "audit": {
-          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-28T22:58:25Z"
-        }
       }
     ]
   },
   "early_warning_pressure": {
-    "score": 79,
-    "uncapped_score": 79.05,
-    "contributing_root_count": 9,
+    "score": 69,
+    "uncapped_score": 68.85,
+    "contributing_root_count": 8,
     "contributing_roots": [
       {
         "root": "africa_news",
-        "contribution": 13.0
+        "contribution": 12.0
       },
       {
         "root": "abc_intl",
@@ -3560,23 +3759,19 @@
         "contribution": 10.0
       },
       {
-        "root": "tass",
-        "contribution": 10.0
-      },
-      {
         "root": "wire:ap",
         "contribution": 10.0
       },
       {
-        "root": "euronews",
+        "root": "japan_times",
         "contribution": 9.0
       },
       {
-        "root": "japan_times",
-        "contribution": 9.0
+        "root": "tass",
+        "contribution": 8.0
       }
     ],
-    "claim_count": 16,
+    "claim_count": 13,
     "top_claims": [
       {
         "id": "claim-7ae81dde09107d6ac5",
@@ -3614,10 +3809,10 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 35,
-          "recency": 77,
+          "recency": 76,
           "evidence_type": 79,
           "historical_reliability": 89,
-          "claim_maturity": 39
+          "claim_maturity": 40
         },
         "classification_reason": "Preparatory, warning, or escalation indicators merit watch priority before hard confirmation.",
         "supporting_observation_ids": [
@@ -3712,7 +3907,7 @@
           "UNITED STATES"
         ],
         "state": "EARLY WARNING",
-        "confidence": 55,
+        "confidence": 54,
         "confidence_direction": "STABLE",
         "confidence_components": {
           "source_quality": 72,
@@ -3723,7 +3918,7 @@
           "recency": 70,
           "evidence_type": 67,
           "historical_reliability": 72,
-          "claim_maturity": 41
+          "claim_maturity": 42
         },
         "classification_reason": "Preparatory, warning, or escalation indicators merit watch priority before hard confirmation.",
         "supporting_observation_ids": [
@@ -3779,6 +3974,20 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
             "claim_id": "claim-416f04175363184a89",
             "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
             "material_time": "2026-11-29T09:09:04Z",
@@ -3824,20 +4033,6 @@
             "claim_id": "claim-268d4f87dbd093aac7",
             "headline": "Pentagon Reportedly Talking With GM, Ford To Scale US Military Drone Production - Aero-News Network",
             "material_time": "2026-11-28T22:03:12Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-304a9ee7322adbe0f6",
-            "headline": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite - Reuters",
-            "material_time": "2026-11-28T19:34:42Z",
             "shared_domains": [
               "WAR"
             ],
@@ -3953,6 +4148,17 @@
             ]
           },
           {
+            "claim_id": "claim-3396983a520af6467b",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-fe6b5eaf75c6ae7897",
             "shared_actors": [
               "UNITED STATES"
@@ -3990,26 +4196,11 @@
               "POLITICAL",
               "WAR"
             ]
-          },
-          {
-            "claim_id": "claim-dd010c9d5463a77ffc",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "ECONOMIC",
-              "WAR"
-            ]
           }
         ],
-        "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01"
-        ],
+        "anomaly_ids": [],
         "threat_score": 7,
-        "watch_priority": 56,
+        "watch_priority": 48,
         "audit": {
           "reason": "Preparatory, warning, or escalation indicators merit watch priority before hard confirmation.",
           "support_count": 1,
@@ -4039,7 +4230,7 @@
           "853e9b00d23a28eab269"
         ],
         "first_seen": "2026-12-28T20:02:44Z",
-        "last_seen": "2026-12-29T10:44:36Z",
+        "last_seen": "2026-12-29T13:42:51Z",
         "material_time": "2026-12-28T17:26:14Z",
         "domains": [
           "CYBER",
@@ -4058,7 +4249,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 47,
-          "recency": 94,
+          "recency": 92,
           "evidence_type": 73,
           "historical_reliability": 87,
           "claim_maturity": 36
@@ -4180,7 +4371,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 35,
-          "recency": 76,
+          "recency": 75,
           "evidence_type": 79,
           "historical_reliability": 94,
           "claim_maturity": 40
@@ -4252,673 +4443,6 @@
         }
       },
       {
-        "id": "claim-df5a972b2ecc04c51a",
-        "headline": "North Korea warns that Japan’s acquisition of nuclear weapons is fraught with catastrophe",
-        "signature_tokens": [
-          "acquisition",
-          "catastrophe",
-          "fraught",
-          "japan",
-          "korea",
-          "north",
-          "nuclear",
-          "warns",
-          "weapons"
-        ],
-        "observation_ids": [
-          "da2436c0d9ca7cc17260"
-        ],
-        "first_seen": "2026-12-24T17:43:29Z",
-        "last_seen": "2026-12-25T03:04:25Z",
-        "material_time": "2026-12-24T12:43:43Z",
-        "domains": [
-          "NUCLEAR",
-          "WAR"
-        ],
-        "regions": [
-          "INDO-PACIFIC",
-          "KOREAN PENINSULA",
-          "UKRAINE"
-        ],
-        "actors": [
-          "NORTH KOREA",
-          "UKRAINE"
-        ],
-        "state": "UNVERIFIED CLAIM",
-        "confidence": 46,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 50,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 78,
-          "recency": 65,
-          "evidence_type": 40,
-          "historical_reliability": 50,
-          "claim_maturity": 43
-        },
-        "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-        "supporting_observation_ids": [
-          "da2436c0d9ca7cc17260"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "tass"
-        ],
-        "sources": [
-          "TASS World"
-        ],
-        "provenance_roots": [
-          "tass"
-        ],
-        "evidence": [
-          {
-            "observation_id": "da2436c0d9ca7cc17260",
-            "title": "North Korea warns that Japan’s acquisition of nuclear weapons is fraught with catastrophe",
-            "source": "TASS World",
-            "source_class": "state_media",
-            "provenance_root": "tass",
-            "stance": "report",
-            "published": "2026-12-24T12:43:43Z",
-            "url": "https://tass.com/world/2240595",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": true,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "North Korea warns that Japan’s acquisition of nuclear weapons is fraught with catastrophe",
-          "plausible_explanations": [
-            "A genuine NUCLEAR/WAR development involving NORTH KOREA, UKRAINE is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related NUCLEAR/WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [
-          {
-            "claim_id": "claim-e4a026beba0788d5b6",
-            "headline": "Ukraine ready for ceasefire along current front line, Zelensky says",
-            "material_time": "2026-11-29T10:25:29Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ]
-          },
-          {
-            "claim_id": "claim-e539fb2854cfea70f8",
-            "headline": "Russian Armed Forces destroyed three launchers of Ukraine’s Neptune missile system",
-            "material_time": "2026-11-29T10:19:42Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ]
-          },
-          {
-            "claim_id": "claim-84d0058509c748d205",
-            "headline": "Ukrainian army lost about 1,160 troops over day — Russian Defense Ministry",
-            "material_time": "2026-11-29T10:16:13Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ]
-          },
-          {
-            "claim_id": "claim-bd6f5320ba83b1cf95",
-            "headline": "Russia claims over 1,000 Ukrainian drones downed in one night as fires rage across industrial towns",
-            "material_time": "2026-11-29T09:03:22Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ]
-          },
-          {
-            "claim_id": "claim-25a7d05c99cd75e341",
-            "headline": "Russian Armed Forces hit drone depot in Sumy Region",
-            "material_time": "2026-11-29T06:28:26Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ]
-          }
-        ],
-        "cross_domain_links": [
-          {
-            "claim_id": "claim-3ccec90ad9abe9497a",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-880a915a7bda7d32dd",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-70433b1a1305e95fa2",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-604294966cedeff5b8",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "POLITICAL",
-              "SPACE",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-2a8311915dc29287fa",
-            "shared_actors": [],
-            "shared_regions": [
-              "KOREAN PENINSULA"
-            ],
-            "domains": [
-              "ECONOMIC",
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-a5d8d6303e780b100f",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-90c7a29eb90e096abb",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-d2854d343c4b41557d",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-22e0c1ff794d753d69",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-2a8ea4d401c76c7cdf",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-d76599086c6ae9d285",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-0eda7bd7ea1fe98452",
-            "shared_actors": [
-              "UKRAINE"
-            ],
-            "shared_regions": [
-              "UKRAINE"
-            ],
-            "domains": [
-              "CYBER",
-              "INFRA"
-            ]
-          }
-        ],
-        "anomaly_ids": [],
-        "threat_score": 2,
-        "watch_priority": 42,
-        "audit": {
-          "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-24T12:43:43Z"
-        }
-      },
-      {
-        "id": "claim-303e40ca5d18e2db7e",
-        "headline": "Turkiye begins transfer of Russian S-400 missile systems",
-        "signature_tokens": [
-          "begins",
-          "missile",
-          "russian",
-          "s-400",
-          "systems",
-          "transfer",
-          "turkiye"
-        ],
-        "observation_ids": [
-          "b2ea0171a72ce373ffa2"
-        ],
-        "first_seen": "2026-12-24T17:43:29Z",
-        "last_seen": "2026-12-24T17:43:29Z",
-        "material_time": "2026-12-24T11:43:44Z",
-        "domains": [
-          "ECONOMIC",
-          "WAR"
-        ],
-        "regions": [
-          "RUSSIA"
-        ],
-        "actors": [
-          "RUSSIA"
-        ],
-        "state": "UNVERIFIED CLAIM",
-        "confidence": 60,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 82,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 78,
-          "recency": 65,
-          "evidence_type": 79,
-          "historical_reliability": 82,
-          "claim_maturity": 43
-        },
-        "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-        "supporting_observation_ids": [
-          "b2ea0171a72ce373ffa2"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "aljazeera"
-        ],
-        "sources": [
-          "Al Jazeera English"
-        ],
-        "provenance_roots": [
-          "aljazeera"
-        ],
-        "evidence": [
-          {
-            "observation_id": "b2ea0171a72ce373ffa2",
-            "title": "Turkiye begins transfer of Russian S-400 missile systems",
-            "source": "Al Jazeera English",
-            "source_class": "established_media",
-            "provenance_root": "aljazeera",
-            "stance": "report",
-            "published": "2026-12-24T11:43:44Z",
-            "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": false,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "Turkiye begins transfer of Russian S-400 missile systems",
-          "plausible_explanations": [
-            "A genuine ECONOMIC/WAR development involving RUSSIA is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [
-          {
-            "claim_id": "claim-e539fb2854cfea70f8",
-            "headline": "Russian Armed Forces destroyed three launchers of Ukraine’s Neptune missile system",
-            "material_time": "2026-11-29T10:19:42Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ]
-          },
-          {
-            "claim_id": "claim-84d0058509c748d205",
-            "headline": "Ukrainian army lost about 1,160 troops over day — Russian Defense Ministry",
-            "material_time": "2026-11-29T10:16:13Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ]
-          },
-          {
-            "claim_id": "claim-76ba3b0d4437c3dc47",
-            "headline": "Injury toll in Russian airstrike on Zaporizhzhia: rises to four, one dead - Ukrinform",
-            "material_time": "2026-11-29T09:38:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ]
-          },
-          {
-            "claim_id": "claim-bd6f5320ba83b1cf95",
-            "headline": "Russia claims over 1,000 Ukrainian drones downed in one night as fires rage across industrial towns",
-            "material_time": "2026-11-29T09:03:22Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ]
-          },
-          {
-            "claim_id": "claim-0de6a083563a31a906",
-            "headline": "UPDATE: The DFA is verifying reports of Filipinos being recruited for civilian jobs but ending up in military training in Russia. It also renewed its warning against deceptive recruitment into foreign armed forces, urging Filipinos to verify overseas job offers with th - Facebook",
-            "material_time": "2026-11-29T08:32:40Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ]
-          }
-        ],
-        "cross_domain_links": [
-          {
-            "claim_id": "claim-3ccec90ad9abe9497a",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-880a915a7bda7d32dd",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-70433b1a1305e95fa2",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8ccbc4fb6a562bb8f9",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-604294966cedeff5b8",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "POLITICAL",
-              "SPACE",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-a5d8d6303e780b100f",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-0204736e55e24bc3e6",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "TERRORISM",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-90c7a29eb90e096abb",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-d2854d343c4b41557d",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-22e0c1ff794d753d69",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-7d988b79f8ffa4dd00",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-2a8ea4d401c76c7cdf",
-            "shared_actors": [
-              "RUSSIA"
-            ],
-            "shared_regions": [
-              "RUSSIA"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          }
-        ],
-        "anomaly_ids": [],
-        "threat_score": 2,
-        "watch_priority": 41,
-        "audit": {
-          "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-24T11:43:44Z"
-        }
-      },
-      {
         "id": "claim-390aab87ff19b1e379",
         "headline": "Cubans find little to celebrate this holiday season as hardships mount",
         "signature_tokens": [
@@ -4960,7 +4484,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 72,
+          "recency": 71,
           "evidence_type": 79,
           "historical_reliability": 83,
           "claim_maturity": 41
@@ -5047,6 +4571,48 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-62b0c5546db2616588",
+            "headline": "Top Maga figures lead new rightwing group seeking recruits for ‘cold civil war’",
+            "material_time": "2026-11-29T12:00:09Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-4da49c361f295b1dfe",
+            "headline": "Reconstruction: How America rewrote the end of slavery",
+            "material_time": "2026-11-29T11:26:00Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-ac101c55df3f2ad1bb",
+            "headline": "France's election rules bar big spenders like Musk and can derail maverick runs for the presidency",
+            "material_time": "2026-11-29T11:02:45Z",
+            "shared_domains": [
+              "POLITICAL"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
             "claim_id": "claim-be5607c4ecd80bfc84",
             "headline": "Iran Used Elon Musk’s Starlink to Help Wage Attacks Against U.S., Report Claims - TechStory",
             "material_time": "2026-11-29T10:29:32Z",
@@ -5066,48 +4632,6 @@
             "material_time": "2026-11-29T10:00:00Z",
             "shared_domains": [
               "POLITICAL"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-b4eb3cdf572305bb4a",
-            "headline": "El Salvador’s Bukele exports gang fight to Haiti to popular acclaim, concern",
-            "material_time": "2026-11-29T10:00:00Z",
-            "shared_domains": [
-              "POLITICAL"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-c06243d517a18058bf",
-            "headline": "Iran Reportedly Used Elon Musk’s Starlink Against U.S. Forces, Exposing a Major National Security Failure - SFL Media",
-            "material_time": "2026-11-29T08:32:36Z",
-            "shared_domains": [
-              "SECURITY"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-e9f6fc4796a2357d3a",
-            "headline": "Mike Pompeo Warns Iran Could Try to Break US Blockade, Triggering New Round of American Strikes - Benzinga",
-            "material_time": "2026-11-29T07:57:35Z",
-            "shared_domains": [
-              "SECURITY"
             ],
             "shared_actors": [
               "UNITED STATES"
@@ -5207,18 +4731,6 @@
             ]
           },
           {
-            "claim_id": "claim-ca9163f477d32deb87",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-f99dc815cab93c591d",
             "shared_actors": [
               "UNITED STATES"
@@ -5267,10 +4779,22 @@
             "domains": [
               "WAR"
             ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-c0d8196b96f47b01"
+          "anomaly-e16eb59d4ffa0eea"
         ],
         "threat_score": 1,
         "watch_priority": 46,
@@ -5281,325 +4805,6 @@
           "independent_roots": 1,
           "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
           "material_time_used_for_decay": "2026-12-25T19:47:31Z"
-        }
-      },
-      {
-        "id": "claim-4ec12c5b33ddfc2e23",
-        "headline": "US pressure will not force Iran to surrender, Foreign Minister Araghchi tells Euronews",
-        "signature_tokens": [
-          "araghchi",
-          "euronews",
-          "force",
-          "foreign",
-          "iran",
-          "minister",
-          "pressure",
-          "surrender",
-          "tells"
-        ],
-        "observation_ids": [
-          "b246dce2e5c9e0a0385c"
-        ],
-        "first_seen": "2026-12-24T17:43:29Z",
-        "last_seen": "2026-12-28T08:56:39Z",
-        "material_time": "2026-12-24T12:29:07Z",
-        "domains": [
-          "WAR"
-        ],
-        "regions": [
-          "IRAN"
-        ],
-        "actors": [
-          "IRAN"
-        ],
-        "state": "SPECULATIVE",
-        "confidence": 58,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 80,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 79,
-          "recency": 65,
-          "evidence_type": 67,
-          "historical_reliability": 80,
-          "claim_maturity": 43
-        },
-        "classification_reason": "The claim is explicitly conditional, alleged, or speculative and remains labeled as such.",
-        "supporting_observation_ids": [
-          "b246dce2e5c9e0a0385c"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "euronews"
-        ],
-        "sources": [
-          "Euronews"
-        ],
-        "provenance_roots": [
-          "euronews"
-        ],
-        "evidence": [
-          {
-            "observation_id": "b246dce2e5c9e0a0385c",
-            "title": "US pressure will not force Iran to surrender, Foreign Minister Araghchi tells Euronews",
-            "source": "Euronews",
-            "source_class": "regional_local",
-            "provenance_root": "euronews",
-            "stance": "speculation",
-            "published": "2026-12-24T12:29:07Z",
-            "url": "https://www.euronews.com/2026/12/24/us-pressure-will-not-force-iran-to-surrender-foreign-minister-araghchi-tells-euronews",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": false,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "US pressure will not force Iran to surrender, Foreign Minister Araghchi tells Euronews",
-          "plausible_explanations": [
-            "A genuine WAR development involving IRAN is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [
-          {
-            "claim_id": "claim-8af0d2900238644f59",
-            "headline": "Saudi and Houthi forces continue to trade strikes",
-            "material_time": "2026-11-29T10:25:41Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-416f04175363184a89",
-            "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
-            "material_time": "2026-11-29T09:09:04Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-25aad1bcc509bda64a",
-            "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
-            "material_time": "2026-11-29T03:33:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-d7d3ff2575923c7cbb",
-            "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-            "material_time": "2026-11-29T03:07:01Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-029bf00b62d3f0e489",
-            "headline": "Iran used Starlink for military ops against US forces, left Elon Musk livid: Report - India Today",
-            "material_time": "2026-11-29T02:41:42Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          }
-        ],
-        "cross_domain_links": [
-          {
-            "claim_id": "claim-e3d11317fafece5dc5",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-af2724aa4b6fa3852c",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "POLITICAL"
-            ]
-          },
-          {
-            "claim_id": "claim-451020b52860dc4813",
-            "shared_actors": [],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "INFRA"
-            ]
-          },
-          {
-            "claim_id": "claim-635364b77043a562f6",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-76cd716d2031416263",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "SECURITY"
-            ]
-          },
-          {
-            "claim_id": "claim-d467aef543e8bfbd8b",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-dd010c9d5463a77ffc",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "ECONOMIC",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-f48940d2d3cf291f37",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "POLITICAL"
-            ]
-          },
-          {
-            "claim_id": "claim-0010c6a9beaa640a69",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "ECONOMIC",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-fb13011af77adb1c95",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "ECONOMIC",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8f1ae41555051ae3e6",
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ],
-            "domains": [
-              "INFRA",
-              "POLITICAL",
-              "WAR"
-            ]
-          }
-        ],
-        "anomaly_ids": [],
-        "threat_score": 3,
-        "watch_priority": 37,
-        "audit": {
-          "reason": "The claim is explicitly conditional, alleged, or speculative and remains labeled as such.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-24T12:29:07Z"
         }
       },
       {
@@ -5639,7 +4844,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 72,
+          "recency": 71,
           "evidence_type": 79,
           "historical_reliability": 82,
           "claim_maturity": 41
@@ -5712,6 +4917,34 @@
         },
         "historical_matches": [
           {
+            "claim_id": "claim-40f9ab1f5c37c00e85",
+            "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+            "material_time": "2026-11-29T11:49:30Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
+            "claim_id": "claim-aa4ea9856a0c850061",
+            "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+            "material_time": "2026-11-29T11:29:44Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "IRAN"
+            ],
+            "shared_regions": [
+              "IRAN"
+            ]
+          },
+          {
             "claim_id": "claim-8af0d2900238644f59",
             "headline": "Saudi and Houthi forces continue to trade strikes",
             "material_time": "2026-11-29T10:25:41Z",
@@ -5743,34 +4976,6 @@
             "claim_id": "claim-25aad1bcc509bda64a",
             "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
             "material_time": "2026-11-29T03:33:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-d7d3ff2575923c7cbb",
-            "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-            "material_time": "2026-11-29T03:07:01Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "IRAN"
-            ],
-            "shared_regions": [
-              "IRAN"
-            ]
-          },
-          {
-            "claim_id": "claim-029bf00b62d3f0e489",
-            "headline": "Iran used Starlink for military ops against US forces, left Elon Musk livid: Report - India Today",
-            "material_time": "2026-11-29T02:41:42Z",
             "shared_domains": [
               "WAR"
             ],
@@ -5985,7 +5190,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 98,
+          "recency": 97,
           "evidence_type": 67,
           "historical_reliability": 80,
           "claim_maturity": 36
@@ -6130,18 +5335,6 @@
             ]
           },
           {
-            "claim_id": "claim-63a9c629484aaca0b1",
-            "shared_actors": [
-              "CHINA"
-            ],
-            "shared_regions": [
-              "CHINA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
             "claim_id": "claim-1cc9e50dc8ec238d71",
             "shared_actors": [
               "CHINA"
@@ -6228,6 +5421,18 @@
             ]
           },
           {
+            "claim_id": "claim-b1def616138cbb0d66",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-933c4dc10b5b73d4b4",
             "shared_actors": [
               "CHINA"
@@ -6265,7 +5470,7 @@
           }
         ],
         "anomaly_ids": [
-          "anomaly-2b6b0e7cc93925a9"
+          "anomaly-d9716c61521df8be"
         ],
         "threat_score": 2,
         "watch_priority": 36,
@@ -6314,7 +5519,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 51,
-          "recency": 87,
+          "recency": 86,
           "evidence_type": 79,
           "historical_reliability": 82,
           "claim_maturity": 37
@@ -6447,6 +5652,16 @@
             ]
           },
           {
+            "claim_id": "claim-b1266a89738af1b6a0",
+            "shared_actors": [
+              "ISIS"
+            ],
+            "shared_regions": [],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-fd064dee1fd466f430",
             "shared_actors": [
               "ISIS"
@@ -6454,16 +5669,6 @@
             "shared_regions": [],
             "domains": [
               "HUMANITARIAN",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-b1266a89738af1b6a0",
-            "shared_actors": [
-              "ISIS"
-            ],
-            "shared_regions": [],
-            "domains": [
               "WAR"
             ]
           },
@@ -6497,6 +5702,16 @@
             "domains": [
               "BIO",
               "HUMANITARIAN"
+            ]
+          },
+          {
+            "claim_id": "claim-5ba76555c5466f6a7a",
+            "shared_actors": [
+              "ISIS"
+            ],
+            "shared_regions": [],
+            "domains": [
+              "POLITICAL"
             ]
           },
           {
@@ -6549,20 +5764,10 @@
             "domains": [
               "WAR"
             ]
-          },
-          {
-            "claim_id": "claim-4c5faf8bfea72bc16a",
-            "shared_actors": [
-              "ISIS"
-            ],
-            "shared_regions": [],
-            "domains": [
-              "POLITICAL"
-            ]
           }
         ],
         "anomaly_ids": [
-          "anomaly-d69a41753dde6654"
+          "anomaly-bce2b8d433e0268a"
         ],
         "threat_score": 2,
         "watch_priority": 36,
@@ -6609,7 +5814,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 78,
+          "recency": 77,
           "evidence_type": 79,
           "historical_reliability": 82,
           "claim_maturity": 39
@@ -6754,7 +5959,7 @@
             ]
           },
           {
-            "claim_id": "claim-63a9c629484aaca0b1",
+            "claim_id": "claim-1cc9e50dc8ec238d71",
             "shared_actors": [
               "CHINA"
             ],
@@ -6762,6 +5967,992 @@
               "CHINA"
             ],
             "domains": [
+              "ECONOMIC",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-fe6b5eaf75c6ae7897",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "POLITICAL"
+            ]
+          },
+          {
+            "claim_id": "claim-76cd716d2031416263",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "SECURITY"
+            ]
+          },
+          {
+            "claim_id": "claim-39b5ef81137dfed8d8",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8071e869ac2e5ed329",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "SECURITY"
+            ]
+          },
+          {
+            "claim_id": "claim-6c087882c3bdc2ed95",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "CYBER"
+            ]
+          },
+          {
+            "claim_id": "claim-bd7e8bebfa3a2aaa57",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "POLITICAL"
+            ]
+          },
+          {
+            "claim_id": "claim-1b7389afe4a3bddaaa",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "SECURITY"
+            ]
+          },
+          {
+            "claim_id": "claim-b1def616138cbb0d66",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-933c4dc10b5b73d4b4",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "POLITICAL"
+            ]
+          },
+          {
+            "claim_id": "claim-a074f949bbb4f0957e",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-d9716c61521df8be"
+        ],
+        "threat_score": 2,
+        "watch_priority": 36,
+        "audit": {
+          "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-26T19:04:00Z"
+        }
+      },
+      {
+        "id": "claim-46be3633bebcd9521c",
+        "headline": "States must act ‘right now’ to protect ICC from U.S. sanctions, top court official says",
+        "signature_tokens": [
+          "act",
+          "court",
+          "icc",
+          "must",
+          "now",
+          "official",
+          "protect",
+          "right",
+          "sanctions",
+          "states",
+          "top"
+        ],
+        "observation_ids": [
+          "50d3e0108429bc34759c"
+        ],
+        "first_seen": "2026-12-26T02:40:53Z",
+        "last_seen": "2026-12-27T02:52:44Z",
+        "material_time": "2026-12-26T00:34:00Z",
+        "domains": [
+          "ECONOMIC"
+        ],
+        "regions": [
+          "UNITED STATES"
+        ],
+        "actors": [
+          "UNITED STATES"
+        ],
+        "state": "UNVERIFIED CLAIM",
+        "confidence": 57,
+        "confidence_direction": "STABLE",
+        "confidence_components": {
+          "source_quality": 80,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 66,
+          "recency": 72,
+          "evidence_type": 67,
+          "historical_reliability": 80,
+          "claim_maturity": 41
+        },
+        "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+        "supporting_observation_ids": [
+          "50d3e0108429bc34759c"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "japan_times"
+        ],
+        "sources": [
+          "Japan Times"
+        ],
+        "provenance_roots": [
+          "japan_times"
+        ],
+        "evidence": [
+          {
+            "observation_id": "50d3e0108429bc34759c",
+            "title": "States must act ‘right now’ to protect ICC from U.S. sanctions, top court official says",
+            "source": "Japan Times",
+            "source_class": "regional_local",
+            "provenance_root": "japan_times",
+            "stance": "report",
+            "published": "2026-12-26T00:34:00Z",
+            "url": "https://www.japantimes.co.jp/news/2026/12/26/world/politics/states-protect-icc-us-sanctions",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": false,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "States must act ‘right now’ to protect ICC from U.S. sanctions, top court official says",
+          "plausible_explanations": [
+            "A genuine ECONOMIC development involving UNITED STATES is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related ECONOMIC indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-87d36cf45a68d8fe53",
+            "headline": "Unity to be tested at ICC assembly after U.S. sanctions",
+            "material_time": "2026-11-29T03:07:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-304a9ee7322adbe0f6",
+            "headline": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite - Reuters",
+            "material_time": "2026-11-28T19:34:42Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-763936071ed01f949f",
+            "headline": "U.S. tariff plan has Japan asking questions and pushing back",
+            "material_time": "2026-11-27T07:17:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-f0b6ee034323494080",
+            "headline": "Heightened Import Disclosures for Supply Chain Visibility; Extension of Comment Period",
+            "material_time": "2026-11-27T00:00:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-f835165341be9d317a",
+            "headline": "Extending Deadlines for Submissions by Importers of Automobiles Qualifying for Preferential Tariff Treatment Under the USMCA To Determine U.S. Content",
+            "material_time": "2026-11-27T00:00:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-880a915a7bda7d32dd",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8141c96d3f24d25523",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8709dfad3c5ca15578",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-003aabaf0efb7ce0a1",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-ac0654f7af573b9265",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-c27e1c80e7248cb71b",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-e3d11317fafece5dc5",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-f99dc815cab93c591d",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA"
+            ]
+          },
+          {
+            "claim_id": "claim-2a8311915dc29287fa",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-493a79e88888728897",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "TERRORISM"
+            ]
+          },
+          {
+            "claim_id": "claim-20b85c3c472cf60765",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-2c1d3f510a85ca301c",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-e16eb59d4ffa0eea"
+        ],
+        "threat_score": 1,
+        "watch_priority": 36,
+        "audit": {
+          "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-26T00:34:00Z"
+        }
+      },
+      {
+        "id": "claim-4cfc566655376a6dc8",
+        "headline": "Russia to retain status as key energy supplier to India — ambassador",
+        "signature_tokens": [
+          "ambassador",
+          "energy",
+          "india",
+          "key",
+          "retain",
+          "russia",
+          "status",
+          "supplier"
+        ],
+        "observation_ids": [
+          "fcdd07da0b777a2c432d"
+        ],
+        "first_seen": "2026-12-28T20:02:44Z",
+        "last_seen": "2026-12-29T04:43:21Z",
+        "material_time": "2026-12-28T14:48:40Z",
+        "domains": [
+          "ECONOMIC"
+        ],
+        "regions": [
+          "RUSSIA"
+        ],
+        "actors": [
+          "RUSSIA"
+        ],
+        "state": "UNVERIFIED CLAIM",
+        "confidence": 49,
+        "confidence_direction": "STABLE",
+        "confidence_components": {
+          "source_quality": 50,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 78,
+          "recency": 91,
+          "evidence_type": 40,
+          "historical_reliability": 50,
+          "claim_maturity": 37
+        },
+        "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+        "supporting_observation_ids": [
+          "fcdd07da0b777a2c432d"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "tass"
+        ],
+        "sources": [
+          "TASS World"
+        ],
+        "provenance_roots": [
+          "tass"
+        ],
+        "evidence": [
+          {
+            "observation_id": "fcdd07da0b777a2c432d",
+            "title": "Russia to retain status as key energy supplier to India — ambassador",
+            "source": "TASS World",
+            "source_class": "state_media",
+            "provenance_root": "tass",
+            "stance": "report",
+            "published": "2026-12-28T14:48:40Z",
+            "url": "https://tass.com/politics/2242327",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": true,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "Russia to retain status as key energy supplier to India — ambassador",
+          "plausible_explanations": [
+            "A genuine ECONOMIC development involving RUSSIA is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related ECONOMIC indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-7c33146b5ca1ace17d",
+            "headline": "Opponent of EU anti-Russian sanctions wins primaries of Cyprus’ DISY party",
+            "material_time": "2026-11-28T20:00:00Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ]
+          },
+          {
+            "claim_id": "claim-c044f2c113fa8452da",
+            "headline": "Russia charges air force deputy chief with taking large bribe",
+            "material_time": "2026-11-28T06:00:07Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ]
+          },
+          {
+            "claim_id": "claim-bca2c1b2982409e666",
+            "headline": "'Normal staffing issue' — IAEA chief dismisses criticism over appointment of sanctioned Russian as deputy",
+            "material_time": "2026-11-28T02:12:26Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ]
+          },
+          {
+            "claim_id": "claim-20fba24ef7737a2faf",
+            "headline": "Bulgaria holding EU's 22nd Russia sanctions package hostage in bid to extract concessions",
+            "material_time": "2026-11-27T16:28:40Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ]
+          },
+          {
+            "claim_id": "claim-5bdc8313accc632e2b",
+            "headline": "Turkey, Russia intend to diversify bilateral trade — Turkish Trade Minister",
+            "material_time": "2026-11-27T12:15:01Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-3ccec90ad9abe9497a",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-880a915a7bda7d32dd",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-70433b1a1305e95fa2",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8ccbc4fb6a562bb8f9",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-604294966cedeff5b8",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "POLITICAL",
+              "SPACE",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-a7d86f167a23f19960",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "TERRORISM"
+            ]
+          },
+          {
+            "claim_id": "claim-a5d8d6303e780b100f",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-0204736e55e24bc3e6",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "TERRORISM",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-1cc9e50dc8ec238d71",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-90c7a29eb90e096abb",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-d2854d343c4b41557d",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-22e0c1ff794d753d69",
+            "shared_actors": [
+              "RUSSIA"
+            ],
+            "shared_regions": [
+              "RUSSIA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-527bb275e25f7ef1"
+        ],
+        "threat_score": 1,
+        "watch_priority": 35,
+        "audit": {
+          "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-28T14:48:40Z"
+        }
+      },
+      {
+        "id": "claim-4350d4883f12a27c81",
+        "headline": "China calls on US to immediately cease hostilities against Cuba — Foreign Ministry",
+        "signature_tokens": [
+          "calls",
+          "cease",
+          "china",
+          "cuba",
+          "foreign",
+          "hostilities",
+          "immediately",
+          "ministry"
+        ],
+        "observation_ids": [
+          "a5cf3258cb33c3436efb"
+        ],
+        "first_seen": "2026-12-28T20:02:44Z",
+        "last_seen": "2026-12-29T04:43:21Z",
+        "material_time": "2026-12-28T13:45:43Z",
+        "domains": [
+          "ECONOMIC"
+        ],
+        "regions": [
+          "CHINA"
+        ],
+        "actors": [
+          "CHINA"
+        ],
+        "state": "UNVERIFIED CLAIM",
+        "confidence": 47,
+        "confidence_direction": "STABLE",
+        "confidence_components": {
+          "source_quality": 50,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 66,
+          "recency": 90,
+          "evidence_type": 40,
+          "historical_reliability": 50,
+          "claim_maturity": 37
+        },
+        "classification_reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
+        "supporting_observation_ids": [
+          "a5cf3258cb33c3436efb"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "tass"
+        ],
+        "sources": [
+          "TASS World"
+        ],
+        "provenance_roots": [
+          "tass"
+        ],
+        "evidence": [
+          {
+            "observation_id": "a5cf3258cb33c3436efb",
+            "title": "China calls on US to immediately cease hostilities against Cuba — Foreign Ministry",
+            "source": "TASS World",
+            "source_class": "state_media",
+            "provenance_root": "tass",
+            "stance": "report",
+            "published": "2026-12-28T13:45:43Z",
+            "url": "https://tass.com/world/2242263",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": true,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "China calls on US to immediately cease hostilities against Cuba — Foreign Ministry",
+          "plausible_explanations": [
+            "A genuine ECONOMIC development involving CHINA is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related ECONOMIC indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-e143cb0610b0ac2a21",
+            "headline": "Trump embraced Xi, then slapped new tariffs on China: What’s his game plan?",
+            "material_time": "2026-11-27T12:48:44Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ]
+          },
+          {
+            "claim_id": "claim-8ccbe74aab889c1be3",
+            "headline": "Meet the rising mayoral candidate in Taiwan who's also sanctioned by China",
+            "material_time": "2026-11-27T04:07:06Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ]
+          },
+          {
+            "claim_id": "claim-cc426153cd56789a7b",
+            "headline": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
+            "material_time": "2026-11-26T12:00:22Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ]
+          },
+          {
+            "claim_id": "claim-9f8d8f2cf16552b33f",
+            "headline": "Trump unveils new tariffs on 14 trade partners over 'unfair' industrial capacity",
+            "material_time": "2026-11-26T11:20:39Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ]
+          },
+          {
+            "claim_id": "claim-f39fbb4acf7e66842c",
+            "headline": "Are Trump’s tariffs aimed at securing US-friendly trade deals?",
+            "material_time": "2026-11-26T11:07:30Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-2a8311915dc29287fa",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "ECONOMIC",
+              "POLITICAL",
               "WAR"
             ]
           },
@@ -6864,6 +7055,18 @@
             ]
           },
           {
+            "claim_id": "claim-b1def616138cbb0d66",
+            "shared_actors": [
+              "CHINA"
+            ],
+            "shared_regions": [
+              "CHINA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
             "claim_id": "claim-933c4dc10b5b73d4b4",
             "shared_actors": [
               "CHINA"
@@ -6889,17 +7092,17 @@
           }
         ],
         "anomaly_ids": [
-          "anomaly-2b6b0e7cc93925a9"
+          "anomaly-d9716c61521df8be"
         ],
-        "threat_score": 2,
-        "watch_priority": 36,
+        "threat_score": 1,
+        "watch_priority": 35,
         "audit": {
           "reason": "Available reporting does not yet clear the credible-report or confirmation threshold.",
           "support_count": 1,
           "contradiction_count": 0,
           "independent_roots": 1,
           "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-26T19:04:00Z"
+          "material_time_used_for_decay": "2026-12-28T13:45:43Z"
         }
       }
     ]
@@ -6908,9 +7111,9 @@
     "great_power_direct_clash": 0,
     "alliance_entanglement": 0,
     "multi_theater_coupling": 3,
-    "nuclear_escalation": 8,
+    "nuclear_escalation": 0,
     "military_mobilization": 8,
-    "economic_warfare": 96,
+    "economic_warfare": 99,
     "crisis_control_failure": 0,
     "hybrid_preparation": 29
   },
@@ -6918,9 +7121,9 @@
     "great_power_direct_clash": 0,
     "alliance_entanglement": 0,
     "multi_theater_coupling": 1,
-    "nuclear_escalation": 1,
+    "nuclear_escalation": 0,
     "military_mobilization": 3,
-    "economic_warfare": 37,
+    "economic_warfare": 34,
     "crisis_control_failure": 0,
     "hybrid_preparation": 9
   },
@@ -6964,7 +7167,7 @@
         "corroboration": 82,
         "contradiction": 0,
         "specificity": 50,
-        "recency": 89,
+        "recency": 88,
         "evidence_type": 79,
         "historical_reliability": 84,
         "claim_maturity": 59
@@ -7100,7 +7303,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 51,
-        "recency": 93,
+        "recency": 92,
         "evidence_type": 79,
         "historical_reliability": 86,
         "claim_maturity": 36
@@ -7221,6 +7424,16 @@
       ],
       "cross_domain_links": [
         {
+          "claim_id": "claim-b1266a89738af1b6a0",
+          "shared_actors": [
+            "ISIS"
+          ],
+          "shared_regions": [],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-fd064dee1fd466f430",
           "shared_actors": [
             "ISIS"
@@ -7228,16 +7441,6 @@
           "shared_regions": [],
           "domains": [
             "HUMANITARIAN",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-b1266a89738af1b6a0",
-          "shared_actors": [
-            "ISIS"
-          ],
-          "shared_regions": [],
-          "domains": [
             "WAR"
           ]
         },
@@ -7274,13 +7477,13 @@
           ]
         },
         {
-          "claim_id": "claim-788b00e4c62d559ce3",
+          "claim_id": "claim-5ba76555c5466f6a7a",
           "shared_actors": [
             "ISIS"
           ],
           "shared_regions": [],
           "domains": [
-            "ECONOMIC"
+            "POLITICAL"
           ]
         },
         {
@@ -7346,7 +7549,7 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-d69a41753dde6654"
+        "anomaly-bce2b8d433e0268a"
       ],
       "threat_score": 19,
       "watch_priority": 52,
@@ -7357,6 +7560,308 @@
         "independent_roots": 1,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-28T16:33:00Z"
+      }
+    },
+    {
+      "id": "claim-3396983a520af6467b",
+      "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+      "signature_tokens": [
+        "attacks",
+        "cuba",
+        "first",
+        "further",
+        "here",
+        "nobody",
+        "surrenders",
+        "thing",
+        "threatens",
+        "trump"
+      ],
+      "observation_ids": [
+        "94b72cefe183194053d2"
+      ],
+      "first_seen": "2026-12-29T13:42:51Z",
+      "last_seen": "2026-12-29T13:42:51Z",
+      "material_time": "2026-12-29T11:09:31Z",
+      "domains": [
+        "ECONOMIC",
+        "WAR"
+      ],
+      "regions": [
+        "LATIN AMERICA",
+        "UNITED STATES"
+      ],
+      "actors": [],
+      "state": "CREDIBLE REPORT",
+      "confidence": 65,
+      "confidence_direction": "NEW",
+      "confidence_components": {
+        "source_quality": 84,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 84,
+        "recency": 100,
+        "evidence_type": 79,
+        "historical_reliability": 84,
+        "claim_maturity": 35
+      },
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "supporting_observation_ids": [
+        "94b72cefe183194053d2"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "supporting_provenance_roots": [
+        "guardian_world"
+      ],
+      "sources": [
+        "The Guardian World"
+      ],
+      "provenance_roots": [
+        "guardian_world"
+      ],
+      "evidence": [
+        {
+          "observation_id": "94b72cefe183194053d2",
+          "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+          "source": "The Guardian World",
+          "source_class": "established_media",
+          "provenance_root": "guardian_world",
+          "stance": "warning",
+          "published": "2026-12-29T11:09:31Z",
+          "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+        "plausible_explanations": [
+          "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-416f04175363184a89",
+          "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
+          "material_time": "2026-11-29T09:09:04Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-87d36cf45a68d8fe53",
+          "headline": "Unity to be tested at ICC assembly after U.S. sanctions",
+          "material_time": "2026-11-29T03:07:00Z",
+          "shared_domains": [
+            "ECONOMIC"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-332e7d34ce83ba812f",
+          "headline": "U.S. forces disable vessel that tried to breach blockade of Iranian ports",
+          "material_time": "2026-11-29T02:04:15Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-7c4f868433206f7114",
+          "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
+          "material_time": "2026-11-28T22:15:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8141c96d3f24d25523",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8709dfad3c5ca15578",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-003aabaf0efb7ce0a1",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-ac0654f7af573b9265",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-c27e1c80e7248cb71b",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-e3d11317fafece5dc5",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-71091352c973246a5b",
+          "shared_actors": [],
+          "shared_regions": [
+            "LATIN AMERICA"
+          ],
+          "domains": [
+            "CLIMATE",
+            "HUMANITARIAN"
+          ]
+        },
+        {
+          "claim_id": "claim-f99dc815cab93c591d",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-2a8311915dc29287fa",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "ECONOMIC",
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-493a79e88888728897",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "TERRORISM"
+          ]
+        },
+        {
+          "claim_id": "claim-20b85c3c472cf60765",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-e16eb59d4ffa0eea",
+        "anomaly-95fd7e1013ef37cc"
+      ],
+      "threat_score": 22,
+      "watch_priority": 58,
+      "audit": {
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-29T11:09:31Z"
       }
     },
     {
@@ -7398,10 +7903,10 @@
         "corroboration": 52,
         "contradiction": 0,
         "specificity": 77,
-        "recency": 87,
+        "recency": 86,
         "evidence_type": 79,
         "historical_reliability": 82,
-        "claim_maturity": 48
+        "claim_maturity": 49
       },
       "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
       "supporting_observation_ids": [
@@ -7560,18 +8065,6 @@
           ]
         },
         {
-          "claim_id": "claim-63a9c629484aaca0b1",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-fe6b5eaf75c6ae7897",
           "shared_actors": [
             "CHINA"
@@ -7656,6 +8149,19 @@
           ]
         },
         {
+          "claim_id": "claim-048b3cde30ed1adc79",
+          "shared_actors": [
+            "CHINA"
+          ],
+          "shared_regions": [
+            "CHINA"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-34d3eb7a58b1eaff85",
           "shared_actors": [
             "CHINA"
@@ -7693,7 +8199,7 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-2b6b0e7cc93925a9"
+        "anomaly-d9716c61521df8be"
       ],
       "threat_score": 22,
       "watch_priority": 48,
@@ -7722,7 +8228,7 @@
         "27a4e9bda9b5b167633f"
       ],
       "first_seen": "2026-12-28T20:02:44Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-28T15:23:51Z",
       "domains": [
         "ECONOMIC",
@@ -7745,7 +8251,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 88,
-        "recency": 93,
+        "recency": 91,
         "evidence_type": 73,
         "historical_reliability": 78,
         "claim_maturity": 36
@@ -7804,6 +8310,48 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-40f9ab1f5c37c00e85",
+          "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+          "material_time": "2026-11-29T11:49:30Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-aa4ea9856a0c850061",
+          "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+          "material_time": "2026-11-29T11:29:44Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
           "claim_id": "claim-8af0d2900238644f59",
           "headline": "Saudi and Houthi forces continue to trade strikes",
           "material_time": "2026-11-29T10:25:41Z",
@@ -7830,48 +8378,6 @@
           ],
           "shared_regions": [
             "IRAN",
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-25aad1bcc509bda64a",
-          "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
-          "material_time": "2026-11-29T03:33:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-d7d3ff2575923c7cbb",
-          "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-          "material_time": "2026-11-29T03:07:01Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-87d36cf45a68d8fe53",
-          "headline": "Unity to be tested at ICC assembly after U.S. sanctions",
-          "material_time": "2026-11-29T03:07:00Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
             "UNITED STATES"
           ]
         }
@@ -7968,18 +8474,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-f99dc815cab93c591d",
           "shared_actors": [
             "UNITED STATES"
@@ -8028,10 +8522,22 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-2c1d3f510a85ca301c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01",
+        "anomaly-e16eb59d4ffa0eea",
         "anomaly-ec4fb6d5112c943f"
       ],
       "threat_score": 17,
@@ -8091,7 +8597,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 75,
-        "recency": 78,
+        "recency": 77,
         "evidence_type": 79,
         "historical_reliability": 84,
         "claim_maturity": 39
@@ -8188,23 +8694,9 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-e42f52da3558293e73",
-          "headline": "Iran 'used Starlink in drone attack on US soldiers that killed 6' as raging Elon Musk 'sacked 2 execs' over deadly blitz - The Sun",
-          "material_time": "2026-11-29T10:41:52Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-8af0d2900238644f59",
-          "headline": "Saudi and Houthi forces continue to trade strikes",
-          "material_time": "2026-11-29T10:25:41Z",
+          "claim_id": "claim-40f9ab1f5c37c00e85",
+          "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+          "material_time": "2026-11-29T11:49:30Z",
           "shared_domains": [
             "WAR"
           ],
@@ -8216,33 +8708,9 @@
           ]
         },
         {
-          "claim_id": "claim-108805b5566ad8d4fb",
-          "headline": "More than 50 dead after military air strikes in Myanmar, including on market and wedding - France 24",
-          "material_time": "2026-11-29T10:21:17Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-3324125b71f10792f6",
-          "headline": "Kremlin using sport to legitimise aggression, says Estonia PM as he pushes for EU ban on Russian athletes",
-          "material_time": "2026-11-29T10:00:06Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "EUROPE"
-          ]
-        },
-        {
-          "claim_id": "claim-ffca871d3e14ee77e2",
-          "headline": "Botched air base plot shows Iran’s ambitions and limits in hitting U.S. targets",
-          "material_time": "2026-11-29T10:00:00Z",
+          "claim_id": "claim-5ec60a6d4dced945ec",
+          "headline": "Iranian tennis player Yazdani withdraws from match against Israeli opponent",
+          "material_time": "2026-11-29T11:37:11Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -8251,6 +8719,46 @@
           ],
           "shared_regions": [
             "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-4fd697d154174ac81d",
+          "headline": "Dollar rate in Iran first time hit 3 mln rials — website",
+          "material_time": "2026-11-29T11:30:57Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-aa4ea9856a0c850061",
+          "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+          "material_time": "2026-11-29T11:29:44Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-ac101c55df3f2ad1bb",
+          "headline": "France's election rules bar big spenders like Musk and can derail maverick runs for the presidency",
+          "material_time": "2026-11-29T11:02:45Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "EUROPE"
           ]
         }
       ],
@@ -8450,7 +8958,7 @@
         "corroboration": 82,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 76,
+        "recency": 75,
         "evidence_type": 79,
         "historical_reliability": 83,
         "claim_maturity": 62
@@ -8539,9 +9047,9 @@
       },
       "historical_matches": [
         {
-          "claim_id": "claim-e7c9c26389d53cf6cf",
-          "headline": "Kremlin aide questions sobriety of German Foreign Minister over statement on confrontation",
-          "material_time": "2026-11-29T10:42:02Z",
+          "claim_id": "claim-deef4fcb68691bf172",
+          "headline": "Russian weapons very helpful for Myanmar — President",
+          "material_time": "2026-11-29T12:42:56Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -8553,9 +9061,9 @@
           ]
         },
         {
-          "claim_id": "claim-87665dfb1016412085",
-          "headline": "Russian army established control over Kolomiytsy settlement",
-          "material_time": "2026-11-29T10:32:01Z",
+          "claim_id": "claim-a43a91216e99ac24d7",
+          "headline": "Russia formed trend to use AI, robotization in tanks productions",
+          "material_time": "2026-11-29T12:01:21Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -8567,9 +9075,9 @@
           ]
         },
         {
-          "claim_id": "claim-3324125b71f10792f6",
-          "headline": "Kremlin using sport to legitimise aggression, says Estonia PM as he pushes for EU ban on Russian athletes",
-          "material_time": "2026-11-29T10:00:06Z",
+          "claim_id": "claim-88155d2d402c876b55",
+          "headline": "Azerbaijani-Russian trade turnover down more than 1.4 times in 10M 2026",
+          "material_time": "2026-11-29T11:52:55Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -8581,23 +9089,23 @@
           ]
         },
         {
-          "claim_id": "claim-8e3a76ec7813cf9841",
-          "headline": "Pakistan’s donkey trade to China puts rural livelihoods at risk",
-          "material_time": "2026-11-29T09:40:14Z",
+          "claim_id": "claim-42070d34283c9f4d56",
+          "headline": "Putin found AI Journey really interesting — Kremlin",
+          "material_time": "2026-11-29T11:19:51Z",
           "shared_domains": [
             "POLITICAL"
           ],
           "shared_actors": [
-            "CHINA"
+            "RUSSIA"
           ],
           "shared_regions": [
-            "CHINA"
+            "RUSSIA"
           ]
         },
         {
-          "claim_id": "claim-2c1ac082ba46b1ea6b",
-          "headline": "Establishing relations between Russia and France depends on Paris — senator",
-          "material_time": "2026-11-29T09:02:40Z",
+          "claim_id": "claim-553dbfecce7bfbce49",
+          "headline": "Russian attacks kill at least 3 in Ukraine as Moscow says it downed over 1,000 drones",
+          "material_time": "2026-11-29T11:15:34Z",
           "shared_domains": [
             "POLITICAL"
           ],
@@ -8690,6 +9198,18 @@
           ]
         },
         {
+          "claim_id": "claim-a7d86f167a23f19960",
+          "shared_actors": [
+            "RUSSIA"
+          ],
+          "shared_regions": [
+            "RUSSIA"
+          ],
+          "domains": [
+            "TERRORISM"
+          ]
+        },
+        {
           "claim_id": "claim-a5d8d6303e780b100f",
           "shared_actors": [
             "RUSSIA"
@@ -8712,18 +9232,6 @@
           ],
           "domains": [
             "TERRORISM",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-63a9c629484aaca0b1",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
             "WAR"
           ]
         },
@@ -8768,9 +9276,9 @@
         }
       ],
       "anomaly_ids": [
-        "anomaly-987b79eeda3d3dd2",
-        "anomaly-2b6b0e7cc93925a9",
-        "anomaly-1a05c90019fb12b1"
+        "anomaly-527bb275e25f7ef1",
+        "anomaly-d9716c61521df8be",
+        "anomaly-009ed095dae72288"
       ],
       "threat_score": 20,
       "watch_priority": 55,
@@ -8799,7 +9307,7 @@
         "ba5d98e2f0ce9a712eba"
       ],
       "first_seen": "2026-12-28T20:02:44Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-28T14:39:11Z",
       "domains": [
         "ECONOMIC",
@@ -8820,10 +9328,10 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 92,
+        "recency": 91,
         "evidence_type": 67,
         "historical_reliability": 80,
-        "claim_maturity": 36
+        "claim_maturity": 37
       },
       "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
       "supporting_observation_ids": [
@@ -8879,6 +9387,20 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
           "claim_id": "claim-416f04175363184a89",
           "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
           "material_time": "2026-11-29T09:09:04Z",
@@ -8924,20 +9446,6 @@
           "claim_id": "claim-7c4f868433206f7114",
           "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
           "material_time": "2026-11-28T22:15:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-268d4f87dbd093aac7",
-          "headline": "Pentagon Reportedly Talking With GM, Ford To Scale US Military Drone Production - Aero-News Network",
-          "material_time": "2026-11-28T22:03:12Z",
           "shared_domains": [
             "WAR"
           ],
@@ -9039,18 +9547,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-f99dc815cab93c591d",
           "shared_actors": [
             "UNITED STATES"
@@ -9099,10 +9595,22 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-2c1d3f510a85ca301c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01"
+        "anomaly-e16eb59d4ffa0eea"
       ],
       "threat_score": 14,
       "watch_priority": 40,
@@ -9153,7 +9661,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 86,
+        "recency": 85,
         "evidence_type": 79,
         "historical_reliability": 87,
         "claim_maturity": 38
@@ -9212,6 +9720,20 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
           "claim_id": "claim-416f04175363184a89",
           "headline": "Iran uses Musk's technology against US forces? Starlink reportedly involved in military operations - TodayPress.tv",
           "material_time": "2026-11-29T09:09:04Z",
@@ -9257,20 +9779,6 @@
           "claim_id": "claim-7c4f868433206f7114",
           "headline": "Iran president admits US economic warfare is more difficult than destruction caused by missiles",
           "material_time": "2026-11-28T22:15:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-268d4f87dbd093aac7",
-          "headline": "Pentagon Reportedly Talking With GM, Ford To Scale US Military Drone Production - Aero-News Network",
-          "material_time": "2026-11-28T22:03:12Z",
           "shared_domains": [
             "WAR"
           ],
@@ -9372,18 +9880,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-f99dc815cab93c591d",
           "shared_actors": [
             "UNITED STATES"
@@ -9432,10 +9928,22 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-2c1d3f510a85ca301c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01"
+        "anomaly-e16eb59d4ffa0eea"
       ],
       "threat_score": 15,
       "watch_priority": 40,
@@ -9470,7 +9978,7 @@
         "0d2db6df3515e2dfde31"
       ],
       "first_seen": "2026-12-28T08:56:39Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-28T18:17:48Z",
       "domains": [
         "POLITICAL",
@@ -9492,7 +10000,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 94,
+        "recency": 93,
         "evidence_type": 79,
         "historical_reliability": 83,
         "claim_maturity": 36
@@ -9625,6 +10133,48 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-62b0c5546db2616588",
+          "headline": "Top Maga figures lead new rightwing group seeking recruits for ‘cold civil war’",
+          "material_time": "2026-11-29T12:00:09Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-4da49c361f295b1dfe",
+          "headline": "Reconstruction: How America rewrote the end of slavery",
+          "material_time": "2026-11-29T11:26:00Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-ac101c55df3f2ad1bb",
+          "headline": "France's election rules bar big spenders like Musk and can derail maverick runs for the presidency",
+          "material_time": "2026-11-29T11:02:45Z",
+          "shared_domains": [
+            "POLITICAL"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
           "claim_id": "claim-be5607c4ecd80bfc84",
           "headline": "Iran Used Elon Musk’s Starlink to Help Wage Attacks Against U.S., Report Claims - TechStory",
           "material_time": "2026-11-29T10:29:32Z",
@@ -9644,48 +10194,6 @@
           "material_time": "2026-11-29T10:00:00Z",
           "shared_domains": [
             "POLITICAL"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-b4eb3cdf572305bb4a",
-          "headline": "El Salvador’s Bukele exports gang fight to Haiti to popular acclaim, concern",
-          "material_time": "2026-11-29T10:00:00Z",
-          "shared_domains": [
-            "POLITICAL"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-c06243d517a18058bf",
-          "headline": "Iran Reportedly Used Elon Musk’s Starlink Against U.S. Forces, Exposing a Major National Security Failure - SFL Media",
-          "material_time": "2026-11-29T08:32:36Z",
-          "shared_domains": [
-            "SECURITY"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-e9f6fc4796a2357d3a",
-          "headline": "Mike Pompeo Warns Iran Could Try to Break US Blockade, Triggering New Round of American Strikes - Benzinga",
-          "material_time": "2026-11-29T07:57:35Z",
-          "shared_domains": [
-            "SECURITY"
           ],
           "shared_actors": [
             "UNITED STATES"
@@ -9785,18 +10293,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-f99dc815cab93c591d",
           "shared_actors": [
             "UNITED STATES"
@@ -9845,10 +10341,22 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-2c1d3f510a85ca301c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01"
+        "anomaly-e16eb59d4ffa0eea"
       ],
       "threat_score": 10,
       "watch_priority": 33,
@@ -9878,7 +10386,7 @@
         "0e7ac623aecd37e99ac4"
       ],
       "first_seen": "2026-12-29T10:44:36Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-29T10:00:00Z",
       "domains": [
         "ECONOMIC"
@@ -9893,7 +10401,7 @@
       ],
       "state": "CREDIBLE REPORT",
       "confidence": 64,
-      "confidence_direction": "NEW",
+      "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 87,
         "independence": 25,
@@ -10119,18 +10627,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-f99dc815cab93c591d",
           "shared_actors": [
             "UNITED STATES"
@@ -10181,11 +10677,23 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-2c1d3f510a85ca301c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01",
-        "anomaly-2b6b0e7cc93925a9"
+        "anomaly-e16eb59d4ffa0eea",
+        "anomaly-d9716c61521df8be"
       ],
       "threat_score": 12,
       "watch_priority": 40,
@@ -10215,7 +10723,7 @@
         "26c8d31e9f905d139d6c"
       ],
       "first_seen": "2026-12-29T10:44:36Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-29T08:19:45Z",
       "domains": [
         "WAR"
@@ -10225,8 +10733,8 @@
       ],
       "actors": [],
       "state": "CREDIBLE REPORT",
-      "confidence": 61,
-      "confidence_direction": "NEW",
+      "confidence": 62,
+      "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 84,
         "independence": 25,
@@ -10339,7 +10847,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 56,
-        "recency": 97,
+        "recency": 95,
         "evidence_type": 79,
         "historical_reliability": 84,
         "claim_maturity": 36
@@ -10504,6 +11012,34 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-40f9ab1f5c37c00e85",
+          "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+          "material_time": "2026-11-29T11:49:30Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-aa4ea9856a0c850061",
+          "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+          "material_time": "2026-11-29T11:29:44Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "IRAN"
+          ],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
           "claim_id": "claim-8af0d2900238644f59",
           "headline": "Saudi and Houthi forces continue to trade strikes",
           "material_time": "2026-11-29T10:25:41Z",
@@ -10535,34 +11071,6 @@
           "claim_id": "claim-25aad1bcc509bda64a",
           "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
           "material_time": "2026-11-29T03:33:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-d7d3ff2575923c7cbb",
-          "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-          "material_time": "2026-11-29T03:07:01Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "IRAN"
-          ],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-029bf00b62d3f0e489",
-          "headline": "Iran used Starlink for military ops against US forces, left Elon Musk livid: Report - India Today",
-          "material_time": "2026-11-29T02:41:42Z",
           "shared_domains": [
             "WAR"
           ],
@@ -10754,7 +11262,7 @@
         "a5d866518be71cb1bb0d"
       ],
       "first_seen": "2026-12-25T17:32:23Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-25T14:54:28Z",
       "domains": [
         "WAR"
@@ -10775,7 +11283,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 71,
+        "recency": 70,
         "evidence_type": 73,
         "historical_reliability": 86,
         "claim_maturity": 41
@@ -10834,6 +11342,44 @@
       },
       "historical_matches": [
         {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-40f9ab1f5c37c00e85",
+          "headline": "How Iranian Military Forces Reportedly Exploited Starlink Te - ИФЗ РАН",
+          "material_time": "2026-11-29T11:49:30Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
+          "claim_id": "claim-aa4ea9856a0c850061",
+          "headline": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+          "material_time": "2026-11-29T11:29:44Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "IRAN"
+          ]
+        },
+        {
           "claim_id": "claim-8af0d2900238644f59",
           "headline": "Saudi and Houthi forces continue to trade strikes",
           "material_time": "2026-11-29T10:25:41Z",
@@ -10858,42 +11404,6 @@
           "shared_regions": [
             "IRAN",
             "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-25aad1bcc509bda64a",
-          "headline": "Iran Turns Elon Musk's Starlink Against US Forces, SpaceX CEO Left 'Furious' Over Military Use - The Daily Jagran",
-          "material_time": "2026-11-29T03:33:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-d7d3ff2575923c7cbb",
-          "headline": "Iran could use Starlink to attack US facilities in Middle East — WP",
-          "material_time": "2026-11-29T03:07:01Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "IRAN"
-          ]
-        },
-        {
-          "claim_id": "claim-029bf00b62d3f0e489",
-          "headline": "Iran used Starlink for military ops against US forces, left Elon Musk livid: Report - India Today",
-          "material_time": "2026-11-29T02:41:42Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "IRAN"
           ]
         }
       ],
@@ -11003,6 +11513,17 @@
           ]
         },
         {
+          "claim_id": "claim-3396983a520af6467b",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "ECONOMIC",
+            "WAR"
+          ]
+        },
+        {
           "claim_id": "claim-451020b52860dc4813",
           "shared_actors": [],
           "shared_regions": [
@@ -11034,23 +11555,10 @@
           "domains": [
             "POLITICAL"
           ]
-        },
-        {
-          "claim_id": "claim-b2d60a4fc94399cf53",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01"
+        "anomaly-e16eb59d4ffa0eea"
       ],
       "threat_score": 13,
       "watch_priority": 31,
@@ -11078,7 +11586,7 @@
         "d66d6f38d3c58878ad82"
       ],
       "first_seen": "2026-12-28T20:02:44Z",
-      "last_seen": "2026-12-29T10:44:36Z",
+      "last_seen": "2026-12-29T13:42:51Z",
       "material_time": "2026-12-28T18:58:42Z",
       "domains": [
         "INFRA"
@@ -11091,7 +11599,7 @@
         "UNITED STATES"
       ],
       "state": "CREDIBLE REPORT",
-      "confidence": 64,
+      "confidence": 63,
       "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 86,
@@ -11099,7 +11607,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 78,
-        "recency": 95,
+        "recency": 93,
         "evidence_type": 73,
         "historical_reliability": 86,
         "claim_maturity": 36
@@ -11319,18 +11827,6 @@
           ]
         },
         {
-          "claim_id": "claim-ca9163f477d32deb87",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
           "claim_id": "claim-2a8311915dc29287fa",
           "shared_actors": [
             "UNITED STATES"
@@ -11379,10 +11875,22 @@
           "domains": [
             "WAR"
           ]
+        },
+        {
+          "claim_id": "claim-af2724aa4b6fa3852c",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL"
+          ]
         }
       ],
       "anomaly_ids": [
-        "anomaly-c0d8196b96f47b01"
+        "anomaly-e16eb59d4ffa0eea"
       ],
       "threat_score": 12,
       "watch_priority": 30,
@@ -11394,339 +11902,8 @@
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-28T18:58:42Z"
       }
-    },
-    {
-      "id": "claim-f43dbb459d1236b755",
-      "headline": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-      "signature_tokens": [
-        "china",
-        "chip",
-        "congress",
-        "effort",
-        "refuses",
-        "restrict",
-        "sales",
-        "sign",
-        "trump"
-      ],
-      "observation_ids": [
-        "3b2eaf328ab98fd65531"
-      ],
-      "first_seen": "2026-12-28T01:41:24Z",
-      "last_seen": "2026-12-28T08:56:39Z",
-      "material_time": "2026-12-28T00:09:28Z",
-      "domains": [
-        "ECONOMIC"
-      ],
-      "regions": [
-        "CHINA"
-      ],
-      "actors": [
-        "CHINA"
-      ],
-      "state": "CREDIBLE REPORT",
-      "confidence": 62,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 82,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 78,
-        "recency": 87,
-        "evidence_type": 79,
-        "historical_reliability": 82,
-        "claim_maturity": 37
-      },
-      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-      "supporting_observation_ids": [
-        "3b2eaf328ab98fd65531"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "supporting_provenance_roots": [
-        "aljazeera"
-      ],
-      "sources": [
-        "Al Jazeera English"
-      ],
-      "provenance_roots": [
-        "aljazeera"
-      ],
-      "evidence": [
-        {
-          "observation_id": "3b2eaf328ab98fd65531",
-          "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-          "source": "Al Jazeera English",
-          "source_class": "established_media",
-          "provenance_root": "aljazeera",
-          "stance": "allegation",
-          "published": "2026-12-28T00:09:28Z",
-          "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": false,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-        "plausible_explanations": [
-          "A genuine ECONOMIC development involving CHINA is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related ECONOMIC indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-e143cb0610b0ac2a21",
-          "headline": "Trump embraced Xi, then slapped new tariffs on China: What’s his game plan?",
-          "material_time": "2026-11-27T12:48:44Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ]
-        },
-        {
-          "claim_id": "claim-8ccbe74aab889c1be3",
-          "headline": "Meet the rising mayoral candidate in Taiwan who's also sanctioned by China",
-          "material_time": "2026-11-27T04:07:06Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ]
-        },
-        {
-          "claim_id": "claim-cc426153cd56789a7b",
-          "headline": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
-          "material_time": "2026-11-26T12:00:22Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ]
-        },
-        {
-          "claim_id": "claim-9f8d8f2cf16552b33f",
-          "headline": "Trump unveils new tariffs on 14 trade partners over 'unfair' industrial capacity",
-          "material_time": "2026-11-26T11:20:39Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ]
-        },
-        {
-          "claim_id": "claim-f39fbb4acf7e66842c",
-          "headline": "Are Trump’s tariffs aimed at securing US-friendly trade deals?",
-          "material_time": "2026-11-26T11:07:30Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-2a8311915dc29287fa",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "ECONOMIC",
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-63a9c629484aaca0b1",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-1cc9e50dc8ec238d71",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "ECONOMIC",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-fe6b5eaf75c6ae7897",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "POLITICAL"
-          ]
-        },
-        {
-          "claim_id": "claim-76cd716d2031416263",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "SECURITY"
-          ]
-        },
-        {
-          "claim_id": "claim-39b5ef81137dfed8d8",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "ECONOMIC",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8071e869ac2e5ed329",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "SECURITY"
-          ]
-        },
-        {
-          "claim_id": "claim-6c087882c3bdc2ed95",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "CYBER"
-          ]
-        },
-        {
-          "claim_id": "claim-bd7e8bebfa3a2aaa57",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "POLITICAL"
-          ]
-        },
-        {
-          "claim_id": "claim-1b7389afe4a3bddaaa",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "SECURITY"
-          ]
-        },
-        {
-          "claim_id": "claim-933c4dc10b5b73d4b4",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "POLITICAL"
-          ]
-        },
-        {
-          "claim_id": "claim-a074f949bbb4f0957e",
-          "shared_actors": [
-            "CHINA"
-          ],
-          "shared_regions": [
-            "CHINA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-2b6b0e7cc93925a9"
-      ],
-      "threat_score": 12,
-      "watch_priority": 30,
-      "audit": {
-        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-28T00:09:28Z"
-      }
     }
   ],
   "collection_coverage_percent": 84,
-  "last_live_poll": "2026-12-29T10:44:36Z"
+  "last_live_poll": "2026-12-29T13:42:51Z"
 }
