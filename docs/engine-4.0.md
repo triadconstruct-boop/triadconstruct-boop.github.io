@@ -77,3 +77,106 @@ yet. Score methodology and existing public ranking remain unchanged. Before
 production integration, benchmark replay on identical archived 3.1 snapshots
 with a labeled corpus, test false merge/split rates, add persistence and
 episode boundaries, and obtain release approval.
+
+## Alpha 0.2 — durable offline state and anomaly lifecycle
+
+The optional SQLite backend stores normalized event IDs, immutable evidence
+revisions, legacy claim aliases and URL ownership, snapshot receipts with input
+digests, and anomaly lineage/history tables. Each batch is transactional:
+a conflicting receipt, invalid absence review or malformed graph causes rollback.
+A restart loads retained state and exact duplicate snapshot receipts are
+idempotent. New evidence revisions are inserted without rewriting old revisions.
+Database files must be outside the repository and owner-readable/writable only.
+Do not commit databases, WAL/journal files, production extracts or review manifests.
+
+```sh
+python3 -m scripts.yy_engine.replay_adapter_v4 /private/replay/manifest.json \
+  --database /private/replay/engine-v4.sqlite
+```
+
+The manifest remains chronological and references contemporaneous product
+snapshots, not present-day claims retroactively classified. The command prints
+aggregate counts only. A same-time snapshot with changed content is rejected
+rather than silently overwriting prior results.
+
+Lifecycle states and transitions:
+
+- EMERGED: first observed reviewed lineage; opens episode 1.
+- PERSISTENT / UPDATED: observed again, with unchanged/changed revision.
+- COVERAGE_UNKNOWN: not observed and not explicitly reviewed absent; never means
+  a resolved condition or safety.
+- NOT_OBSERVED: absence explicitly reviewed for this lineage in this snapshot;
+  does not establish resolution.
+- RESUMED_AFTER_GAP: observed after unknown coverage, retaining episode.
+- REAPPEARED: observed after reviewed absence, opening the next episode.
+
+An optional review field `reviewed_absent_lineages` lists already registered
+lineage IDs whose absence has been explicitly reviewed. Do not set it merely
+because a lineage falls out of a bounded public export, or a collector failed.
+Ambiguous or conflicting observations for one lineage fail closed. Actual
+resolution requires separate evidence and is not inferred by the lifecycle.
+
+The current implementation still loads the reviewed registry into memory and
+is not yet benchmarked on the entire production archive. The public 3.1
+pipeline, WWT/Threshold methodology, source schedules and uncapped TRFK ranking
+are unchanged. The new modules remain offline-only. Full production replay,
+labeled matching accuracy, representative anomaly and edge validation, and
+performance testing remain release gates.
+
+### Pinned full-archive integrity replay
+
+The review workflow has an additional read-only job restricted to the
+development/engine-4.0 pull request. The pinned weekly manifest identifies
+32 retained global collection commits and exact Git blob hashes/byte lengths
+for all four compressed archives plus status, anomaly and EDGES products.
+The runner downloads one snapshot at a time, checks every byte against
+the pinned Git blob ID, scans complete archives, and deletes temporary files.
+Its logs contain aggregate metrics only, never records or speculative content.
+
+The structural replay distinguishes content/provenance fingerprints from poll
+timestamps, exact membership-set identity churn from partition changes, and
+anomaly subject continuity from membership/domain changes. These comparisons
+are diagnostics, not proof that a claim split or merge is semantically correct.
+Review-based 4.0 event matching remains a separate gate; no archive-wide
+individual event review is inferred from successful structural checks.
+
+The reviewed registry now mutates an exclusively owned replay state rather
+than copying the complete ledger for every insertion. The public immutable
+registry API remains unchanged.
+
+### Release-candidate semantic gate
+
+The integrity replay completed with 32/32 pinned snapshots and zero structural
+failures on workflow run 52405497288. That establishes archive readability and
+integrity, not event-matching accuracy. The live 3.1 collector remains the
+production engine.
+
+Run the independent challenge against a private reviewed manifest and a second
+private JSON file containing `independent_review: true`, a `pairs` array of
+`left`, `right` (legacy claim IDs) and boolean `same_event` labels, and an
+`expected` array in snapshot order. Each expected result contains the reviewed
+`changes`, `raw_edges`, `grouped_edges`, and `anomaly_lifecycle` values.
+Labels must be independently determined from authoritative records, never
+generated from matcher outputs. The challenge checks false merges, false
+splits, abstentions, expected evidence/edge/lifecycle changes, database integrity,
+restart and identical-input idempotence. It requires at least three snapshots,
+30 same-event and 30 different-event pairs, edge and anomaly coverage, and no
+errors on the challenge. These are proposed conservative minimums, not a
+statistical guarantee or a substitute for representative review.
+
+```sh
+python3 -m scripts.yy_engine.release_gate_v4 /private/replay/manifest.json /private/replay/labels.json
+```
+
+No production activation until the independently reviewed corpus passes,
+coverage and throughput are measured against production volume, and a staged
+shadow run demonstrates non-regression. Never publish the label set or the
+SQLite database. The release gate intentionally fails on missing or undersized
+inputs. A green synthetic regression suite does not authorize a merge.
+
+V4 evidence URL handling now retains query record selectors and fragment
+anchors, dropping only known tracking parameters. This deliberately favors
+separation rather than conflating distinct official records. Rebuild earlier
+private V4 test databases from immutable replay inputs before comparing new
+identities; the existing production 3.1 archive and canonicalization are not
+changed.

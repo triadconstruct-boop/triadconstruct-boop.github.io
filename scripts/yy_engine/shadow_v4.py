@@ -8,8 +8,8 @@ from datetime import date
 import json
 
 from .analysis import normalize_root
-from .event_registry_v4 import digest, register, normalize_evidence
-from .util import parse_time, canonical_url
+from .event_registry_v4 import digest, register_owned, normalize_evidence, canonical_evidence_url
+from .util import parse_time
 
 SCOPES = {"public_policy", "public_infrastructure", "public_health", "economic_indicator",
           "environmental_event", "institutional_statement"}
@@ -74,7 +74,7 @@ def deduplicate_edges(edges, aliases=None):
             # only equivalent canonical URLs and otherwise identical metadata.
             item = dict(evidence)
             if item.get("url"):
-                item["url"] = canonical_url(item["url"])
+                item["url"] = canonical_evidence_url(item["url"])
             if "provenance_root" in item:
                 item["provenance_root"] = normalize_root(item["provenance_root"])
             group["evidence"][digest(item)] = item
@@ -83,87 +83,102 @@ def deduplicate_edges(edges, aliases=None):
             for _, g in sorted(groups.items())]
 
 
+def empty_state():
+    return {"registry": {}, "claim_aliases": {}, "patterns": {}, "url_owners": {}, "prior": None}
+
+
+def replay_batch(batch, state):
+    """Advance an isolated in-memory state; callers persist atomically."""
+    registry = state["registry"]
+    claim_aliases = state["claim_aliases"]
+    patterns = state["patterns"]
+    url_owners = state["url_owners"]
+    prior = parse_time(state["prior"]) if state["prior"] else None
+    stamp = parse_time(batch["as_of"])
+    if stamp.year == 1970 or (prior is not None and stamp <= prior):
+        raise ValueError("replay timestamps must be valid and strictly increasing")
+    counts, accepted = Counter(), set()
+    # Preflight conflicting candidate anchors within a batch. Do not let
+    # lexical ordering decide which of two incompatible events wins.
+    batch_urls, batch_claims = defaultdict(set), defaultdict(set)
+    for row in batch["records"]:
+        try:
+            key = event_key(row)
+            evidence = normalize_evidence(row["evidence"])
+            batch_urls[evidence["canonical_url"]].add(key)
+            batch_claims[row["claim_id"]].add(key)
+        except (KeyError, ValueError, TypeError):
+            continue
+    for row in sorted(batch["records"], key=lambda r: (str(r.get("claim_id", "")), digest(r))):
+        try:
+            key = event_key(row)
+            evidence = normalize_evidence(row["evidence"])
+            if (parse_time(evidence["collected_at"]) > stamp or
+                date.fromisoformat(row["event_date"]) > stamp.date() or
+                evidence["discovery_only"] or evidence["stance"] == "uncertain" or
+                (row["state"] == "REFUTED") != (evidence["stance"] == "refutation")):
+                raise ValueError("outside reviewed replay scope")
+            claim_id = row["claim_id"]
+            eid = "event-" + digest(key)
+            # The same legacy claim cannot silently move between event IDs.
+            if not claim_id or (claim_id in claim_aliases and claim_aliases[claim_id] != eid):
+                raise ValueError("conflicting legacy identity")
+            # A shared article cannot independently anchor incompatible events.
+            url = evidence["canonical_url"]
+            if (len(batch_urls[url]) > 1 or len(batch_claims[claim_id]) > 1
+                    or url in url_owners and url_owners[url] != eid):
+                raise ValueError("shared URL or claim with incompatible event keys")
+            change = register_owned(registry, key, evidence)
+        except (KeyError, ValueError, TypeError):
+            counts["REVIEW_REQUIRED"] += 1
+            continue
+        accepted.add(claim_id)
+        claim_aliases[claim_id] = eid
+        url_owners[url] = eid
+        counts[change] += 1
+    current_aliases = {k: claim_aliases[k] for k in accepted}
+    # Only edges between reviewed current claims, or explicitly typed aggregate
+    # endpoints supplied by a reviewed fixture, are admitted.
+    eligible_edges = [e for e in batch.get("edges", [])
+                      if e.get("source") in accepted and e.get("target") in accepted]
+    groups = deduplicate_edges(eligible_edges, current_aliases)
+    anomaly_changes = Counter()
+    observed_lineages = {}
+    # Existing anomaly subjects are not trusted automatically: require a
+    # reviewed typed public subject and at least two distinct accepted events.
+    for a in batch.get("anomalies", []):
+        ids = {current_aliases[c] for c in a.get("claim_ids", []) if c in accepted}
+        if a.get("reviewed_aggregate") is not True or len(ids) < 2:
+            anomaly_changes["REVIEW_REQUIRED"] += 1
+            continue
+        roots = {r["evidence"]["provenance_root"] for eid in ids for r in registry[eid]["revisions"]
+                 if r["evidence"]["stance"] == "support" and not r["evidence"]["discovery_only"]}
+        try:
+            lineage = anomaly_lineage(a["subject_kind"], a["subject"], a["domains"], ids, roots)
+        except (KeyError, ValueError, TypeError):
+            anomaly_changes["REVIEW_REQUIRED"] += 1
+            continue
+        if lineage["id"] in observed_lineages:
+            if observed_lineages[lineage["id"]] != lineage["revision_id"]:
+                raise ValueError("conflicting revisions for one anomaly lineage in a snapshot")
+            continue
+        old = patterns.get(lineage["id"])
+        anomaly_changes["NEW" if old is None else "REPEATED" if old == lineage["revision_id"] else "UPDATED"] += 1
+        patterns[lineage["id"]] = lineage["revision_id"]
+        observed_lineages[lineage["id"]] = lineage["revision_id"]
+    report = {"as_of": batch["as_of"], "changes": dict(sorted(counts.items())),
+                    "legacy_claims": len(accepted), "persistent_events": len(registry),
+                    "evidence_revisions": sum(len(x["revisions"]) for x in registry.values()),
+                    "raw_edges": len(eligible_edges), "grouped_edges": len(groups),
+                    "anomalies": dict(sorted(anomaly_changes.items()))}
+    state["prior"] = stamp.isoformat()
+    return report, observed_lineages
+
+
 def replay(batches):
-    """Replay fixed chronological batches; return metrics only, not claim text,
-    URLs, identities or speculative details. Invalid rows are counted, not emitted.
-    """
-    registry, claim_aliases, patterns = {}, {}, {}
-    url_owners = {}
-    prior = None
-    reports = []
-    for batch in batches:
-        stamp = parse_time(batch["as_of"])
-        if stamp.year == 1970 or (prior is not None and stamp <= prior):
-            raise ValueError("replay timestamps must be valid and strictly increasing")
-        prior = stamp
-        counts, accepted = Counter(), set()
-        # Preflight conflicting candidate anchors within a batch. Do not let
-        # lexical ordering decide which of two incompatible events wins.
-        batch_urls, batch_claims = defaultdict(set), defaultdict(set)
-        for row in batch["records"]:
-            try:
-                key = event_key(row)
-                evidence = normalize_evidence(row["evidence"])
-                batch_urls[evidence["canonical_url"]].add(key)
-                batch_claims[row["claim_id"]].add(key)
-            except (KeyError, ValueError, TypeError):
-                continue
-        for row in sorted(batch["records"], key=lambda r: (str(r.get("claim_id", "")), digest(r))):
-            try:
-                key = event_key(row)
-                evidence = normalize_evidence(row["evidence"])
-                if (parse_time(evidence["collected_at"]) > stamp or
-                    date.fromisoformat(row["event_date"]) > stamp.date() or
-                    evidence["discovery_only"] or evidence["stance"] == "uncertain" or
-                    (row["state"] == "REFUTED") != (evidence["stance"] == "refutation")):
-                    raise ValueError("outside reviewed replay scope")
-                claim_id = row["claim_id"]
-                eid = "event-" + digest(key)
-                # The same legacy claim cannot silently move between event IDs.
-                if not claim_id or (claim_id in claim_aliases and claim_aliases[claim_id] != eid):
-                    raise ValueError("conflicting legacy identity")
-                # A shared article cannot independently anchor incompatible events.
-                url = evidence["canonical_url"]
-                if (len(batch_urls[url]) > 1 or len(batch_claims[claim_id]) > 1
-                        or url in url_owners and url_owners[url] != eid):
-                    raise ValueError("shared URL or claim with incompatible event keys")
-                registry, change = register(registry, key, evidence)
-            except (KeyError, ValueError, TypeError):
-                counts["REVIEW_REQUIRED"] += 1
-                continue
-            accepted.add(claim_id)
-            claim_aliases[claim_id] = eid
-            url_owners[url] = eid
-            counts[change] += 1
-        current_aliases = {k: claim_aliases[k] for k in accepted}
-        # Only edges between reviewed current claims, or explicitly typed aggregate
-        # endpoints supplied by a reviewed fixture, are admitted.
-        eligible_edges = [e for e in batch.get("edges", [])
-                          if e.get("source") in accepted and e.get("target") in accepted]
-        groups = deduplicate_edges(eligible_edges, current_aliases)
-        anomaly_changes = Counter()
-        # Existing anomaly subjects are not trusted automatically: require a
-        # reviewed typed public subject and at least two distinct accepted events.
-        for a in batch.get("anomalies", []):
-            ids = {current_aliases[c] for c in a.get("claim_ids", []) if c in accepted}
-            if a.get("reviewed_aggregate") is not True or len(ids) < 2:
-                anomaly_changes["REVIEW_REQUIRED"] += 1
-                continue
-            roots = {r["evidence"]["provenance_root"] for eid in ids for r in registry[eid]["revisions"]
-                     if r["evidence"]["stance"] == "support" and not r["evidence"]["discovery_only"]}
-            try:
-                lineage = anomaly_lineage(a["subject_kind"], a["subject"], a["domains"], ids, roots)
-            except (KeyError, ValueError, TypeError):
-                anomaly_changes["REVIEW_REQUIRED"] += 1
-                continue
-            old = patterns.get(lineage["id"])
-            anomaly_changes["NEW" if old is None else "REPEATED" if old == lineage["revision_id"] else "UPDATED"] += 1
-            patterns[lineage["id"]] = lineage["revision_id"]
-        reports.append({"as_of": batch["as_of"], "changes": dict(sorted(counts.items())),
-                        "legacy_claims": len(accepted), "persistent_events": len(registry),
-                        "evidence_revisions": sum(len(x["revisions"]) for x in registry.values()),
-                        "raw_edges": len(eligible_edges), "grouped_edges": len(groups),
-                        "anomalies": dict(sorted(anomaly_changes.items()))})
+    """Replay chronological batches; return aggregate metrics only."""
+    state = empty_state()
+    reports = [replay_batch(batch, state)[0] for batch in batches]
     return {"engine": "4.0-alpha-shadow", "publication": "private metrics only",
             "batches": reports}
 
