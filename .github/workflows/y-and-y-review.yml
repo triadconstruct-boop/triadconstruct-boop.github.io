@@ -58,3 +58,23 @@ jobs:
           persist-credentials: false
       - name: Replay and validate pinned full production archives (aggregate metrics only)
         run: python3 -m scripts.yy_engine.archive_validation_v4 tests/fixtures/archive_replay_pins_v4.json
+
+  production-shadow:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/engine-4.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/data/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Compare V4 document revisions with recent committed 3.1 snapshots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.yy_engine.production_shadow_v4 --count 3
