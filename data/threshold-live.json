@@ -1,23 +1,678 @@
 {
-  "generated_at": "2026-12-30T07:07:29Z",
+  "generated_at": "2026-12-30T09:33:35Z",
   "rules_version": "3.1-provenance-normalized",
-  "score": 8,
+  "score": 0,
   "confirmed_homeland_signal": {
-    "score": 8,
-    "uncapped_score": 7.65,
-    "contributing_root_count": 2,
+    "score": 0,
+    "uncapped_score": 0.0,
+    "contributing_root_count": 0,
+    "contributing_roots": [],
+    "claim_count": 0,
+    "top_claims": []
+  },
+  "precursor_speculative_signal": {
+    "score": 41,
+    "uncapped_score": 40.8,
+    "contributing_root_count": 5,
     "contributing_roots": [
       {
+        "root": "usni_news",
+        "contribution": 15.0
+      },
+      {
+        "root": "guardian_world",
+        "contribution": 14.0
+      },
+      {
+        "root": "npr_world",
+        "contribution": 7.0
+      },
+      {
         "root": "france24",
-        "contribution": 4.5
+        "contribution": 6.0
       },
       {
         "root": "war_zone",
-        "contribution": 4.5
+        "contribution": 6.0
       }
     ],
-    "claim_count": 1,
+    "claim_count": 4,
     "top_claims": [
+      {
+        "id": "claim-b6a4d2eeeec77dac86",
+        "headline": "Report to Congress on U.S.-North Korea Relations",
+        "signature_tokens": [
+          "congress",
+          "korea",
+          "north",
+          "relations"
+        ],
+        "observation_ids": [
+          "3f48026ff965594c4922"
+        ],
+        "first_seen": "2026-12-29T18:43:05Z",
+        "last_seen": "2026-12-30T09:33:35Z",
+        "material_time": "2026-12-29T14:32:30Z",
+        "domains": [
+          "HUMANITARIAN",
+          "NUCLEAR",
+          "WAR"
+        ],
+        "regions": [
+          "KOREAN PENINSULA",
+          "UNITED STATES"
+        ],
+        "actors": [
+          "NORTH KOREA",
+          "UNITED STATES"
+        ],
+        "state": "CREDIBLE REPORT",
+        "confidence": 63,
+        "confidence_direction": "STABLE",
+        "confidence_components": {
+          "source_quality": 86,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 78,
+          "recency": 93,
+          "evidence_type": 73,
+          "historical_reliability": 86,
+          "claim_maturity": 36
+        },
+        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "supporting_observation_ids": [
+          "3f48026ff965594c4922"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "usni_news"
+        ],
+        "sources": [
+          "USNI News"
+        ],
+        "provenance_roots": [
+          "usni_news"
+        ],
+        "evidence": [
+          {
+            "observation_id": "3f48026ff965594c4922",
+            "title": "Report to Congress on U.S.-North Korea Relations",
+            "source": "USNI News",
+            "source_class": "specialist",
+            "provenance_root": "usni_news",
+            "stance": "warning",
+            "published": "2026-12-29T14:32:30Z",
+            "url": "https://news.usni.org/2026/12/29/report-to-congress-on-u-s-north-korea-relations-3",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": false,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "Report to Congress on U.S.-North Korea Relations",
+          "plausible_explanations": [
+            "A genuine HUMANITARIAN/NUCLEAR/WAR development involving NORTH KOREA, UNITED STATES is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related HUMANITARIAN/NUCLEAR/WAR indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-8227e8b26779e371c2",
+            "headline": "Constellation Energy Generation, LLC; Nine Mile Point Nuclear Station Unit 1; Environmental Assessment and Finding of No Significant Impact",
+            "material_time": "2026-11-30T00:00:00Z",
+            "shared_domains": [
+              "NUCLEAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-9fb5db5205b7bd4b44",
+            "headline": "Application for Amendment to Facility Operating Licenses Involving Proposed No Significant Hazards Consideration Determination and Containing Sensitive Unclassified Non-Safeguards Information and Order Imposing Procedures for Access to Sensitive Unclassified Non-Safeguards Information",
+            "material_time": "2026-11-30T00:00:00Z",
+            "shared_domains": [
+              "NUCLEAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-1b80713e3bce12313e",
+            "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
+            "material_time": "2026-11-29T21:15:54Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-39e77313044c59ff3a",
+            "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
+            "material_time": "2026-11-29T19:46:59Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-a450aba69e415e2c3e",
+            "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
+            "material_time": "2026-11-29T18:24:37Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-ec0418976e2fc75d9e",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-880a915a7bda7d32dd",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8141c96d3f24d25523",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8709dfad3c5ca15578",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-003aabaf0efb7ce0a1",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-ac0654f7af573b9265",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-c27e1c80e7248cb71b",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-e3d11317fafece5dc5",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-f99dc815cab93c591d",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA"
+            ]
+          },
+          {
+            "claim_id": "claim-44f4cc08871970cd08",
+            "shared_actors": [
+              "NORTH KOREA"
+            ],
+            "shared_regions": [
+              "KOREAN PENINSULA"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-9859380b8ff9ff8bef",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-493a79e88888728897",
+            "shared_actors": [
+              "UNITED STATES"
+            ],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "TERRORISM"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-f8a21a45164474ff",
+          "anomaly-0ec5ef3a7a65be5d"
+        ],
+        "threat_score": 20,
+        "watch_priority": 63,
+        "audit": {
+          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-29T14:32:30Z"
+        }
+      },
+      {
+        "id": "claim-3396983a520af6467b",
+        "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+        "signature_tokens": [
+          "attacks",
+          "cuba",
+          "first",
+          "further",
+          "here",
+          "nobody",
+          "surrenders",
+          "thing",
+          "threatens",
+          "trump"
+        ],
+        "observation_ids": [
+          "94b72cefe183194053d2"
+        ],
+        "first_seen": "2026-12-29T13:42:51Z",
+        "last_seen": "2026-12-29T13:42:51Z",
+        "material_time": "2026-12-29T11:09:31Z",
+        "domains": [
+          "ECONOMIC",
+          "WAR"
+        ],
+        "regions": [
+          "LATIN AMERICA",
+          "UNITED STATES"
+        ],
+        "actors": [],
+        "state": "CREDIBLE REPORT",
+        "confidence": 64,
+        "confidence_direction": "STABLE",
+        "confidence_components": {
+          "source_quality": 84,
+          "independence": 25,
+          "corroboration": 22,
+          "contradiction": 0,
+          "specificity": 84,
+          "recency": 91,
+          "evidence_type": 79,
+          "historical_reliability": 84,
+          "claim_maturity": 36
+        },
+        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "supporting_observation_ids": [
+          "94b72cefe183194053d2"
+        ],
+        "contradictory_observation_ids": [],
+        "source_count": 1,
+        "independent_provenance_count": 1,
+        "supporting_provenance_roots": [
+          "guardian_world"
+        ],
+        "sources": [
+          "The Guardian World"
+        ],
+        "provenance_roots": [
+          "guardian_world"
+        ],
+        "evidence": [
+          {
+            "observation_id": "94b72cefe183194053d2",
+            "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+            "source": "The Guardian World",
+            "source_class": "established_media",
+            "provenance_root": "guardian_world",
+            "stance": "warning",
+            "published": "2026-12-29T11:09:31Z",
+            "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+            "discovery_only": false
+          }
+        ],
+        "state_affiliated_reporting": false,
+        "discovery_only": false,
+        "branch_analysis": {
+          "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+          "plausible_explanations": [
+            "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
+            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+          ],
+          "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
+          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+          "confirm_indicators": [
+            "A primary record, sensor observation, or on-record official confirmation.",
+            "Matching detail from a genuinely independent provenance root.",
+            "Observable follow-on action consistent with the reported event."
+          ],
+          "falsify_indicators": [
+            "Time-stamped primary evidence incompatible with the claim.",
+            "Independent, technically specific refutation from credible sources.",
+            "Predicted follow-on indicators fail to occur inside the stated window."
+          ],
+          "contradictory_evidence_present": false
+        },
+        "historical_matches": [
+          {
+            "claim_id": "claim-9baa49a3b970e8bf78",
+            "headline": "International Criminal Court meets under cloud of US sanctions - The Financial Express",
+            "material_time": "2026-11-30T04:13:33Z",
+            "shared_domains": [
+              "ECONOMIC"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-1b80713e3bce12313e",
+            "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
+            "material_time": "2026-11-29T21:15:54Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-39e77313044c59ff3a",
+            "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
+            "material_time": "2026-11-29T19:46:59Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-a450aba69e415e2c3e",
+            "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
+            "material_time": "2026-11-29T18:24:37Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          },
+          {
+            "claim_id": "claim-1f2a98741ffb2c42e3",
+            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+            "material_time": "2026-11-29T11:59:00Z",
+            "shared_domains": [
+              "WAR"
+            ],
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ]
+          }
+        ],
+        "cross_domain_links": [
+          {
+            "claim_id": "claim-ec0418976e2fc75d9e",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-880a915a7bda7d32dd",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8141c96d3f24d25523",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-8709dfad3c5ca15578",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-003aabaf0efb7ce0a1",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-ac0654f7af573b9265",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-c27e1c80e7248cb71b",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-b6a4d2eeeec77dac86",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "HUMANITARIAN",
+              "NUCLEAR",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-e3d11317fafece5dc5",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          },
+          {
+            "claim_id": "claim-f99dc815cab93c591d",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "INFRA"
+            ]
+          },
+          {
+            "claim_id": "claim-71091352c973246a5b",
+            "shared_actors": [],
+            "shared_regions": [
+              "LATIN AMERICA"
+            ],
+            "domains": [
+              "CLIMATE",
+              "HUMANITARIAN"
+            ]
+          },
+          {
+            "claim_id": "claim-9859380b8ff9ff8bef",
+            "shared_actors": [],
+            "shared_regions": [
+              "UNITED STATES"
+            ],
+            "domains": [
+              "POLITICAL",
+              "WAR"
+            ]
+          }
+        ],
+        "anomaly_ids": [
+          "anomaly-f8a21a45164474ff",
+          "anomaly-a274ec543a5ea588"
+        ],
+        "threat_score": 22,
+        "watch_priority": 57,
+        "audit": {
+          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+          "support_count": 1,
+          "contradiction_count": 0,
+          "independent_roots": 1,
+          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+          "material_time_used_for_decay": "2026-12-29T11:09:31Z"
+        }
+      },
       {
         "id": "claim-a092384e304397ec85",
         "headline": "US strikes on Cuba: An 'unprecedented' escalation 'in the modern era'",
@@ -34,7 +689,7 @@
           "e825baef86f072f9f839"
         ],
         "first_seen": "2026-12-28T20:02:44Z",
-        "last_seen": "2026-12-30T07:07:29Z",
+        "last_seen": "2026-12-30T09:33:35Z",
         "material_time": "2026-12-29T17:04:09Z",
         "domains": [
           "WAR"
@@ -46,8 +701,8 @@
         "actors": [
           "UNITED STATES"
         ],
-        "state": "CONFIRMED",
-        "confidence": 73,
+        "state": "CREDIBLE REPORT",
+        "confidence": 72,
         "confidence_direction": "STABLE",
         "confidence_components": {
           "source_quality": 82,
@@ -55,12 +710,12 @@
           "corroboration": 52,
           "contradiction": 0,
           "specificity": 82,
-          "recency": 96,
+          "recency": 94,
           "evidence_type": 79,
           "historical_reliability": 82,
           "claim_maturity": 47
         },
-        "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
+        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
         "supporting_observation_ids": [
           "ddb04b34309b6d721dfe",
           "e825baef86f072f9f839"
@@ -350,672 +1005,15 @@
         "anomaly_ids": [
           "anomaly-f8a21a45164474ff"
         ],
-        "threat_score": 37,
+        "threat_score": 26,
         "watch_priority": 48,
         "audit": {
-          "reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
+          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
           "support_count": 2,
           "contradiction_count": 0,
           "independent_roots": 2,
           "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
           "material_time_used_for_decay": "2026-12-29T17:04:09Z"
-        }
-      }
-    ]
-  },
-  "precursor_speculative_signal": {
-    "score": 31,
-    "uncapped_score": 30.6,
-    "contributing_root_count": 3,
-    "contributing_roots": [
-      {
-        "root": "usni_news",
-        "contribution": 15.0
-      },
-      {
-        "root": "guardian_world",
-        "contribution": 14.0
-      },
-      {
-        "root": "npr_world",
-        "contribution": 7.0
-      }
-    ],
-    "claim_count": 3,
-    "top_claims": [
-      {
-        "id": "claim-b6a4d2eeeec77dac86",
-        "headline": "Report to Congress on U.S.-North Korea Relations",
-        "signature_tokens": [
-          "congress",
-          "korea",
-          "north",
-          "relations"
-        ],
-        "observation_ids": [
-          "3f48026ff965594c4922"
-        ],
-        "first_seen": "2026-12-29T18:43:05Z",
-        "last_seen": "2026-12-30T07:07:29Z",
-        "material_time": "2026-12-29T14:32:30Z",
-        "domains": [
-          "HUMANITARIAN",
-          "NUCLEAR",
-          "WAR"
-        ],
-        "regions": [
-          "KOREAN PENINSULA",
-          "UNITED STATES"
-        ],
-        "actors": [
-          "NORTH KOREA",
-          "UNITED STATES"
-        ],
-        "state": "CREDIBLE REPORT",
-        "confidence": 64,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 86,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 78,
-          "recency": 94,
-          "evidence_type": 73,
-          "historical_reliability": 86,
-          "claim_maturity": 36
-        },
-        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "supporting_observation_ids": [
-          "3f48026ff965594c4922"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "usni_news"
-        ],
-        "sources": [
-          "USNI News"
-        ],
-        "provenance_roots": [
-          "usni_news"
-        ],
-        "evidence": [
-          {
-            "observation_id": "3f48026ff965594c4922",
-            "title": "Report to Congress on U.S.-North Korea Relations",
-            "source": "USNI News",
-            "source_class": "specialist",
-            "provenance_root": "usni_news",
-            "stance": "warning",
-            "published": "2026-12-29T14:32:30Z",
-            "url": "https://news.usni.org/2026/12/29/report-to-congress-on-u-s-north-korea-relations-3",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": false,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "Report to Congress on U.S.-North Korea Relations",
-          "plausible_explanations": [
-            "A genuine HUMANITARIAN/NUCLEAR/WAR development involving NORTH KOREA, UNITED STATES is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related HUMANITARIAN/NUCLEAR/WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [
-          {
-            "claim_id": "claim-8227e8b26779e371c2",
-            "headline": "Constellation Energy Generation, LLC; Nine Mile Point Nuclear Station Unit 1; Environmental Assessment and Finding of No Significant Impact",
-            "material_time": "2026-11-30T00:00:00Z",
-            "shared_domains": [
-              "NUCLEAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-9fb5db5205b7bd4b44",
-            "headline": "Application for Amendment to Facility Operating Licenses Involving Proposed No Significant Hazards Consideration Determination and Containing Sensitive Unclassified Non-Safeguards Information and Order Imposing Procedures for Access to Sensitive Unclassified Non-Safeguards Information",
-            "material_time": "2026-11-30T00:00:00Z",
-            "shared_domains": [
-              "NUCLEAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-1b80713e3bce12313e",
-            "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
-            "material_time": "2026-11-29T21:15:54Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-39e77313044c59ff3a",
-            "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
-            "material_time": "2026-11-29T19:46:59Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-a450aba69e415e2c3e",
-            "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
-            "material_time": "2026-11-29T18:24:37Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          }
-        ],
-        "cross_domain_links": [
-          {
-            "claim_id": "claim-ec0418976e2fc75d9e",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-880a915a7bda7d32dd",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8141c96d3f24d25523",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8709dfad3c5ca15578",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-003aabaf0efb7ce0a1",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-ac0654f7af573b9265",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-c27e1c80e7248cb71b",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-e3d11317fafece5dc5",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-f99dc815cab93c591d",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA"
-            ]
-          },
-          {
-            "claim_id": "claim-44f4cc08871970cd08",
-            "shared_actors": [
-              "NORTH KOREA"
-            ],
-            "shared_regions": [
-              "KOREAN PENINSULA"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-9859380b8ff9ff8bef",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-493a79e88888728897",
-            "shared_actors": [
-              "UNITED STATES"
-            ],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "TERRORISM"
-            ]
-          }
-        ],
-        "anomaly_ids": [
-          "anomaly-f8a21a45164474ff",
-          "anomaly-9dbf467ae06d4849"
-        ],
-        "threat_score": 20,
-        "watch_priority": 63,
-        "audit": {
-          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-29T14:32:30Z"
-        }
-      },
-      {
-        "id": "claim-3396983a520af6467b",
-        "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-        "signature_tokens": [
-          "attacks",
-          "cuba",
-          "first",
-          "further",
-          "here",
-          "nobody",
-          "surrenders",
-          "thing",
-          "threatens",
-          "trump"
-        ],
-        "observation_ids": [
-          "94b72cefe183194053d2"
-        ],
-        "first_seen": "2026-12-29T13:42:51Z",
-        "last_seen": "2026-12-29T13:42:51Z",
-        "material_time": "2026-12-29T11:09:31Z",
-        "domains": [
-          "ECONOMIC",
-          "WAR"
-        ],
-        "regions": [
-          "LATIN AMERICA",
-          "UNITED STATES"
-        ],
-        "actors": [],
-        "state": "CREDIBLE REPORT",
-        "confidence": 64,
-        "confidence_direction": "STABLE",
-        "confidence_components": {
-          "source_quality": 84,
-          "independence": 25,
-          "corroboration": 22,
-          "contradiction": 0,
-          "specificity": 84,
-          "recency": 92,
-          "evidence_type": 79,
-          "historical_reliability": 84,
-          "claim_maturity": 36
-        },
-        "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "supporting_observation_ids": [
-          "94b72cefe183194053d2"
-        ],
-        "contradictory_observation_ids": [],
-        "source_count": 1,
-        "independent_provenance_count": 1,
-        "supporting_provenance_roots": [
-          "guardian_world"
-        ],
-        "sources": [
-          "The Guardian World"
-        ],
-        "provenance_roots": [
-          "guardian_world"
-        ],
-        "evidence": [
-          {
-            "observation_id": "94b72cefe183194053d2",
-            "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-            "source": "The Guardian World",
-            "source_class": "established_media",
-            "provenance_root": "guardian_world",
-            "stance": "warning",
-            "published": "2026-12-29T11:09:31Z",
-            "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
-            "discovery_only": false
-          }
-        ],
-        "state_affiliated_reporting": false,
-        "discovery_only": false,
-        "branch_analysis": {
-          "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-          "plausible_explanations": [
-            "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
-            "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-            "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-          ],
-          "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
-          "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-          "confirm_indicators": [
-            "A primary record, sensor observation, or on-record official confirmation.",
-            "Matching detail from a genuinely independent provenance root.",
-            "Observable follow-on action consistent with the reported event."
-          ],
-          "falsify_indicators": [
-            "Time-stamped primary evidence incompatible with the claim.",
-            "Independent, technically specific refutation from credible sources.",
-            "Predicted follow-on indicators fail to occur inside the stated window."
-          ],
-          "contradictory_evidence_present": false
-        },
-        "historical_matches": [
-          {
-            "claim_id": "claim-9baa49a3b970e8bf78",
-            "headline": "International Criminal Court meets under cloud of US sanctions - The Financial Express",
-            "material_time": "2026-11-30T04:13:33Z",
-            "shared_domains": [
-              "ECONOMIC"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-1b80713e3bce12313e",
-            "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
-            "material_time": "2026-11-29T21:15:54Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-39e77313044c59ff3a",
-            "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
-            "material_time": "2026-11-29T19:46:59Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-a450aba69e415e2c3e",
-            "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
-            "material_time": "2026-11-29T18:24:37Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          },
-          {
-            "claim_id": "claim-1f2a98741ffb2c42e3",
-            "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
-            "material_time": "2026-11-29T11:59:00Z",
-            "shared_domains": [
-              "WAR"
-            ],
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ]
-          }
-        ],
-        "cross_domain_links": [
-          {
-            "claim_id": "claim-ec0418976e2fc75d9e",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-880a915a7bda7d32dd",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8141c96d3f24d25523",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-8709dfad3c5ca15578",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-003aabaf0efb7ce0a1",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-ac0654f7af573b9265",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-c27e1c80e7248cb71b",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-b6a4d2eeeec77dac86",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "HUMANITARIAN",
-              "NUCLEAR",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-e3d11317fafece5dc5",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          },
-          {
-            "claim_id": "claim-f99dc815cab93c591d",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "INFRA"
-            ]
-          },
-          {
-            "claim_id": "claim-71091352c973246a5b",
-            "shared_actors": [],
-            "shared_regions": [
-              "LATIN AMERICA"
-            ],
-            "domains": [
-              "CLIMATE",
-              "HUMANITARIAN"
-            ]
-          },
-          {
-            "claim_id": "claim-9859380b8ff9ff8bef",
-            "shared_actors": [],
-            "shared_regions": [
-              "UNITED STATES"
-            ],
-            "domains": [
-              "POLITICAL",
-              "WAR"
-            ]
-          }
-        ],
-        "anomaly_ids": [
-          "anomaly-f8a21a45164474ff",
-          "anomaly-8e17bf806fbd5ade"
-        ],
-        "threat_score": 22,
-        "watch_priority": 57,
-        "audit": {
-          "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-          "support_count": 1,
-          "contradiction_count": 0,
-          "independent_roots": 1,
-          "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-          "material_time_used_for_decay": "2026-12-29T11:09:31Z"
         }
       },
       {
@@ -1054,7 +1052,7 @@
           "corroboration": 22,
           "contradiction": 0,
           "specificity": 66,
-          "recency": 88,
+          "recency": 87,
           "evidence_type": 79,
           "historical_reliability": 87,
           "claim_maturity": 37
@@ -1359,6 +1357,641 @@
   "disclaimer": "Machine-generated public-source signal, not a calibrated probability or official homeland warning.",
   "top_claims": [
     {
+      "id": "claim-b6a4d2eeeec77dac86",
+      "headline": "Report to Congress on U.S.-North Korea Relations",
+      "signature_tokens": [
+        "congress",
+        "korea",
+        "north",
+        "relations"
+      ],
+      "observation_ids": [
+        "3f48026ff965594c4922"
+      ],
+      "first_seen": "2026-12-29T18:43:05Z",
+      "last_seen": "2026-12-30T09:33:35Z",
+      "material_time": "2026-12-29T14:32:30Z",
+      "domains": [
+        "HUMANITARIAN",
+        "NUCLEAR",
+        "WAR"
+      ],
+      "regions": [
+        "KOREAN PENINSULA",
+        "UNITED STATES"
+      ],
+      "actors": [
+        "NORTH KOREA",
+        "UNITED STATES"
+      ],
+      "state": "CREDIBLE REPORT",
+      "confidence": 63,
+      "confidence_direction": "STABLE",
+      "confidence_components": {
+        "source_quality": 86,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 78,
+        "recency": 93,
+        "evidence_type": 73,
+        "historical_reliability": 86,
+        "claim_maturity": 36
+      },
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "supporting_observation_ids": [
+        "3f48026ff965594c4922"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "supporting_provenance_roots": [
+        "usni_news"
+      ],
+      "sources": [
+        "USNI News"
+      ],
+      "provenance_roots": [
+        "usni_news"
+      ],
+      "evidence": [
+        {
+          "observation_id": "3f48026ff965594c4922",
+          "title": "Report to Congress on U.S.-North Korea Relations",
+          "source": "USNI News",
+          "source_class": "specialist",
+          "provenance_root": "usni_news",
+          "stance": "warning",
+          "published": "2026-12-29T14:32:30Z",
+          "url": "https://news.usni.org/2026/12/29/report-to-congress-on-u-s-north-korea-relations-3",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "Report to Congress on U.S.-North Korea Relations",
+        "plausible_explanations": [
+          "A genuine HUMANITARIAN/NUCLEAR/WAR development involving NORTH KOREA, UNITED STATES is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related HUMANITARIAN/NUCLEAR/WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-8227e8b26779e371c2",
+          "headline": "Constellation Energy Generation, LLC; Nine Mile Point Nuclear Station Unit 1; Environmental Assessment and Finding of No Significant Impact",
+          "material_time": "2026-11-30T00:00:00Z",
+          "shared_domains": [
+            "NUCLEAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-9fb5db5205b7bd4b44",
+          "headline": "Application for Amendment to Facility Operating Licenses Involving Proposed No Significant Hazards Consideration Determination and Containing Sensitive Unclassified Non-Safeguards Information and Order Imposing Procedures for Access to Sensitive Unclassified Non-Safeguards Information",
+          "material_time": "2026-11-30T00:00:00Z",
+          "shared_domains": [
+            "NUCLEAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-1b80713e3bce12313e",
+          "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
+          "material_time": "2026-11-29T21:15:54Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-39e77313044c59ff3a",
+          "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
+          "material_time": "2026-11-29T19:46:59Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-a450aba69e415e2c3e",
+          "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
+          "material_time": "2026-11-29T18:24:37Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-ec0418976e2fc75d9e",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8141c96d3f24d25523",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8709dfad3c5ca15578",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-003aabaf0efb7ce0a1",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-ac0654f7af573b9265",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-c27e1c80e7248cb71b",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-e3d11317fafece5dc5",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-f99dc815cab93c591d",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-44f4cc08871970cd08",
+          "shared_actors": [
+            "NORTH KOREA"
+          ],
+          "shared_regions": [
+            "KOREAN PENINSULA"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-9859380b8ff9ff8bef",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-493a79e88888728897",
+          "shared_actors": [
+            "UNITED STATES"
+          ],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "TERRORISM"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-f8a21a45164474ff",
+        "anomaly-0ec5ef3a7a65be5d"
+      ],
+      "threat_score": 20,
+      "watch_priority": 63,
+      "audit": {
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-29T14:32:30Z"
+      }
+    },
+    {
+      "id": "claim-3396983a520af6467b",
+      "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+      "signature_tokens": [
+        "attacks",
+        "cuba",
+        "first",
+        "further",
+        "here",
+        "nobody",
+        "surrenders",
+        "thing",
+        "threatens",
+        "trump"
+      ],
+      "observation_ids": [
+        "94b72cefe183194053d2"
+      ],
+      "first_seen": "2026-12-29T13:42:51Z",
+      "last_seen": "2026-12-29T13:42:51Z",
+      "material_time": "2026-12-29T11:09:31Z",
+      "domains": [
+        "ECONOMIC",
+        "WAR"
+      ],
+      "regions": [
+        "LATIN AMERICA",
+        "UNITED STATES"
+      ],
+      "actors": [],
+      "state": "CREDIBLE REPORT",
+      "confidence": 64,
+      "confidence_direction": "STABLE",
+      "confidence_components": {
+        "source_quality": 84,
+        "independence": 25,
+        "corroboration": 22,
+        "contradiction": 0,
+        "specificity": 84,
+        "recency": 91,
+        "evidence_type": 79,
+        "historical_reliability": 84,
+        "claim_maturity": 36
+      },
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+      "supporting_observation_ids": [
+        "94b72cefe183194053d2"
+      ],
+      "contradictory_observation_ids": [],
+      "source_count": 1,
+      "independent_provenance_count": 1,
+      "supporting_provenance_roots": [
+        "guardian_world"
+      ],
+      "sources": [
+        "The Guardian World"
+      ],
+      "provenance_roots": [
+        "guardian_world"
+      ],
+      "evidence": [
+        {
+          "observation_id": "94b72cefe183194053d2",
+          "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+          "source": "The Guardian World",
+          "source_class": "established_media",
+          "provenance_root": "guardian_world",
+          "stance": "warning",
+          "published": "2026-12-29T11:09:31Z",
+          "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+          "discovery_only": false
+        }
+      ],
+      "state_affiliated_reporting": false,
+      "discovery_only": false,
+      "branch_analysis": {
+        "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+        "plausible_explanations": [
+          "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
+          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
+          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
+        ],
+        "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
+        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
+        "confirm_indicators": [
+          "A primary record, sensor observation, or on-record official confirmation.",
+          "Matching detail from a genuinely independent provenance root.",
+          "Observable follow-on action consistent with the reported event."
+        ],
+        "falsify_indicators": [
+          "Time-stamped primary evidence incompatible with the claim.",
+          "Independent, technically specific refutation from credible sources.",
+          "Predicted follow-on indicators fail to occur inside the stated window."
+        ],
+        "contradictory_evidence_present": false
+      },
+      "historical_matches": [
+        {
+          "claim_id": "claim-9baa49a3b970e8bf78",
+          "headline": "International Criminal Court meets under cloud of US sanctions - The Financial Express",
+          "material_time": "2026-11-30T04:13:33Z",
+          "shared_domains": [
+            "ECONOMIC"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-1b80713e3bce12313e",
+          "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
+          "material_time": "2026-11-29T21:15:54Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-39e77313044c59ff3a",
+          "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
+          "material_time": "2026-11-29T19:46:59Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-a450aba69e415e2c3e",
+          "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
+          "material_time": "2026-11-29T18:24:37Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        },
+        {
+          "claim_id": "claim-1f2a98741ffb2c42e3",
+          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
+          "material_time": "2026-11-29T11:59:00Z",
+          "shared_domains": [
+            "WAR"
+          ],
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ]
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "claim_id": "claim-ec0418976e2fc75d9e",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-880a915a7bda7d32dd",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8141c96d3f24d25523",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-8709dfad3c5ca15578",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-003aabaf0efb7ce0a1",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-ac0654f7af573b9265",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-c27e1c80e7248cb71b",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-b6a4d2eeeec77dac86",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "HUMANITARIAN",
+            "NUCLEAR",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-e3d11317fafece5dc5",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        },
+        {
+          "claim_id": "claim-f99dc815cab93c591d",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "INFRA"
+          ]
+        },
+        {
+          "claim_id": "claim-71091352c973246a5b",
+          "shared_actors": [],
+          "shared_regions": [
+            "LATIN AMERICA"
+          ],
+          "domains": [
+            "CLIMATE",
+            "HUMANITARIAN"
+          ]
+        },
+        {
+          "claim_id": "claim-9859380b8ff9ff8bef",
+          "shared_actors": [],
+          "shared_regions": [
+            "UNITED STATES"
+          ],
+          "domains": [
+            "POLITICAL",
+            "WAR"
+          ]
+        }
+      ],
+      "anomaly_ids": [
+        "anomaly-f8a21a45164474ff",
+        "anomaly-a274ec543a5ea588"
+      ],
+      "threat_score": 22,
+      "watch_priority": 57,
+      "audit": {
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
+        "support_count": 1,
+        "contradiction_count": 0,
+        "independent_roots": 1,
+        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
+        "material_time_used_for_decay": "2026-12-29T11:09:31Z"
+      }
+    },
+    {
       "id": "claim-a092384e304397ec85",
       "headline": "US strikes on Cuba: An 'unprecedented' escalation 'in the modern era'",
       "signature_tokens": [
@@ -1374,7 +2007,7 @@
         "e825baef86f072f9f839"
       ],
       "first_seen": "2026-12-28T20:02:44Z",
-      "last_seen": "2026-12-30T07:07:29Z",
+      "last_seen": "2026-12-30T09:33:35Z",
       "material_time": "2026-12-29T17:04:09Z",
       "domains": [
         "WAR"
@@ -1386,8 +2019,8 @@
       "actors": [
         "UNITED STATES"
       ],
-      "state": "CONFIRMED",
-      "confidence": 73,
+      "state": "CREDIBLE REPORT",
+      "confidence": 72,
       "confidence_direction": "STABLE",
       "confidence_components": {
         "source_quality": 82,
@@ -1395,12 +2028,12 @@
         "corroboration": 52,
         "contradiction": 0,
         "specificity": 82,
-        "recency": 96,
+        "recency": 94,
         "evidence_type": 79,
         "historical_reliability": 82,
         "claim_maturity": 47
       },
-      "classification_reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
+      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
       "supporting_observation_ids": [
         "ddb04b34309b6d721dfe",
         "e825baef86f072f9f839"
@@ -1690,650 +2323,15 @@
       "anomaly_ids": [
         "anomaly-f8a21a45164474ff"
       ],
-      "threat_score": 37,
+      "threat_score": 26,
       "watch_priority": 48,
       "audit": {
-        "reason": "Direct authoritative evidence or at least two independent credible provenance roots clears the confirmation gate.",
+        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
         "support_count": 2,
         "contradiction_count": 0,
         "independent_roots": 2,
         "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
         "material_time_used_for_decay": "2026-12-29T17:04:09Z"
-      }
-    },
-    {
-      "id": "claim-b6a4d2eeeec77dac86",
-      "headline": "Report to Congress on U.S.-North Korea Relations",
-      "signature_tokens": [
-        "congress",
-        "korea",
-        "north",
-        "relations"
-      ],
-      "observation_ids": [
-        "3f48026ff965594c4922"
-      ],
-      "first_seen": "2026-12-29T18:43:05Z",
-      "last_seen": "2026-12-30T07:07:29Z",
-      "material_time": "2026-12-29T14:32:30Z",
-      "domains": [
-        "HUMANITARIAN",
-        "NUCLEAR",
-        "WAR"
-      ],
-      "regions": [
-        "KOREAN PENINSULA",
-        "UNITED STATES"
-      ],
-      "actors": [
-        "NORTH KOREA",
-        "UNITED STATES"
-      ],
-      "state": "CREDIBLE REPORT",
-      "confidence": 64,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 86,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 78,
-        "recency": 94,
-        "evidence_type": 73,
-        "historical_reliability": 86,
-        "claim_maturity": 36
-      },
-      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-      "supporting_observation_ids": [
-        "3f48026ff965594c4922"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "supporting_provenance_roots": [
-        "usni_news"
-      ],
-      "sources": [
-        "USNI News"
-      ],
-      "provenance_roots": [
-        "usni_news"
-      ],
-      "evidence": [
-        {
-          "observation_id": "3f48026ff965594c4922",
-          "title": "Report to Congress on U.S.-North Korea Relations",
-          "source": "USNI News",
-          "source_class": "specialist",
-          "provenance_root": "usni_news",
-          "stance": "warning",
-          "published": "2026-12-29T14:32:30Z",
-          "url": "https://news.usni.org/2026/12/29/report-to-congress-on-u-s-north-korea-relations-3",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": false,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "Report to Congress on U.S.-North Korea Relations",
-        "plausible_explanations": [
-          "A genuine HUMANITARIAN/NUCLEAR/WAR development involving NORTH KOREA, UNITED STATES is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related HUMANITARIAN/NUCLEAR/WAR indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-8227e8b26779e371c2",
-          "headline": "Constellation Energy Generation, LLC; Nine Mile Point Nuclear Station Unit 1; Environmental Assessment and Finding of No Significant Impact",
-          "material_time": "2026-11-30T00:00:00Z",
-          "shared_domains": [
-            "NUCLEAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-9fb5db5205b7bd4b44",
-          "headline": "Application for Amendment to Facility Operating Licenses Involving Proposed No Significant Hazards Consideration Determination and Containing Sensitive Unclassified Non-Safeguards Information and Order Imposing Procedures for Access to Sensitive Unclassified Non-Safeguards Information",
-          "material_time": "2026-11-30T00:00:00Z",
-          "shared_domains": [
-            "NUCLEAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-1b80713e3bce12313e",
-          "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
-          "material_time": "2026-11-29T21:15:54Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-39e77313044c59ff3a",
-          "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
-          "material_time": "2026-11-29T19:46:59Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-a450aba69e415e2c3e",
-          "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
-          "material_time": "2026-11-29T18:24:37Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-ec0418976e2fc75d9e",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-880a915a7bda7d32dd",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8141c96d3f24d25523",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8709dfad3c5ca15578",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-003aabaf0efb7ce0a1",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-ac0654f7af573b9265",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-c27e1c80e7248cb71b",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-e3d11317fafece5dc5",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-f99dc815cab93c591d",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA"
-          ]
-        },
-        {
-          "claim_id": "claim-44f4cc08871970cd08",
-          "shared_actors": [
-            "NORTH KOREA"
-          ],
-          "shared_regions": [
-            "KOREAN PENINSULA"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-9859380b8ff9ff8bef",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-493a79e88888728897",
-          "shared_actors": [
-            "UNITED STATES"
-          ],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "TERRORISM"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-f8a21a45164474ff",
-        "anomaly-9dbf467ae06d4849"
-      ],
-      "threat_score": 20,
-      "watch_priority": 63,
-      "audit": {
-        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-29T14:32:30Z"
-      }
-    },
-    {
-      "id": "claim-3396983a520af6467b",
-      "headline": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-      "signature_tokens": [
-        "attacks",
-        "cuba",
-        "first",
-        "further",
-        "here",
-        "nobody",
-        "surrenders",
-        "thing",
-        "threatens",
-        "trump"
-      ],
-      "observation_ids": [
-        "94b72cefe183194053d2"
-      ],
-      "first_seen": "2026-12-29T13:42:51Z",
-      "last_seen": "2026-12-29T13:42:51Z",
-      "material_time": "2026-12-29T11:09:31Z",
-      "domains": [
-        "ECONOMIC",
-        "WAR"
-      ],
-      "regions": [
-        "LATIN AMERICA",
-        "UNITED STATES"
-      ],
-      "actors": [],
-      "state": "CREDIBLE REPORT",
-      "confidence": 64,
-      "confidence_direction": "STABLE",
-      "confidence_components": {
-        "source_quality": 84,
-        "independence": 25,
-        "corroboration": 22,
-        "contradiction": 0,
-        "specificity": 84,
-        "recency": 92,
-        "evidence_type": 79,
-        "historical_reliability": 84,
-        "claim_maturity": 36
-      },
-      "classification_reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-      "supporting_observation_ids": [
-        "94b72cefe183194053d2"
-      ],
-      "contradictory_observation_ids": [],
-      "source_count": 1,
-      "independent_provenance_count": 1,
-      "supporting_provenance_roots": [
-        "guardian_world"
-      ],
-      "sources": [
-        "The Guardian World"
-      ],
-      "provenance_roots": [
-        "guardian_world"
-      ],
-      "evidence": [
-        {
-          "observation_id": "94b72cefe183194053d2",
-          "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-          "source": "The Guardian World",
-          "source_class": "established_media",
-          "provenance_root": "guardian_world",
-          "stance": "warning",
-          "published": "2026-12-29T11:09:31Z",
-          "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
-          "discovery_only": false
-        }
-      ],
-      "state_affiliated_reporting": false,
-      "discovery_only": false,
-      "branch_analysis": {
-        "current_observation": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
-        "plausible_explanations": [
-          "A genuine ECONOMIC/WAR development involving the reported actors is unfolding as reported.",
-          "Routine, defensive, coercive, or signaling activity is being interpreted as escalation.",
-          "Incomplete sourcing, recycled attribution, or information operations are distorting the picture."
-        ],
-        "escalation_branch": "Related ECONOMIC/WAR indicators spread, become operational, or draw additional actors into the event.",
-        "de_escalation_branch": "Independent evidence fails to appear, activity reverses, or authoritative clarification narrows the claim.",
-        "confirm_indicators": [
-          "A primary record, sensor observation, or on-record official confirmation.",
-          "Matching detail from a genuinely independent provenance root.",
-          "Observable follow-on action consistent with the reported event."
-        ],
-        "falsify_indicators": [
-          "Time-stamped primary evidence incompatible with the claim.",
-          "Independent, technically specific refutation from credible sources.",
-          "Predicted follow-on indicators fail to occur inside the stated window."
-        ],
-        "contradictory_evidence_present": false
-      },
-      "historical_matches": [
-        {
-          "claim_id": "claim-9baa49a3b970e8bf78",
-          "headline": "International Criminal Court meets under cloud of US sanctions - The Financial Express",
-          "material_time": "2026-11-30T04:13:33Z",
-          "shared_domains": [
-            "ECONOMIC"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-1b80713e3bce12313e",
-          "headline": "Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
-          "material_time": "2026-11-29T21:15:54Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-39e77313044c59ff3a",
-          "headline": "SpaceX denies that Starlink was used by Iranian military against U.S. - TechCrunch",
-          "material_time": "2026-11-29T19:46:59Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-a450aba69e415e2c3e",
-          "headline": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports - Alabama Daily News",
-          "material_time": "2026-11-29T18:24:37Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        },
-        {
-          "claim_id": "claim-1f2a98741ffb2c42e3",
-          "headline": "U.S. military allegedly used a cheaper ground-ops plan from Elon Musk’s Starlink-based Starshield to fly one-way drones, report says - primetimer.com",
-          "material_time": "2026-11-29T11:59:00Z",
-          "shared_domains": [
-            "WAR"
-          ],
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ]
-        }
-      ],
-      "cross_domain_links": [
-        {
-          "claim_id": "claim-ec0418976e2fc75d9e",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-880a915a7bda7d32dd",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8141c96d3f24d25523",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-8709dfad3c5ca15578",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-003aabaf0efb7ce0a1",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-ac0654f7af573b9265",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-c27e1c80e7248cb71b",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-b6a4d2eeeec77dac86",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "HUMANITARIAN",
-            "NUCLEAR",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-e3d11317fafece5dc5",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        },
-        {
-          "claim_id": "claim-f99dc815cab93c591d",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "INFRA"
-          ]
-        },
-        {
-          "claim_id": "claim-71091352c973246a5b",
-          "shared_actors": [],
-          "shared_regions": [
-            "LATIN AMERICA"
-          ],
-          "domains": [
-            "CLIMATE",
-            "HUMANITARIAN"
-          ]
-        },
-        {
-          "claim_id": "claim-9859380b8ff9ff8bef",
-          "shared_actors": [],
-          "shared_regions": [
-            "UNITED STATES"
-          ],
-          "domains": [
-            "POLITICAL",
-            "WAR"
-          ]
-        }
-      ],
-      "anomaly_ids": [
-        "anomaly-f8a21a45164474ff",
-        "anomaly-8e17bf806fbd5ade"
-      ],
-      "threat_score": 22,
-      "watch_priority": 57,
-      "audit": {
-        "reason": "Credible sourcing clears the reporting threshold but the confirmation gate is not yet met.",
-        "support_count": 1,
-        "contradiction_count": 0,
-        "independent_roots": 1,
-        "confidence_formula": "23% source + 16% independence + 14% corroboration + 12% specificity + 12% recency + 10% evidence type + 8% historical reliability + 5% maturity - 35% contradiction",
-        "material_time_used_for_decay": "2026-12-29T11:09:31Z"
       }
     },
     {
@@ -2372,7 +2370,7 @@
         "corroboration": 22,
         "contradiction": 0,
         "specificity": 66,
-        "recency": 88,
+        "recency": 87,
         "evidence_type": 79,
         "historical_reliability": 87,
         "claim_maturity": 37
@@ -2672,5 +2670,5 @@
     }
   ],
   "collection_coverage_percent": 87,
-  "last_live_poll": "2026-12-30T07:07:29Z"
+  "last_live_poll": "2026-12-30T09:33:35Z"
 }
