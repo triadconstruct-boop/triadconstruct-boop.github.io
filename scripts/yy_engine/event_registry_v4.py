@@ -2,9 +2,10 @@
 import copy
 import hashlib
 import json
+from urllib.parse import urlsplit, urlunsplit, unquote_plus
 
 from .analysis import normalize_root
-from .util import canonical_url, hostname, parse_time
+from .util import hostname, parse_time
 
 
 def digest(value):
@@ -12,12 +13,26 @@ def digest(value):
                                      allow_nan=False).encode()).hexdigest()
 
 
+def canonical_evidence_url(value):
+    """Strip only known tracking parameters; keep record selectors and anchors.
+
+    Generic prefix stripping can collapse different official record references.
+    Preserve query ordering, path spelling, and fragments conservatively.
+    """
+    parsed = urlsplit(value)
+    query = "&".join(part for part in parsed.query.split("&") if part and
+                     not (unquote_plus(part.partition("=")[0]).lower().startswith("utm_")
+                          or unquote_plus(part.partition("=")[0]).lower() in {"fbclid", "gclid"}))
+    return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path,
+                       query, parsed.fragment))
+
+
 def normalize_evidence(evidence):
     required = ("canonical_url", "content_digest", "stance", "published_at", "collected_at")
     if any(not isinstance(evidence.get(k), str) or not evidence[k].strip() for k in required):
         raise ValueError("incomplete evidence")
     row = {k: evidence[k].strip() for k in required}
-    row["canonical_url"] = canonical_url(row["canonical_url"])
+    row["canonical_url"] = canonical_evidence_url(row["canonical_url"])
     if not row["canonical_url"].startswith(("https://", "http://")) or not hostname(row["canonical_url"]):
         raise ValueError("invalid evidence URL")
     if row["stance"] not in ("support", "refutation", "uncertain"):

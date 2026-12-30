@@ -143,3 +143,40 @@ individual event review is inferred from successful structural checks.
 The reviewed registry now mutates an exclusively owned replay state rather
 than copying the complete ledger for every insertion. The public immutable
 registry API remains unchanged.
+
+### Release-candidate semantic gate
+
+The integrity replay completed with 32/32 pinned snapshots and zero structural
+failures on workflow run 52405497288. That establishes archive readability and
+integrity, not event-matching accuracy. The live 3.1 collector remains the
+production engine.
+
+Run the independent challenge against a private reviewed manifest and a second
+private JSON file containing `independent_review: true`, a `pairs` array of
+`left`, `right` (legacy claim IDs) and boolean `same_event` labels, and an
+`expected` array in snapshot order. Each expected result contains the reviewed
+`changes`, `raw_edges`, `grouped_edges`, and `anomaly_lifecycle` values.
+Labels must be independently determined from authoritative records, never
+generated from matcher outputs. The challenge checks false merges, false
+splits, abstentions, expected evidence/edge/lifecycle changes, database integrity,
+restart and identical-input idempotence. It requires at least three snapshots,
+30 same-event and 30 different-event pairs, edge and anomaly coverage, and no
+errors on the challenge. These are proposed conservative minimums, not a
+statistical guarantee or a substitute for representative review.
+
+```sh
+python3 -m scripts.yy_engine.release_gate_v4 /private/replay/manifest.json /private/replay/labels.json
+```
+
+No production activation until the independently reviewed corpus passes,
+coverage and throughput are measured against production volume, and a staged
+shadow run demonstrates non-regression. Never publish the label set or the
+SQLite database. The release gate intentionally fails on missing or undersized
+inputs. A green synthetic regression suite does not authorize a merge.
+
+V4 evidence URL handling now retains query record selectors and fragment
+anchors, dropping only known tracking parameters. This deliberately favors
+separation rather than conflating distinct official records. Rebuild earlier
+private V4 test databases from immutable replay inputs before comparing new
+identities; the existing production 3.1 archive and canonicalization are not
+changed.

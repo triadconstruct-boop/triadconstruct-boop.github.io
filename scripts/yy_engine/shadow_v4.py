@@ -8,8 +8,8 @@ from datetime import date
 import json
 
 from .analysis import normalize_root
-from .event_registry_v4 import digest, register_owned, normalize_evidence
-from .util import parse_time, canonical_url
+from .event_registry_v4 import digest, register_owned, normalize_evidence, canonical_evidence_url
+from .util import parse_time
 
 SCOPES = {"public_policy", "public_infrastructure", "public_health", "economic_indicator",
           "environmental_event", "institutional_statement"}
@@ -74,7 +74,7 @@ def deduplicate_edges(edges, aliases=None):
             # only equivalent canonical URLs and otherwise identical metadata.
             item = dict(evidence)
             if item.get("url"):
-                item["url"] = canonical_url(item["url"])
+                item["url"] = canonical_evidence_url(item["url"])
             if "provenance_root" in item:
                 item["provenance_root"] = normalize_root(item["provenance_root"])
             group["evidence"][digest(item)] = item
